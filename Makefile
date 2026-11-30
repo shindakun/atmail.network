@@ -35,10 +35,9 @@ vet: ## go vet
 	go vet ./...
 
 fmt: ## Format Go sources
-	# "." rather than a list of directories: a project that drops internal/ or
-	# cmd/ (no database, or a library with no binary) would otherwise fail on a
-	# path that is not there. gofmt skips testdata/ and dot-directories itself.
-	gofmt -w .
+	# go fmt rather than gofmt -w .: it walks only the module's packages, so it
+	# honors the go.mod ignore directive and leaves node_modules alone.
+	go fmt ./...
 
 lint: ## golangci-lint (config: .golangci.yml)
 	golangci-lint run

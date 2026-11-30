@@ -1,0 +1,29 @@
+{
+  "lexicon": 1,
+  "id": "network.atmail.adapter.publication",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "description": "Private confirmation that a delivery was published. Keyed by the CID string of {uri: deliveryUri}. Written after the sender's host confirms the delivery. Immutable.",
+      "record": {
+        "type": "object",
+        "required": ["version", "uri", "cid", "confirmedAt"],
+        "properties": {
+          "version": { "type": "integer", "const": 1 },
+          "uri": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "Spaces record URI of the delivery."
+          },
+          "cid": {
+            "type": "string",
+            "format": "cid",
+            "description": "CID of the exact delivery record value."
+          },
+          "confirmedAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}

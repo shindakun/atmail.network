@@ -3,7 +3,7 @@
 Draft schemas and conformance fixtures for a mail on atproto spaces.
 [specs/README.md](specs/README.md) is authoritative for protocol behavior.
 
-- [Lexicon schemas](lexicons/network/atmail): 11 documents under `network.atmail`.
+- [Lexicon schemas](lexicons/network/atmail): 14 documents under `network.atmail`.
 - [TypeScript SDK](sdks/ts/README.md): mail client, typed protocol tools, and adapter interfaces.
 - [Conformance fixtures](conformance/README.md): record cases, size boundaries,
   canonical encodings, and provider/client scenarios.

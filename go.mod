@@ -42,3 +42,7 @@ require (
 	google.golang.org/protobuf v1.36.12 // indirect
 	lukechampine.com/blake3 v1.4.1 // indirect
 )
+
+// npm installs (sdks/ts, e2e, examples) can contain Go sources that are not
+// part of this module.
+ignore node_modules

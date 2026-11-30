@@ -265,11 +265,9 @@ same names, keys, and fields.
 | `network.atmail.adapter.publicationAttempt` | CID of `{uri: deliveryUri}` | `version: 1`, `uri`, `cid` |
 | `network.atmail.adapter.publication` | Same | `version: 1`, `uri`, `cid`, `confirmedAt` |
 
-Work item for M0: add Lexicons for these three collections under
-`lexicons/network/atmail/adapter/`, add them to the `network.atmail.store`
-collection list, and add a spec section that defines them. Spec §10.2 says
-"No guard records or provisional wire fields are defined"; that sentence changes
-to cover these records.
+Spec §5.11 defines these records. Their Lexicons are in
+`lexicons/network/atmail/adapter/`, and the `network.atmail.store` space lists
+them as collections.
 
 ### 9.2 `atmaild` database
 
@@ -409,7 +407,7 @@ a bug in one of them or in the spec.
 | # | Gap | Where | Resolution |
 | --- | --- | --- | --- |
 | G1 | Upstream `applyWrites` has no record-CID CAS. Edits, deletion, and self-mail merges are blocked. | spec §10.2, §13.2 | Gated. M6. |
-| G2 | Three `network.atmail.adapter.*` collections have no Lexicon and no spec section. | `docs/internals.md`, spec §10.2 | Add Lexicons and spec text in M0. |
+| G2 | The SDK wrote three `network.atmail.adapter.*` collections with no Lexicon and no spec section. | `docs/internals.md`, spec §10.2 | Closed. Spec §5.11 and `lexicons/network/atmail/adapter/`. |
 | G3 | `deleted` retention markers are read but never written. Deletion suppression (spec §7) does not exist yet. | `adapter.ts` | Needs CAS. M6. |
 | G4 | No declaration cache. Spec §3.2 recommends 5 minutes. | `discovery.ts:44` | 5-minute cache in Go. |
 | G5 | No notification receiver. Spec §6 says to use Spaces notifications. | `mailbox-sync.ts` | Poll in M3. Receiver in M4. |

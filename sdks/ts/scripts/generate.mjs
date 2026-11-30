@@ -2,7 +2,7 @@ import { readFile, readdir, writeFile } from 'node:fs/promises'
 import { format, resolveConfig } from 'prettier'
 const folder = new URL('../../../lexicons/network/atmail/', import.meta.url)
 const docs = await Promise.all(
-  (await readdir(folder))
+  (await readdir(folder, { recursive: true }))
     .filter((f) => f.endsWith('.json'))
     .sort()
     .map(async (f) => JSON.parse(await readFile(new URL(f, folder), 'utf8'))),
@@ -16,6 +16,9 @@ const names = {
   'defs#sentRecipient': 'SentRecipient',
   'envelope#contents': 'EnvelopeContents',
   'draft#contents': 'DraftContents',
+  'adapter.retention#main': 'RetentionMarker',
+  'adapter.publicationAttempt#main': 'PublicationAttemptRecord',
+  'adapter.publication#main': 'PublicationRecord',
 }
 const nameFor = (id, name = 'main') =>
   names[`${id.slice('network.atmail.'.length)}#${name}`] ??

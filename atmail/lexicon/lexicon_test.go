@@ -14,8 +14,8 @@ func TestLoad(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := len(c.IDs()); got != 11 {
-		t.Fatalf("loaded %d Lexicons, want 11: %v", got, c.IDs())
+	if got := len(c.IDs()); got != 14 {
+		t.Fatalf("loaded %d Lexicons, want 14: %v", got, c.IDs())
 	}
 }
 
@@ -29,8 +29,8 @@ func TestCases(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(cases) != 143 {
-		t.Fatalf("found %d cases, want 143", len(cases))
+	if len(cases) != 149 {
+		t.Fatalf("found %d cases, want 149", len(cases))
 	}
 	for _, tc := range cases {
 		t.Run(tc.ID, func(t *testing.T) {

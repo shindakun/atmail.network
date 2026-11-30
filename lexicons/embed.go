@@ -8,5 +8,5 @@ import "embed"
 
 // FS holds every network.atmail Lexicon document.
 //
-//go:embed network/atmail/*.json
+//go:embed network/atmail/*.json network/atmail/adapter/*.json
 var FS embed.FS

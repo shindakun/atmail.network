@@ -10,9 +10,12 @@
         "network.atmail.mail",
         "network.atmail.state",
         "network.atmail.draft",
-        "network.atmail.label"
+        "network.atmail.label",
+        "network.atmail.adapter.retention",
+        "network.atmail.adapter.publicationAttempt",
+        "network.atmail.adapter.publication"
       ],
-      "description": "Private retained mail, saved drafts, custom labels, and mail state. Personal profile uses personalspace policy."
+      "description": "Private retained mail, saved drafts, custom labels, mail state, and import and publication bookkeeping. Personal profile uses personalspace policy."
     }
   }
 }

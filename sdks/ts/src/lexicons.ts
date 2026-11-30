@@ -2,6 +2,114 @@
 export const lexicons = [
   {
     lexicon: 1,
+    id: 'network.atmail.adapter.publication',
+    defs: {
+      main: {
+        type: 'record',
+        key: 'any',
+        description:
+          "Private confirmation that a delivery was published. Keyed by the CID string of {uri: deliveryUri}. Written after the sender's host confirms the delivery. Immutable.",
+        record: {
+          type: 'object',
+          required: ['version', 'uri', 'cid', 'confirmedAt'],
+          properties: {
+            version: {
+              type: 'integer',
+              const: 1,
+            },
+            uri: {
+              type: 'string',
+              format: 'at-uri',
+              description: 'Spaces record URI of the delivery.',
+            },
+            cid: {
+              type: 'string',
+              format: 'cid',
+              description: 'CID of the exact delivery record value.',
+            },
+            confirmedAt: {
+              type: 'string',
+              format: 'datetime',
+            },
+          },
+        },
+      },
+    },
+  },
+  {
+    lexicon: 1,
+    id: 'network.atmail.adapter.publicationAttempt',
+    defs: {
+      main: {
+        type: 'record',
+        key: 'any',
+        description:
+          'Private record that a delivery publication was attempted. Keyed by the CID string of {uri: deliveryUri}. Written before the delivery is published. Immutable.',
+        record: {
+          type: 'object',
+          required: ['version', 'uri', 'cid'],
+          properties: {
+            version: {
+              type: 'integer',
+              const: 1,
+            },
+            uri: {
+              type: 'string',
+              format: 'at-uri',
+              description: 'Spaces record URI of the delivery.',
+            },
+            cid: {
+              type: 'string',
+              format: 'cid',
+              description: 'CID of the exact delivery record value.',
+            },
+          },
+        },
+      },
+    },
+  },
+  {
+    lexicon: 1,
+    id: 'network.atmail.adapter.retention',
+    defs: {
+      main: {
+        type: 'record',
+        key: 'any',
+        description:
+          'Private import and deletion-suppression bookkeeping for one retained message. Keyed by the mail key. Written by the store owner in the same batch as the mail and state pair. Never leaves the store.',
+        record: {
+          type: 'object',
+          required: ['version', 'sender', 'messageId', 'recipient', 'status'],
+          properties: {
+            version: {
+              type: 'integer',
+              const: 1,
+            },
+            sender: {
+              type: 'string',
+              format: 'did',
+            },
+            messageId: {
+              type: 'ref',
+              ref: 'network.atmail.defs#uuid',
+            },
+            recipient: {
+              type: 'string',
+              format: 'did',
+            },
+            status: {
+              type: 'string',
+              enum: ['retained', 'deleted'],
+              description:
+                'retained: the mail and state pair exists. deleted: the pair was permanently deleted and import of this key is suppressed.',
+            },
+          },
+        },
+      },
+    },
+  },
+  {
+    lexicon: 1,
     id: 'network.atmail.declaration',
     defs: {
       main: {
@@ -564,9 +672,12 @@ export const lexicons = [
           'network.atmail.state',
           'network.atmail.draft',
           'network.atmail.label',
+          'network.atmail.adapter.retention',
+          'network.atmail.adapter.publicationAttempt',
+          'network.atmail.adapter.publication',
         ],
         description:
-          'Private retained mail, saved drafts, custom labels, and mail state. Personal profile uses personalspace policy.',
+          'Private retained mail, saved drafts, custom labels, mail state, and import and publication bookkeeping. Personal profile uses personalspace policy.',
       },
     },
   },
