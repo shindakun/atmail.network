@@ -57,7 +57,7 @@ func SelectVersion(advertised, supported []int64) int64 {
 }
 
 // Blob checks attachment bytes against their blob reference.
-func Blob(ref *atdata.Blob, data []byte) error {
+func Blob(ref atdata.Blob, data []byte) error {
 	if int64(len(data)) != ref.Size {
 		return &Error{Code: BlobSizeMismatch}
 	}
