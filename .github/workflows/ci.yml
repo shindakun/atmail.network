@@ -57,7 +57,7 @@ jobs:
         uses: golangci/golangci-lint-action@v9
         with:
           # golangci-lint-action v9 supports the v2 config schema this repo uses.
-          version: v2.12
+          version: v2.15
 
   docs:
     name: Docs (markdownlint)
@@ -66,7 +66,7 @@ jobs:
       - uses: actions/checkout@v7
       - name: markdownlint
         # Config is .markdownlint-cli2.jsonc, discovered automatically.
-        uses: DavidAnson/markdownlint-cli2-action@v24
+        uses: DavidAnson/markdownlint-cli2-action@v25
         with:
           globs: |
             **/*.md

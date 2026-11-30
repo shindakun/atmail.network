@@ -4,7 +4,7 @@
   //
   // Note on versions: there is no "markdownlint v2" package. The tool is
   // markdownlint-cli2 (0.23.x), the rule library is markdownlint (0.41.x), and
-  // the GitHub Action is at v24. What is versioned "2" here is this config
+  // the GitHub Action is at v25. What is versioned "2" here is this config
   // schema: the object-under-"config" form, which is what cli2 expects.
   "config": {
     "default": true,
