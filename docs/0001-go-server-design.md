@@ -127,7 +127,7 @@ three with SQLite.
 
 | Dependency | Use |
 | --- | --- |
-| Go stdlib | `net/http`, `crypto/ecdh`, `crypto/ecdsa`, `crypto/hkdf`, `crypto/hmac`, `crypto/sha256`, `crypto/aes`, `crypto/cipher`, `encoding/json`, `log/slog`, `database/sql`, `embed`. |
+| Go stdlib | `net/http`, `crypto/hpke`, `crypto/ecdh`, `crypto/ecdsa`, `crypto/hmac`, `crypto/sha256`, `crypto/aes`, `crypto/cipher`, `encoding/json`, `log/slog`, `database/sql`, `embed`. |
 | `github.com/bluesky-social/indigo` | `atproto/syntax` (DIDs, NSIDs, space URIs, space refs), `atproto/atdata` (CBOR, CID links, blobs), `atproto/identity` (DID resolution), `atproto/atcrypto` (P-256 and secp256k1 keys), `atproto/auth/oauth`, `dasl/star` (STAR read), `api/atproto` (generated `com.atproto.space.*` and `memberspace.*` types). |
 | `lukechampine.com/blake3` | LtHash element expansion. indigo already depends on it. |
 | `github.com/glebarez/go-sqlite` | `atmaild` database, through `database/sql`. Pure Go over `modernc.org/sqlite`. The library does not import it. |
@@ -145,11 +145,11 @@ The Go port covers the parts the SDK calls:
 | --- | --- | --- |
 | `credential.ts` | Space credential and delegation token parse. Expiry read. | `encoding/json`, `encoding/base64` |
 | `http-signature.ts` | RFC 9421 request signatures, `ecdsa-p256-sha256`. `createSpaceSigHeaders`. | `crypto/ecdsa`, a structured-field parser (stdlib has none) |
-| `kem.ts` | DHKEM(P-256, HKDF-SHA256), HPKE export-only key schedule. `encapsulate`. | `crypto/ecdh`, `crypto/hkdf` |
+| `kem.ts` | DHKEM(P-256, HKDF-SHA256), HPKE export-only key schedule. `encapsulate`. | `crypto/hpke` |
 | `mac.ts` | Record and commit MAC profiles. `formatMacRequest`, `verifyRecordMac`, `verifyCommitMac`. | `crypto/hmac`, `crypto/sha256` |
 | `lthash.ts` | LtHash repo digest with BLAKE3 expansion. | `lukechampine.com/blake3` |
 | `repo-commit.ts` | `RepoCommit` digest accumulator, `verifyCommit`. | `atmail/encoding` |
-| `sync/consumer.ts` | `verifyRepoStarFull`, op application. | `dasl/star` |
+| `sync/consumer.ts` | `verifyRepoStarFull`, op application. | A strict STAR reader (G21) |
 
 Every ported function runs the upstream vectors from `packages/space/src/*.test.ts`
 as Go table tests.
@@ -425,7 +425,8 @@ a bug in one of them or in the spec.
 | G17 | Everything targets one unreleased Spaces revision in PDS dev mode. The Spaces API can change. | `e2e/upstream.json` | Pin indigo to a commit with matching Lexicons. |
 | G18 | A multi-user server reads every user's plaintext mail and Bcc lists. | spec §9 | Trust model in §9.3. |
 | G19 | Each pending send holds up to 25 MiB of attachment bytes (aggregate limit, spec §5.5). | spec §5.7 | 7-day expiry for failed sends. |
-| G20 | indigo `syntax.ParseATURI` rejects `at:space/...` record URIs. The Lexicon `at-uri` format on `received.deliveryUri` fails in indigo's validator. | indigo `atproto/lexicon` | M0: check that field with `syntax.ParseSpaceURI`. See [0002](0002-m0-plan.md). |
+| G20 | indigo `syntax.ParseATURI` rejects `at:space/...` record URIs. The Lexicon `at-uri` format on `received.deliveryUri` fails in indigo's validator. | indigo `atproto/lexicon` | Closed in M0. `atmail/lexicon` checks the field as a full Spaces record URI. See [0002](0002-m0-plan.md). |
+| G21 | indigo `dasl/star` does not reject non-minimal varints or non-canonical meta. Upstream STAR does. | indigo `dasl/star` | Strict reader in M1. See [0003](0003-m1-plan.md). |
 
 ## 16 Decisions
 
