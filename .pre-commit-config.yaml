@@ -5,7 +5,7 @@
 repos:
   # Generic hygiene.
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
@@ -59,6 +59,6 @@ repos:
 
   # Markdown lint (config is .markdownlint-cli2.jsonc, discovered automatically).
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.23.2
+    rev: v0.24.2
     hooks:
       - id: markdownlint-cli2
