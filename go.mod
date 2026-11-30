@@ -2,7 +2,12 @@ module github.com/shindakun/atmail.network
 
 go 1.27
 
-require github.com/bluesky-social/indigo v0.0.0-20261126035822-0cd86484540e
+require (
+	github.com/bluesky-social/indigo v0.0.0-20261126035822-0cd86484540e
+	github.com/ipfs/go-cid v0.6.2
+	github.com/ipfs/go-ipld-cbor v0.1.0
+	github.com/multiformats/go-multihash v0.2.3
+)
 
 require (
 	github.com/beorn7/perks v1.0.1 // indirect
@@ -10,9 +15,7 @@ require (
 	github.com/earthboundkid/versioninfo/v2 v2.24.1 // indirect
 	github.com/hashicorp/golang-lru/v2 v2.0.7 // indirect
 	github.com/ipfs/go-block-format v0.2.0 // indirect
-	github.com/ipfs/go-cid v0.6.2 // indirect
 	github.com/ipfs/go-ipfs-util v0.0.3 // indirect
-	github.com/ipfs/go-ipld-cbor v0.1.0 // indirect
 	github.com/ipfs/go-ipld-format v0.6.0 // indirect
 	github.com/klauspost/cpuid/v2 v2.4.0 // indirect
 	github.com/matttproud/golang_protobuf_extensions/v2 v2.0.0 // indirect
@@ -21,7 +24,6 @@ require (
 	github.com/multiformats/go-base32 v0.1.0 // indirect
 	github.com/multiformats/go-base36 v0.2.0 // indirect
 	github.com/multiformats/go-multibase v0.3.0 // indirect
-	github.com/multiformats/go-multihash v0.2.3 // indirect
 	github.com/multiformats/go-varint v0.1.0 // indirect
 	github.com/polydawn/refmt v0.90.0 // indirect
 	github.com/prometheus/client_golang v1.17.0 // indirect
