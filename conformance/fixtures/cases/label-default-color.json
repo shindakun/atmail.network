@@ -1,0 +1,14 @@
+{
+  "id": "label-default-color",
+  "value": {
+    "$type": "network.atmail.label",
+    "name": "Work"
+  },
+  "context": {
+    "recordKey": "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+  },
+  "expect": {
+    "lexicon": true,
+    "atmail": true
+  }
+}

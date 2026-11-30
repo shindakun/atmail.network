@@ -1,0 +1,31 @@
+{
+  "name": "atmail-protocol",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "check:spaces": "node scripts/check-spaces-source.mjs",
+    "test:sdk": "npm --prefix sdks/ts test",
+    "test:e2e": "node e2e/run.mjs",
+    "test:e2e:unit": "node --experimental-strip-types --test e2e/tests/control.test.ts e2e/tests/latency.test.ts",
+    "bench:latency": "node e2e/run.mjs --latency",
+    "demo": "node e2e/run.mjs --demo",
+    "demo:stop": "node e2e/demo-stop.mjs",
+    "demo:check": "node e2e/run.mjs --demo-test"
+  },
+  "devDependencies": {
+    "@atproto/lex-cbor": "0.1.11",
+    "@atproto/lex-data": "0.1.11",
+    "@atproto/lex-document": "0.1.19",
+    "@atproto/lex-json": "0.1.11",
+    "@atproto/syntax": "0.7.9",
+    "@ipld/dag-cbor": "11.0.0",
+    "esbuild": "0.28.2",
+    "multiformats": "14.0.8"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "@atmail/sdk",
+  "version": "0.0.0",
+  "description": "TypeScript client and protocol tools for Atmail over AT Protocol Spaces",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "docs",
+    "examples"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "check:generated": "node scripts/generate.mjs --check",
+    "build": "npm run check:generated && tsc -p tsconfig.json",
+    "test": "npm run check && node --test tests/*.test.mjs",
+    "prepack": "npm run build",
+    "check:types": "tsc -p tsconfig.tests.json",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm run format:check && npm run build && npm run check:types"
+  },
+  "dependencies": {
+    "@atproto/lex-cbor": "0.1.11",
+    "@atproto/lex-data": "0.1.11",
+    "@atproto/lex-document": "0.1.19",
+    "@atproto/lex-json": "0.1.11",
+    "@atproto/syntax": "0.7.9"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.8",
+    "globals": "16.5.0",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  },
+  "peerDependencies": {
+    "@atproto/space": "0.0.1",
+    "@atproto/crypto": "0.5.8",
+    "@atproto/identity": "0.5.27"
+  }
+}

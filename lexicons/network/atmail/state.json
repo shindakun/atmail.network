@@ -1,0 +1,50 @@
+{
+  "lexicon": 1,
+  "id": "network.atmail.state",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "description": "Mutable private mail state. Incoming copies use inbox; outgoing copies use outbox after all intended delivery publications are confirmed. Outbox requires sentAt. Labels must be distinct. Key matches mail. Updates use whole-record CID CAS. Whole-record ceiling: 131072 bytes.",
+      "record": {
+        "type": "object",
+        "required": [
+          "read",
+          "placement",
+          "labels"
+        ],
+        "properties": {
+          "read": {
+            "type": "boolean"
+          },
+          "placement": {
+            "type": "string",
+            "enum": [
+              "inbox",
+              "outbox"
+            ],
+            "description": "Incoming or published outgoing mail. Archiving, trashing, and screening use fixed labels without changing placement."
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "maxLength": 100,
+            "description": "Fixed names archive, trash, screen, or lowercase UUIDv4 custom label keys. Fixed labels need no label records. screen is valid only in inbox. The 100-entry limit includes both kinds."
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 65536
+          },
+          "sentAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "First confirmed publication time, recorded when all intended delivery publications are confirmed. Preserved across label changes."
+          }
+        }
+      }
+    }
+  }
+}

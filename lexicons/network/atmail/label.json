@@ -1,0 +1,31 @@
+{
+  "lexicon": 1,
+  "id": "network.atmail.label",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "description": "Custom private label keyed by lowercase UUIDv4. Name must contain non-whitespace. Duplicate names are allowed. Whole-record ceiling: 4096 bytes. Fixed labels use literal names in state.labels and have no records.",
+      "record": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "maxGraphemes": 64
+          },
+          "color": {
+            "type": "string",
+            "minLength": 7,
+            "maxLength": 7,
+            "description": "Lowercase #rrggbb; Atmail validation checks the hexadecimal pattern."
+          }
+        }
+      }
+    }
+  }
+}

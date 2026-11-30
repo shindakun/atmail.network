@@ -1,0 +1,9 @@
+{
+  "$type": "network.atmail.state",
+  "read": true,
+  "placement": "outbox",
+  "labels": [
+    "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+  ],
+  "sentAt": "2026-11-28T18:00:01.000Z"
+}

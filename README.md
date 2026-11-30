@@ -1,0 +1,75 @@
+# Atmail proposal
+
+Draft schemas and conformance fixtures for a mail on atproto spaces.
+[specs/README.md](specs/README.md) is authoritative for protocol behavior.
+
+- [Lexicon schemas](lexicons/network/atmail): 11 documents under `network.atmail`.
+- [TypeScript SDK](sdks/ts/README.md): mail client, typed protocol tools, and adapter interfaces.
+- [Conformance fixtures](conformance/README.md): record cases, size boundaries,
+  canonical encodings, and provider/client scenarios.
+- [Docker network tests](e2e/README.md): real Spaces PDSes, private did:web
+  accounts, topology and fault scenarios, and explicit capability reporting.
+- [Delivery latency benchmark](e2e/benchmarks/README.md): warm/cold SDK clients,
+  topology and network-delay comparisons, with publication/discovery/retention timings.
+
+```ts
+import { AtmailClient } from '@atmail/sdk'
+
+const client = new AtmailClient({
+  session, // OAuthSession, or an authenticated agent.sessionManager.
+  mailbox: 'at:space/did:example:alice/network.atmail.mailbox/self',
+  store: 'at:space/did:example:alice/network.atmail.store/self',
+})
+
+const sent = await client.send({
+  to: ['bob.example'], // Handles or DIDs; resolved and pinned before publishing.
+  subject: 'Meeting notes',
+  text: 'Here are the **notes** from today.',
+  attachments: [
+    {
+      name: 'notes.txt',
+      mimeType: 'text/plain',
+      bytes: new TextEncoder().encode('Discuss the prototype.'),
+    },
+  ],
+})
+
+await client.reply(parent.recordKey, {
+  to: ['bob.example'],
+  cc: ['carol.example'],
+  text: 'Adding Carol to the conversation.',
+})
+
+await client.syncMailbox()
+const page = await client.listMail({ view: 'inbox', limit: 50 })
+
+for (const mail of page.items) {
+  console.log(mail.envelope, mail.state)
+
+  await mail.markRead()
+  await mail.archive()
+  await mail.trash()
+  await mail.restore() // Removes trash; other labels stay unchanged.
+}
+```
+
+Use Node.js 22 or later:
+
+```sh
+npm ci
+npm run check
+npm test
+
+# SDK dependencies and tests
+npm --prefix sdks/ts ci
+npm run test:sdk
+```
+
+The spec expects future record-CID CAS support inside Spaces `applyWrites`.
+These files define no provisional CAS wire fields, delivery receipts, encrypted
+mail profile, or offline-edit protocol. Transaction and lifecycle behavior must
+be checked against an implementation when that dependency is available.
+
+## Example webapp
+
+Run `npm run demo` with Docker running, then open http://127.0.0.1:4173. The app uses three temporary accounts on the integration suite’s Spaces PDSes. Stop and erase the workspace with `npm run demo:stop`. See [the example README](examples/webapp/README.md) for architecture, limitations, and checks.

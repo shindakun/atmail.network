@@ -1,0 +1,116 @@
+name: atmail-e2e
+
+x-pds: &pds
+  image: atmail-spaces-build:355b73380411
+  command: ['node', '--enable-source-maps', 'services/pds/index.ts']
+  networks: [private]
+  env_file: '${ATMAIL_PDS_ENV}'
+  environment: &environment
+    PDS_PORT: '3000'
+    PDS_DATA_DIRECTORY: /data
+    PDS_BLOBSTORE_DISK_LOCATION: /data/blobs
+    PDS_INVITE_REQUIRED: 'false'
+    PDS_DEV_MODE: 'true'
+    PDS_DISABLE_SSRF_PROTECTION: 'true'
+    PDS_DID_PLC_URL: https://identity.test
+    PDS_CRAWLERS: ''
+    NODE_EXTRA_CA_CERTS: /pki/ca.pem
+    LOG_LEVEL: info
+    LOG_ENABLED: 'true'
+  healthcheck:
+    test:
+      [
+        'CMD',
+        'node',
+        '-e',
+        "fetch('http://localhost:3000/xrpc/_health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+      ]
+    interval: 2s
+    timeout: 2s
+    retries: 90
+
+services:
+  pds-a:
+    <<: *pds
+    environment: { <<: *environment, PDS_HOSTNAME: pds-a.test }
+    volumes: ['pds-a:/data', '${ATMAIL_PKI}:/pki:ro']
+  pds-b:
+    <<: *pds
+    environment: { <<: *environment, PDS_HOSTNAME: pds-b.test }
+    volumes: ['pds-b:/data', '${ATMAIL_PKI}:/pki:ro']
+  pds-c:
+    <<: *pds
+    environment: { <<: *environment, PDS_HOSTNAME: pds-c.test }
+    volumes: ['pds-c:/data', '${ATMAIL_PKI}:/pki:ro']
+  gateway:
+    image: atmail-network-suite:local
+    command: ['node', 'src/gateway.ts']
+    environment:
+      PKI_DIRECTORY: /pki
+      ARTIFACT_DIRECTORY: /artifacts
+    volumes: ['${ATMAIL_PKI}:/pki:ro', '${ATMAIL_ARTIFACTS}:/artifacts']
+    networks:
+      private:
+        aliases:
+          [
+            pds-a.test,
+            pds-b.test,
+            pds-c.test,
+            identity.test,
+            client-a.test,
+            client-b.test,
+          ]
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://localhost:8080/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+        ]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  demo:
+    image: atmail-network-suite:local
+    command: ['node', '../examples/webapp/server.ts']
+    environment:
+      NODE_EXTRA_CA_CERTS: /pki/ca.pem
+      ATMAIL_DEMO_ORIGIN: '${ATMAIL_DEMO_ORIGIN:-http://127.0.0.1:4173}'
+    volumes: ['${ATMAIL_PKI}:/pki:ro']
+    networks: [private]
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://localhost:4173/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+        ]
+      interval: 2s
+      timeout: 2s
+      retries: 90
+  tests:
+    image: atmail-network-suite:local
+    environment:
+      NODE_EXTRA_CA_CERTS: /pki/ca.pem
+      ARTIFACT_DIRECTORY: /artifacts
+      ATMAIL_STRICT_CAPABILITIES: '${ATMAIL_STRICT_CAPABILITIES:-0}'
+      ATMAIL_TEST_EXPIRY: '${ATMAIL_TEST_EXPIRY:-0}'
+      ATMAIL_DEMO_ORIGIN: '${ATMAIL_DEMO_ORIGIN:-http://127.0.0.1:4173}'
+      ATMAIL_TEST_PATTERN: '${ATMAIL_TEST_PATTERN:-.}'
+    volumes: ['${ATMAIL_PKI}:/pki:ro', '${ATMAIL_ARTIFACTS}:/artifacts']
+    networks: [private]
+    depends_on:
+      gateway: { condition: service_healthy }
+      pds-a: { condition: service_healthy }
+      pds-b: { condition: service_healthy }
+      pds-c: { condition: service_healthy }
+
+networks:
+  private:
+    internal: true
+volumes:
+  pds-a:
+  pds-b:
+  pds-c:

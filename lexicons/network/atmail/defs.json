@@ -1,0 +1,122 @@
+{
+  "lexicon": 1,
+  "id": "network.atmail.defs",
+  "description": "Shared field contracts. Cross-field, identity, and whole-record limits are specified in specs/README.md and exercised by conformance fixtures.",
+  "defs": {
+    "uuid": {
+      "type": "string",
+      "minLength": 36,
+      "maxLength": 36,
+      "description": "Lowercase UUIDv4. Version and variant bits are enforced by Atmail validation."
+    },
+    "messageRef": {
+      "type": "object",
+      "required": [
+        "sender",
+        "messageId",
+        "envelopeCid"
+      ],
+      "properties": {
+        "sender": {
+          "type": "string",
+          "format": "did"
+        },
+        "messageId": {
+          "type": "ref",
+          "ref": "network.atmail.defs#uuid"
+        },
+        "envelopeCid": {
+          "type": "cid-link"
+        }
+      }
+    },
+    "file": {
+      "type": "object",
+      "required": [
+        "attachment",
+        "name"
+      ],
+      "properties": {
+        "attachment": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "advertisedLimits": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "maxDeliveryBytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxAttachments": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxAttachmentBytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxTotalAttachmentBytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "received": {
+      "type": "object",
+      "required": [
+        "sender",
+        "deliveryUri",
+        "deliveryCid",
+        "receivedAt"
+      ],
+      "properties": {
+        "sender": {
+          "type": "string",
+          "format": "did"
+        },
+        "deliveryUri": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "Full Spaces record URI, at:space/{authority}/{spaceType}/{spaceKey}/{writer}/{collection}/{rkey}."
+        },
+        "deliveryCid": {
+          "type": "cid-link"
+        },
+        "receivedAt": {
+          "type": "string",
+          "format": "datetime"
+        }
+      }
+    },
+    "sentRecipient": {
+      "type": "object",
+      "description": "One intended recipient on a sender-private retained mail record. No publication progress is recorded.",
+      "required": [
+        "did",
+        "role"
+      ],
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "to",
+            "cc",
+            "bcc"
+          ]
+        }
+      }
+    }
+  }
+}

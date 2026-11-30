@@ -1,0 +1,16 @@
+{
+  "id": "non-hex-label-color",
+  "value": {
+    "$type": "network.atmail.label",
+    "name": "Work",
+    "color": "#xxxxxx"
+  },
+  "context": {
+    "recordKey": "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+  },
+  "expect": {
+    "lexicon": true,
+    "atmail": false,
+    "code": "InvalidLabelColor"
+  }
+}

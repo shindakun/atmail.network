@@ -1,0 +1,74 @@
+{
+  "id": "valid-mail-sent-self-import",
+  "value": {
+    "$type": "network.atmail.mail",
+    "envelope": {
+      "$type": "network.atmail.envelope",
+      "contents": {
+        "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+        "sender": "did:example:alice",
+        "to": [
+          "did:example:bob",
+          "did:example:alice"
+        ],
+        "cc": [],
+        "subject": "Meeting notes",
+        "files": [
+          {
+            "attachment": 0,
+            "name": "notes.txt"
+          }
+        ],
+        "createdAt": "2026-11-28T18:00:00.000Z",
+        "body": {
+          "$type": "network.atmail.markdown",
+          "text": "Here are the **notes**."
+        }
+      },
+      "attachments": [
+        {
+          "$type": "blob",
+          "ref": {
+            "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+          },
+          "mimeType": "text/plain",
+          "size": 21
+        }
+      ]
+    },
+    "envelopeCid": {
+      "$link": "bafyreifbvydgd5woo6iojxowfpylefaituvpgzbm2zyllqz3en2r4zpkxq"
+    },
+    "storedAt": "2026-11-28T18:00:00.000Z",
+    "recipients": [
+      {
+        "did": "did:example:bob",
+        "role": "to"
+      },
+      {
+        "did": "did:example:carol",
+        "role": "bcc"
+      },
+      {
+        "did": "did:example:alice",
+        "role": "to"
+      }
+    ],
+    "received": {
+      "sender": "did:example:alice",
+      "deliveryUri": "at:space/did:example:alice/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/one",
+      "deliveryCid": {
+        "$link": "bafyreif2j65uflcrlatho7vtfual3vqh3qez4j6fb6u2uh3qhubqxgnzqi"
+      },
+      "receivedAt": "2026-11-28T18:00:00.000Z"
+    }
+  },
+  "context": {
+    "recordKey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+    "ownerDid": "did:example:alice"
+  },
+  "expect": {
+    "lexicon": true,
+    "atmail": true
+  }
+}

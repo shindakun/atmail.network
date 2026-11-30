@@ -1,0 +1,1245 @@
+{
+  "formatVersion": 1,
+  "note": "Provider/client scenarios. No provider exists here; npm test does not claim to execute these workflows.",
+  "scenarios": [
+    {
+      "id": "ambiguous-send-after-local-work-loss",
+      "spec": [
+        "5.7",
+        "10.3",
+        "10.6"
+      ],
+      "initialRecords": [],
+      "absentRecords": [
+        "mail-sent",
+        "mail-sent-state",
+        "draft"
+      ],
+      "actions": [
+        {
+          "action": "discardClientManagedWork"
+        },
+        {
+          "action": "reconcileUncertainSend"
+        }
+      ],
+      "expect": {
+        "newSend": false,
+        "newDraft": false,
+        "automaticPublication": false,
+        "newRetainedPairs": 0
+      }
+    },
+    {
+      "id": "duplicate-import-preserves-organization",
+      "spec": [
+        "5.3",
+        "7"
+      ],
+      "initialRecords": [
+        "mail",
+        "state",
+        "delivery"
+      ],
+      "actions": [
+        {
+          "action": "markRead"
+        },
+        {
+          "action": "addLabel",
+          "label": "archive"
+        },
+        {
+          "action": "importSameDelivery"
+        },
+        {
+          "action": "refireNotification"
+        },
+        {
+          "action": "resynchronize"
+        }
+      ],
+      "expect": {
+        "retainedPairs": 1,
+        "read": true,
+        "placement": "inbox",
+        "firstImportProvenanceUnchanged": true,
+        "labels": [
+          "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+          "archive"
+        ]
+      }
+    },
+    {
+      "id": "deleted-mail-is-not-reimported",
+      "spec": [
+        "7",
+        "10.6"
+      ],
+      "initialRecords": [
+        "mail",
+        "state",
+        "delivery"
+      ],
+      "actions": [
+        {
+          "action": "permanentlyDeleteRetainedPair"
+        },
+        {
+          "action": "migrateStore"
+        },
+        {
+          "action": "importSameDelivery"
+        }
+      ],
+      "expect": {
+        "retainedPairs": 0,
+        "duplicateSuppressionPortable": true
+      }
+    },
+    {
+      "id": "missed-notification-does-not-republish",
+      "spec": [
+        "5.4",
+        "6",
+        "7"
+      ],
+      "initialRecords": [
+        "delivery"
+      ],
+      "actions": [
+        {
+          "action": "dropWriteNotification"
+        },
+        {
+          "action": "advanceClock",
+          "seconds": 1209600
+        },
+        {
+          "action": "refireNotification"
+        },
+        {
+          "action": "resynchronizeReceiver"
+        }
+      ],
+      "expect": {
+        "deliveryValueUnchanged": true,
+        "deliveryCidUnchanged": true,
+        "newDeliveries": 0,
+        "eligibleForImport": true
+      }
+    },
+    {
+      "id": "sent-recipients-portable-without-pending-work",
+      "spec": [
+        "5.3",
+        "5.7",
+        "10"
+      ],
+      "initialRecords": [
+        "mail-sent",
+        "mail-sent-state"
+      ],
+      "actions": [
+        {
+          "action": "runDeliveryCleanup"
+        },
+        {
+          "action": "snapshotPublishedDeliveries"
+        },
+        {
+          "action": "discardClientManagedWork"
+        },
+        {
+          "action": "migrateStore"
+        },
+        {
+          "action": "openWithAnotherClient"
+        }
+      ],
+      "expect": {
+        "sentRecipientsUnchanged": true,
+        "bccPreserved": true,
+        "envelopeCidUnchanged": true,
+        "pendingWorkRecoveryRequired": false,
+        "newDeliveriesSinceSnapshot": 0,
+        "placement": "outbox",
+        "sentAtUnchanged": true
+      }
+    },
+    {
+      "id": "switch-clients-with-unfinished-send",
+      "spec": [
+        "5.7",
+        "10",
+        "10.3"
+      ],
+      "initialRecords": [
+        "draft"
+      ],
+      "actions": [
+        {
+          "action": "interruptBeforeFirstPublication"
+        },
+        {
+          "action": "discardClientManagedWork"
+        },
+        {
+          "action": "openWithAnotherClient"
+        }
+      ],
+      "expect": {
+        "retainedPairs": 0,
+        "newDeliveries": 0,
+        "newSend": false,
+        "savedDraftUnchanged": true
+      },
+      "absentRecords": [
+        "mail-sent",
+        "mail-sent-state"
+      ],
+      "initialClientState": {
+        "sharedDraft": true,
+        "allIntendedDeliveriesConfirmed": false,
+        "preparedMailRecord": "mail-sent",
+        "preparedStateRecord": "mail-sent-state"
+      }
+    },
+    {
+      "id": "sent-copy-save-uncertain-after-deletion",
+      "spec": [
+        "10.2",
+        "10.3",
+        "10.6"
+      ],
+      "initialRecords": [
+        "mail-sent",
+        "mail-sent-state"
+      ],
+      "initialClientState": {
+        "storeCommitOutcome": "unknown",
+        "preparedMailRecord": "mail-sent",
+        "preparedStateRecord": "mail-sent-state",
+        "sharedDraft": false,
+        "allIntendedDeliveriesConfirmed": true
+      },
+      "actions": [
+        {
+          "action": "permanentlyDeleteRetainedPairFromAnotherClient"
+        },
+        {
+          "action": "reconcileUncertainCopySave"
+        }
+      ],
+      "expect": {
+        "retainedPairs": 0,
+        "createRetryFromAbsence": false,
+        "newSend": false,
+        "newDraft": false,
+        "newDeliveries": 0,
+        "outcome": "uncertain"
+      }
+    },
+    {
+      "id": "import-policy-preserved-on-duplicates",
+      "spec": [
+        "5.3.4",
+        "7"
+      ],
+      "initialRecords": [
+        "delivery",
+        "label"
+      ],
+      "actions": [
+        {
+          "action": "configureImportPolicy",
+          "initialState": {
+            "read": true,
+            "placement": "inbox",
+            "labels": [
+              "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+              "archive"
+            ]
+          }
+        },
+        {
+          "action": "importDelivery"
+        },
+        {
+          "action": "configureImportPolicy",
+          "initialState": {
+            "read": false,
+            "placement": "inbox",
+            "labels": []
+          }
+        },
+        {
+          "action": "importSameDelivery"
+        },
+        {
+          "action": "refireNotification"
+        },
+        {
+          "action": "resynchronize"
+        }
+      ],
+      "expect": {
+        "retainedPairs": 1,
+        "read": true,
+        "placement": "inbox",
+        "labels": [
+          "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+          "archive"
+        ],
+        "sentAtAbsent": true,
+        "firstImportProvenanceUnchanged": true
+      }
+    },
+    {
+      "id": "foreground-receiver-imports-on-return",
+      "spec": [
+        "4",
+        "5.4",
+        "6"
+      ],
+      "appliesWhen": "foreground-only-receiver",
+      "initialRecords": [
+        "delivery"
+      ],
+      "actions": [
+        {
+          "action": "closeReceivingClient"
+        },
+        {
+          "action": "advanceClock",
+          "seconds": 1209600
+        },
+        {
+          "action": "assertDeliveryAndBlobsStillAvailable"
+        },
+        {
+          "action": "openReceivingClient"
+        },
+        {
+          "action": "resynchronizeReceiver"
+        }
+      ],
+      "expect": {
+        "importsWhileClientClosed": 0,
+        "retainedPairsAfterReturn": 1,
+        "deliveryValueUnchanged": true,
+        "newDeliveries": 0
+      }
+    },
+    {
+      "id": "concurrent-importers-preserve-winning-state",
+      "spec": [
+        "4",
+        "5.3.4",
+        "7",
+        "10"
+      ],
+      "appliesWhen": "multiple-importers",
+      "initialRecords": [
+        "delivery",
+        "label"
+      ],
+      "actions": [
+        {
+          "action": "raceInitialImports",
+          "importers": [
+            {
+              "id": "A",
+              "initialState": {
+                "read": false,
+                "placement": "inbox",
+                "labels": []
+              }
+            },
+            {
+              "id": "B",
+              "initialState": {
+                "read": true,
+                "placement": "inbox",
+                "labels": [
+                  "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+                  "archive"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "action": "retryLosingImport"
+        },
+        {
+          "action": "resynchronizeAllImporters"
+        },
+        {
+          "action": "permanentlyDeleteRetainedPair"
+        },
+        {
+          "action": "resynchronizeAllImporters"
+        }
+      ],
+      "expect": {
+        "initialSuccessfulImports": 1,
+        "retainedPairsBeforeDeletion": 1,
+        "organizationMatchesWinningImporter": true,
+        "firstImportProvenanceUnchanged": true,
+        "retainedPairsAfterDeletion": 0,
+        "deletedMailNotRecreated": true
+      }
+    },
+    {
+      "id": "partial-publication-before-sent-copy",
+      "spec": [
+        "5.7",
+        "7",
+        "10.3"
+      ],
+      "initialRecords": [],
+      "initialClientState": {
+        "sharedDraft": false,
+        "preparedMailRecord": "mail-sent",
+        "preparedStateRecord": "mail-sent-state",
+        "deliveryTemplate": "delivery",
+        "publicationTargets": [
+          "did:example:bob",
+          "did:example:carol"
+        ],
+        "allIntendedDeliveriesConfirmed": false
+      },
+      "actions": [
+        {
+          "action": "publishDelivery",
+          "recipient": "did:example:bob",
+          "result": "confirmed",
+          "confirmedAt": "2026-11-28T18:00:01.000Z"
+        },
+        {
+          "action": "publishDelivery",
+          "recipient": "did:example:carol",
+          "result": "definiteFailure"
+        },
+        {
+          "action": "assertNoSentCopy"
+        },
+        {
+          "action": "retryOriginalDelivery",
+          "recipient": "did:example:carol",
+          "result": "confirmed",
+          "confirmedAt": "2026-11-28T18:00:02.000Z"
+        },
+        {
+          "action": "saveSentCopy"
+        }
+      ],
+      "expect": {
+        "firstPrivateCopyAfterAllPublications": true,
+        "retainedPairs": 1,
+        "placement": "outbox",
+        "sentAt": "2026-11-28T18:00:01.000Z",
+        "privateRecipients": [
+          "did:example:bob",
+          "did:example:carol"
+        ],
+        "bobPublicationAttempts": 1,
+        "carolRetryPreservedIdentityAndValue": true,
+        "synchronizedPendingWorkRecords": 0
+      }
+    },
+    {
+      "id": "abandoned-partial-send-has-no-sent-copy",
+      "spec": [
+        "5.7",
+        "7",
+        "10.3"
+      ],
+      "initialRecords": [],
+      "initialClientState": {
+        "sharedDraft": false,
+        "preparedMailRecord": "mail-sent",
+        "preparedStateRecord": "mail-sent-state",
+        "deliveryTemplate": "delivery",
+        "publicationTargets": [
+          "did:example:bob",
+          "did:example:carol"
+        ],
+        "allIntendedDeliveriesConfirmed": false
+      },
+      "actions": [
+        {
+          "action": "publishDelivery",
+          "recipient": "did:example:bob",
+          "result": "confirmed"
+        },
+        {
+          "action": "publishDelivery",
+          "recipient": "did:example:carol",
+          "result": "definiteFailure"
+        },
+        {
+          "action": "abandonLocalSend"
+        },
+        {
+          "action": "discardClientManagedWork"
+        },
+        {
+          "action": "openWithAnotherClient"
+        }
+      ],
+      "expect": {
+        "retainedPairs": 0,
+        "bobDeliveryRemainsAvailable": true,
+        "additionalPublications": 0,
+        "newSend": false
+      }
+    },
+    {
+      "id": "uncertain-publication-reconciles-original-record",
+      "spec": [
+        "5.7",
+        "7",
+        "10.3"
+      ],
+      "initialRecords": [],
+      "initialClientState": {
+        "sharedDraft": false,
+        "preparedMailRecord": "mail-sent",
+        "preparedStateRecord": "mail-sent-state",
+        "deliveryTemplate": "delivery",
+        "publicationTargets": [
+          "did:example:bob",
+          "did:example:carol"
+        ],
+        "allIntendedDeliveriesConfirmed": false
+      },
+      "actions": [
+        {
+          "action": "publishDelivery",
+          "recipient": "did:example:bob",
+          "result": "committedResponseLost"
+        },
+        {
+          "action": "assertNoSentCopy"
+        },
+        {
+          "action": "readOriginalDelivery",
+          "recipient": "did:example:bob",
+          "result": "exactValueConfirmed"
+        },
+        {
+          "action": "publishDelivery",
+          "recipient": "did:example:carol",
+          "result": "confirmed"
+        },
+        {
+          "action": "saveSentCopy"
+        }
+      ],
+      "expect": {
+        "bobPublicationAttempts": 1,
+        "deliveryIdentitiesUnchanged": true,
+        "retainedPairs": 1,
+        "placement": "outbox",
+        "copySavedAfterAllPublications": true
+      }
+    },
+    {
+      "id": "copy-save-failure-retries-without-publication",
+      "spec": [
+        "5.7",
+        "7",
+        "10.3"
+      ],
+      "initialRecords": [],
+      "initialClientState": {
+        "sharedDraft": false,
+        "preparedMailRecord": "mail-sent",
+        "preparedStateRecord": "mail-sent-state",
+        "deliveryTemplate": "delivery",
+        "publicationTargets": [
+          "did:example:bob",
+          "did:example:carol"
+        ],
+        "allIntendedDeliveriesConfirmed": false
+      },
+      "actions": [
+        {
+          "action": "publishAllIntendedDeliveries",
+          "result": "confirmed"
+        },
+        {
+          "action": "saveSentCopy",
+          "result": "definitelyNotCommitted"
+        },
+        {
+          "action": "assertNoSentCopy"
+        },
+        {
+          "action": "snapshotPublishedDeliveries"
+        },
+        {
+          "action": "retryPreparedCopySave",
+          "result": "confirmed"
+        }
+      ],
+      "expect": {
+        "retainedPairs": 1,
+        "placement": "outbox",
+        "newDeliveriesSinceSnapshot": 0,
+        "deliveryValuesUnchanged": true,
+        "privateRecipientsPreserved": true
+      }
+    },
+    {
+      "id": "crash-after-publication-before-copy-save",
+      "spec": [
+        "5.7",
+        "7",
+        "10.3"
+      ],
+      "initialRecords": [],
+      "initialClientState": {
+        "sharedDraft": false,
+        "preparedMailRecord": "mail-sent",
+        "preparedStateRecord": "mail-sent-state",
+        "deliveryTemplate": "delivery",
+        "publicationTargets": [
+          "did:example:bob",
+          "did:example:carol"
+        ],
+        "allIntendedDeliveriesConfirmed": false
+      },
+      "actions": [
+        {
+          "action": "publishAllIntendedDeliveries",
+          "result": "confirmed"
+        },
+        {
+          "action": "snapshotPublishedDeliveries"
+        },
+        {
+          "action": "crashBeforeCopySave"
+        },
+        {
+          "action": "discardClientManagedWork"
+        },
+        {
+          "action": "openWithAnotherClient"
+        }
+      ],
+      "expect": {
+        "retainedPairs": 0,
+        "newDeliveriesSinceSnapshot": 0,
+        "newSend": false,
+        "recipientImportsStillAllowed": true
+      }
+    },
+    {
+      "id": "outbox-fixed-labels-hide-and-restore",
+      "spec": [
+        "5.7",
+        "7",
+        "10.3"
+      ],
+      "initialRecords": [
+        "mail-sent",
+        "mail-sent-state"
+      ],
+      "initialClientState": {
+        "allIntendedDeliveriesConfirmed": true
+      },
+      "actions": [
+        {
+          "action": "assertVisibleInDefaultOutbox"
+        },
+        {
+          "action": "addLabel",
+          "label": "archive"
+        },
+        {
+          "action": "assertHiddenFromDefaultOutbox"
+        },
+        {
+          "action": "removeLabel",
+          "label": "archive"
+        },
+        {
+          "action": "assertVisibleInDefaultOutbox"
+        },
+        {
+          "action": "addLabel",
+          "label": "trash"
+        },
+        {
+          "action": "assertHiddenFromDefaultOutbox"
+        },
+        {
+          "action": "assertDeletionScheduled"
+        },
+        {
+          "action": "removeLabel",
+          "label": "trash"
+        },
+        {
+          "action": "assertDeletionCanceled"
+        },
+        {
+          "action": "assertVisibleInDefaultOutbox"
+        }
+      ],
+      "expect": {
+        "retainedPairs": 1,
+        "placement": "outbox",
+        "labels": [
+          "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+        ],
+        "sentAtUnchanged": true,
+        "newDeliveries": 0,
+        "publishedDeliveriesUnaffected": true,
+        "recipientCopiesUnaffected": true
+      }
+    },
+    {
+      "id": "self-import-before-copy-save",
+      "spec": [
+        "5.3.4",
+        "10.3"
+      ],
+      "initialRecords": [
+        "delivery-self"
+      ],
+      "initialClientState": {
+        "sharedDraft": false,
+        "privateRecipients": [
+          {
+            "did": "did:example:bob",
+            "role": "to"
+          },
+          {
+            "did": "did:example:carol",
+            "role": "bcc"
+          },
+          {
+            "did": "did:example:alice",
+            "role": "to"
+          }
+        ],
+        "allIntendedDeliveriesConfirmed": false,
+        "firstConfirmedPublicationAt": "2026-11-28T18:00:01.000Z",
+        "deliveryTemplate": "delivery-self"
+      },
+      "actions": [
+        {
+          "action": "importSelfDelivery",
+          "initialState": {
+            "read": false,
+            "placement": "inbox",
+            "labels": [
+              "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+            ],
+            "notes": "Keep this organization"
+          }
+        },
+        {
+          "action": "snapshotRetainedPair"
+        },
+        {
+          "action": "confirmRemainingPublications"
+        },
+        {
+          "action": "saveSentCopy"
+        },
+        {
+          "action": "retryPreparedCopySave"
+        },
+        {
+          "action": "importSameDelivery"
+        }
+      ],
+      "expect": {
+        "retainedPairs": 1,
+        "placement": "inbox",
+        "read": false,
+        "labels": [
+          "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+        ],
+        "notes": "Keep this organization",
+        "storedAtUnchanged": true,
+        "firstImportProvenanceUnchanged": true,
+        "privateRecipients": [
+          {
+            "did": "did:example:bob",
+            "role": "to"
+          },
+          {
+            "did": "did:example:carol",
+            "role": "bcc"
+          },
+          {
+            "did": "did:example:alice",
+            "role": "to"
+          }
+        ],
+        "sentAt": "2026-11-28T18:00:01.000Z",
+        "newDeliveries": 0
+      }
+    },
+    {
+      "id": "self-trash-before-copy-save",
+      "spec": [
+        "5.3.4",
+        "10.3"
+      ],
+      "initialRecords": [
+        "delivery-self"
+      ],
+      "initialClientState": {
+        "sharedDraft": false,
+        "privateRecipients": [
+          {
+            "did": "did:example:bob",
+            "role": "to"
+          },
+          {
+            "did": "did:example:carol",
+            "role": "bcc"
+          },
+          {
+            "did": "did:example:alice",
+            "role": "to"
+          }
+        ],
+        "allIntendedDeliveriesConfirmed": false,
+        "firstConfirmedPublicationAt": "2026-11-28T18:00:01.000Z",
+        "deliveryTemplate": "delivery-self"
+      },
+      "actions": [
+        {
+          "action": "importSelfDelivery",
+          "initialState": {
+            "read": false,
+            "placement": "inbox",
+            "labels": [
+              "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+              "trash"
+            ],
+            "notes": "Keep this organization"
+          }
+        },
+        {
+          "action": "snapshotRetainedPair"
+        },
+        {
+          "action": "confirmRemainingPublications"
+        },
+        {
+          "action": "saveSentCopy"
+        },
+        {
+          "action": "retryPreparedCopySave"
+        },
+        {
+          "action": "importSameDelivery"
+        }
+      ],
+      "expect": {
+        "retainedPairs": 1,
+        "placement": "inbox",
+        "read": false,
+        "labels": [
+          "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+          "trash"
+        ],
+        "notes": "Keep this organization",
+        "storedAtUnchanged": true,
+        "firstImportProvenanceUnchanged": true,
+        "privateRecipients": [
+          {
+            "did": "did:example:bob",
+            "role": "to"
+          },
+          {
+            "did": "did:example:carol",
+            "role": "bcc"
+          },
+          {
+            "did": "did:example:alice",
+            "role": "to"
+          }
+        ],
+        "sentAt": "2026-11-28T18:00:01.000Z",
+        "newDeliveries": 0
+      }
+    },
+    {
+      "id": "deleted-self-import-is-not-restored-by-copy-save",
+      "spec": [
+        "5.3.4",
+        "10.3",
+        "10.6"
+      ],
+      "initialRecords": [
+        "delivery-self",
+        "mail-self-imported",
+        "state-self-imported"
+      ],
+      "initialClientState": {
+        "sharedDraft": false,
+        "privateRecipients": [
+          {
+            "did": "did:example:bob",
+            "role": "to"
+          },
+          {
+            "did": "did:example:carol",
+            "role": "bcc"
+          },
+          {
+            "did": "did:example:alice",
+            "role": "to"
+          }
+        ],
+        "allIntendedDeliveriesConfirmed": false,
+        "firstConfirmedPublicationAt": "2026-11-28T18:00:01.000Z",
+        "deliveryTemplate": "delivery-self"
+      },
+      "actions": [
+        {
+          "action": "permanentlyDeleteRetainedPair"
+        },
+        {
+          "action": "confirmRemainingPublications"
+        },
+        {
+          "action": "saveSentCopy"
+        },
+        {
+          "action": "importSameDelivery"
+        }
+      ],
+      "expect": {
+        "retainedPairs": 0,
+        "suppressionPreventsCopyCreation": true,
+        "newDeliveries": 0
+      }
+    },
+    {
+      "id": "uncertain-copy-save-preserves-later-organization",
+      "spec": [
+        "10.2",
+        "10.3"
+      ],
+      "initialRecords": [
+        "mail-sent",
+        "mail-sent-state"
+      ],
+      "initialClientState": {
+        "storeCommitOutcome": "unknown",
+        "preparedMailRecord": "mail-sent",
+        "preparedStateRecord": "mail-sent-state",
+        "allIntendedDeliveriesConfirmed": true
+      },
+      "actions": [
+        {
+          "action": "addLabelFromAnotherClient",
+          "label": "trash"
+        },
+        {
+          "action": "reconcileUncertainCopySave"
+        }
+      ],
+      "expect": {
+        "retainedPairs": 1,
+        "placement": "outbox",
+        "sentAtUnchanged": true,
+        "privateRecipientsUnchanged": true,
+        "newDeliveries": 0,
+        "additionalCopyWrites": 0,
+        "labels": [
+          "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+          "trash"
+        ]
+      }
+    },
+    {
+      "id": "screen-and-archive-filter-inbox-independently",
+      "spec": [
+        "5.3.3",
+        "5.8",
+        "10.4"
+      ],
+      "initialRecords": [
+        "mail",
+        "state",
+        "delivery"
+      ],
+      "actions": [
+        {
+          "action": "addLabel",
+          "label": "screen"
+        },
+        {
+          "action": "assertHiddenFromDefaultInbox"
+        },
+        {
+          "action": "assertAvailableForReview"
+        },
+        {
+          "action": "addLabel",
+          "label": "archive"
+        },
+        {
+          "action": "removeLabel",
+          "label": "screen"
+        },
+        {
+          "action": "assertHiddenFromDefaultInbox"
+        },
+        {
+          "action": "removeLabel",
+          "label": "archive"
+        },
+        {
+          "action": "assertVisibleInDefaultInbox"
+        },
+        {
+          "action": "importSameDelivery"
+        }
+      ],
+      "expect": {
+        "retainedPairs": 1,
+        "placement": "inbox",
+        "labels": [
+          "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+        ],
+        "readUnchanged": true,
+        "reviewCompleted": true,
+        "fixedLabelRecordsCreated": 0
+      }
+    },
+    {
+      "id": "removing-trash-cancels-inbox-deletion",
+      "spec": [
+        "5.8",
+        "10.6"
+      ],
+      "initialRecords": [
+        "mail",
+        "state"
+      ],
+      "actions": [
+        {
+          "action": "addLabel",
+          "label": "archive"
+        },
+        {
+          "action": "addLabel",
+          "label": "trash"
+        },
+        {
+          "action": "captureScheduledDeletion"
+        },
+        {
+          "action": "removeLabelFromAnotherClient",
+          "label": "trash"
+        },
+        {
+          "action": "advanceToScheduledDeletion"
+        },
+        {
+          "action": "runCapturedDeletion"
+        }
+      ],
+      "expect": {
+        "retainedPairs": 1,
+        "placement": "inbox",
+        "trashLabelAbsent": true,
+        "archiveLabelPresent": true,
+        "hiddenFromDefaultView": true,
+        "scheduledDeletionCanceled": true,
+        "staleDeleteDoesNotRetryAgainstFreshState": true
+      }
+    },
+    {
+      "id": "trash-schedules-inbox-deletion",
+      "spec": [
+        "5.8",
+        "10.6"
+      ],
+      "initialRecords": [
+        "mail",
+        "state"
+      ],
+      "actions": [
+        {
+          "action": "addLabel",
+          "label": "trash"
+        },
+        {
+          "action": "assertHiddenFromDefaultView"
+        },
+        {
+          "action": "advanceToScheduledDeletion"
+        },
+        {
+          "action": "runScheduledDeletion"
+        }
+      ],
+      "expect": {
+        "retainedPairs": 0,
+        "deletedAtomically": true,
+        "suppressionPreserved": true,
+        "publishedDeliveriesUnaffected": true
+      }
+    },
+    {
+      "id": "removing-trash-cancels-outbox-deletion",
+      "spec": [
+        "5.8",
+        "10.6"
+      ],
+      "initialRecords": [
+        "mail-sent",
+        "mail-sent-state"
+      ],
+      "actions": [
+        {
+          "action": "addLabel",
+          "label": "archive"
+        },
+        {
+          "action": "addLabel",
+          "label": "trash"
+        },
+        {
+          "action": "captureScheduledDeletion"
+        },
+        {
+          "action": "removeLabelFromAnotherClient",
+          "label": "trash"
+        },
+        {
+          "action": "advanceToScheduledDeletion"
+        },
+        {
+          "action": "runCapturedDeletion"
+        }
+      ],
+      "expect": {
+        "retainedPairs": 1,
+        "placement": "outbox",
+        "trashLabelAbsent": true,
+        "archiveLabelPresent": true,
+        "hiddenFromDefaultView": true,
+        "scheduledDeletionCanceled": true,
+        "staleDeleteDoesNotRetryAgainstFreshState": true
+      }
+    },
+    {
+      "id": "trash-schedules-outbox-deletion",
+      "spec": [
+        "5.8",
+        "10.6"
+      ],
+      "initialRecords": [
+        "mail-sent",
+        "mail-sent-state"
+      ],
+      "actions": [
+        {
+          "action": "addLabel",
+          "label": "trash"
+        },
+        {
+          "action": "assertHiddenFromDefaultView"
+        },
+        {
+          "action": "advanceToScheduledDeletion"
+        },
+        {
+          "action": "runScheduledDeletion"
+        }
+      ],
+      "expect": {
+        "retainedPairs": 0,
+        "deletedAtomically": true,
+        "suppressionPreserved": true,
+        "publishedDeliveriesUnaffected": true
+      }
+    },
+    {
+      "id": "identical-retrash-allows-earlier-deletion",
+      "spec": [
+        "10.2",
+        "10.6"
+      ],
+      "initialRecords": [
+        "mail",
+        "state"
+      ],
+      "actions": [
+        {
+          "action": "addLabel",
+          "label": "trash"
+        },
+        {
+          "action": "captureScheduledDeletion"
+        },
+        {
+          "action": "removeLabel",
+          "label": "trash"
+        },
+        {
+          "action": "addLabel",
+          "label": "trash"
+        },
+        {
+          "action": "assertCurrentStateMatchesCapturedDeletion"
+        },
+        {
+          "action": "advanceToScheduledDeletion"
+        },
+        {
+          "action": "runCapturedDeletion"
+        }
+      ],
+      "expect": {
+        "retainedPairs": 0,
+        "stateCidRestored": true,
+        "newDeletionDelayRequired": false,
+        "suppressionPreserved": true
+      }
+    },
+    {
+      "id": "saved-draft-portable-without-send-progress",
+      "spec": [
+        "5.6",
+        "5.7",
+        "10"
+      ],
+      "initialRecords": [
+        "draft"
+      ],
+      "actions": [
+        {
+          "action": "discardClientManagedWork"
+        },
+        {
+          "action": "migrateStore"
+        },
+        {
+          "action": "openWithAnotherClient"
+        }
+      ],
+      "expect": {
+        "savedDraftUnchanged": true,
+        "draftKeyUnchanged": true,
+        "newDeliveries": 0,
+        "automaticPublication": false
+      }
+    }
+  ]
+}

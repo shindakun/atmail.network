@@ -1,0 +1,36 @@
+{
+  "lexicon": 1,
+  "id": "network.atmail.declaration",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "literal:self",
+      "description": "Public Atmail discovery declaration. Versions must be distinct; the mailbox authority must match the declaring account.",
+      "record": {
+        "type": "object",
+        "required": [
+          "versions",
+          "mailbox"
+        ],
+        "properties": {
+          "versions": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minLength": 1
+          },
+          "mailbox": {
+            "type": "string",
+            "format": "space-ref"
+          },
+          "limits": {
+            "type": "ref",
+            "ref": "network.atmail.defs#advertisedLimits"
+          }
+        }
+      }
+    }
+  }
+}

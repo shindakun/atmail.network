@@ -1,0 +1,103 @@
+{
+  "lexicon": 1,
+  "id": "network.atmail.envelope",
+  "description": "Cleartext envelope with fixed mail contents and an open body union. Required blobs appear only in the outer attachment array; future encrypted envelopes use a distinct Lexicon.",
+  "defs": {
+    "main": {
+      "type": "object",
+      "required": [
+        "contents",
+        "attachments"
+      ],
+      "properties": {
+        "contents": {
+          "type": "ref",
+          "ref": "network.atmail.envelope#contents"
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "type": "blob",
+            "accept": [
+              "*/*"
+            ],
+            "maxSize": 26214400
+          },
+          "maxLength": 10
+        }
+      }
+    },
+    "contents": {
+      "type": "object",
+      "required": [
+        "messageId",
+        "sender",
+        "to",
+        "cc",
+        "subject",
+        "files",
+        "createdAt",
+        "body"
+      ],
+      "properties": {
+        "messageId": {
+          "type": "ref",
+          "ref": "network.atmail.defs#uuid"
+        },
+        "sender": {
+          "type": "string",
+          "format": "did"
+        },
+        "to": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "did"
+          },
+          "maxLength": 100
+        },
+        "cc": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "did"
+          },
+          "maxLength": 100
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 1024,
+          "maxGraphemes": 256
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "ref",
+            "ref": "network.atmail.defs#file"
+          },
+          "maxLength": 10
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "datetime"
+        },
+        "body": {
+          "type": "union",
+          "refs": [
+            "network.atmail.markdown"
+          ],
+          "closed": false
+        },
+        "ancestors": {
+          "type": "array",
+          "items": {
+            "type": "ref",
+            "ref": "network.atmail.defs#messageRef"
+          },
+          "maxLength": 32,
+          "description": "Ordered ancestor references, oldest first; the final entry identifies the immediate parent. Omitted or empty for a new conversation."
+        }
+      }
+    }
+  }
+}

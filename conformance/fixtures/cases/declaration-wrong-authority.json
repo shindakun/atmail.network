@@ -1,0 +1,25 @@
+{
+  "id": "declaration-wrong-authority",
+  "value": {
+    "$type": "network.atmail.declaration",
+    "versions": [
+      1
+    ],
+    "mailbox": "at:space/did:example:alice/network.atmail.mailbox/incoming",
+    "limits": {
+      "maxDeliveryBytes": 524288,
+      "maxAttachments": 10,
+      "maxAttachmentBytes": 26214400,
+      "maxTotalAttachmentBytes": 26214400
+    }
+  },
+  "context": {
+    "recordKey": "self",
+    "ownerDid": "did:example:bob"
+  },
+  "expect": {
+    "lexicon": true,
+    "atmail": false,
+    "code": "MailboxAuthorityMismatch"
+  }
+}

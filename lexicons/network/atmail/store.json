@@ -1,0 +1,18 @@
+{
+  "lexicon": 1,
+  "id": "network.atmail.store",
+  "defs": {
+    "main": {
+      "type": "space",
+      "key": "any",
+      "title": "Atmail private store",
+      "collections": [
+        "network.atmail.mail",
+        "network.atmail.state",
+        "network.atmail.draft",
+        "network.atmail.label"
+      ],
+      "description": "Private retained mail, saved drafts, custom labels, and mail state. Personal profile uses personalspace policy."
+    }
+  }
+}

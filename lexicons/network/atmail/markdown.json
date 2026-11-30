@@ -1,0 +1,19 @@
+{
+  "lexicon": 1,
+  "id": "network.atmail.markdown",
+  "description": "CommonMark 0.31.2 message body. Headers, threading, and attachment descriptions belong to the containing contents object.",
+  "defs": {
+    "main": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 262144
+        }
+      }
+    }
+  }
+}

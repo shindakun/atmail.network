@@ -1,0 +1,21 @@
+{
+  "file": "blobs/notes.txt",
+  "blob": {
+    "$type": "blob",
+    "ref": {
+      "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+    },
+    "mimeType": "text/plain",
+    "size": 21
+  },
+  "invalid": [
+    {
+      "kind": "append",
+      "expected": "BlobSizeMismatch"
+    },
+    {
+      "kind": "flip-first-byte",
+      "expected": "BlobCidMismatch"
+    }
+  ]
+}

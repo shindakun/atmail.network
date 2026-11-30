@@ -1,0 +1,12 @@
+{
+  "id": "valid-markdown",
+  "value": {
+    "$type": "network.atmail.markdown",
+    "text": "Here are the **notes**."
+  },
+  "context": {},
+  "expect": {
+    "lexicon": true,
+    "atmail": true
+  }
+}

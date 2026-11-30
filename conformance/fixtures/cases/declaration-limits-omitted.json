@@ -1,0 +1,18 @@
+{
+  "id": "declaration-limits-omitted",
+  "value": {
+    "$type": "network.atmail.declaration",
+    "versions": [
+      1
+    ],
+    "mailbox": "at:space/did:example:bob/network.atmail.mailbox/incoming"
+  },
+  "context": {
+    "recordKey": "self",
+    "ownerDid": "did:example:bob"
+  },
+  "expect": {
+    "lexicon": true,
+    "atmail": true
+  }
+}

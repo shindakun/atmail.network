@@ -1,0 +1,9 @@
+{
+  "name": "atmail-example-webapp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "../../sdks/ts/node_modules/.bin/eslint . --max-warnings 0 && ../../sdks/ts/node_modules/.bin/prettier --check . && ../../sdks/ts/node_modules/.bin/tsc -p tsconfig.json"
+  }
+}

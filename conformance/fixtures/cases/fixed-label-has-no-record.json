@@ -1,0 +1,16 @@
+{
+  "id": "fixed-label-has-no-record",
+  "value": {
+    "$type": "network.atmail.label",
+    "name": "trash",
+    "color": "#3a7bd5"
+  },
+  "context": {
+    "recordKey": "trash"
+  },
+  "expect": {
+    "lexicon": true,
+    "atmail": false,
+    "code": "InvalidUuid"
+  }
+}

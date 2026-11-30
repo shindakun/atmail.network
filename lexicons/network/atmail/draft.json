@@ -1,0 +1,111 @@
+{
+  "lexicon": 1,
+  "id": "network.atmail.draft",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "description": "Optional saved editable draft keyed by lowercase UUIDv4. All content fields are required; recipient and attachment arrays may be empty. Updates and deletion use record-CID CAS. Send coordination and draft cleanup are client-managed. Whole-record ceiling: 1048576 bytes.",
+      "record": {
+        "type": "object",
+        "required": [
+          "contents",
+          "attachments",
+          "bcc",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "contents": {
+            "type": "ref",
+            "ref": "network.atmail.draft#contents"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "blob",
+              "accept": [
+                "*/*"
+              ],
+              "maxSize": 26214400
+            },
+            "maxLength": 10
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "did"
+            },
+            "maxLength": 100
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    },
+    "contents": {
+      "type": "object",
+      "required": [
+        "to",
+        "cc",
+        "subject",
+        "body",
+        "files"
+      ],
+      "properties": {
+        "to": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "did"
+          },
+          "maxLength": 100
+        },
+        "cc": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "did"
+          },
+          "maxLength": 100
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 1024,
+          "maxGraphemes": 256
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "ref",
+            "ref": "network.atmail.defs#file"
+          },
+          "maxLength": 10
+        },
+        "body": {
+          "type": "union",
+          "refs": [
+            "network.atmail.markdown"
+          ],
+          "closed": false
+        },
+        "ancestors": {
+          "type": "array",
+          "items": {
+            "type": "ref",
+            "ref": "network.atmail.defs#messageRef"
+          },
+          "maxLength": 32,
+          "description": "Ordered ancestor references, oldest first; the final entry identifies the immediate parent. Omitted or empty for a new conversation."
+        }
+      }
+    }
+  }
+}

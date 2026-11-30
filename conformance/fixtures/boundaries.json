@@ -1,0 +1,429 @@
+{
+  "formatVersion": 1,
+  "cases": [
+    {
+      "id": "subject-at-both-limits",
+      "record": "envelope",
+      "operation": "string",
+      "path": [
+        "contents",
+        "subject"
+      ],
+      "unit": "\ud83d\ude00",
+      "count": 256,
+      "suffix": "",
+      "expected": "valid"
+    },
+    {
+      "id": "subject-over-byte-limit",
+      "record": "envelope",
+      "operation": "string",
+      "path": [
+        "contents",
+        "subject"
+      ],
+      "unit": "\ud83d\ude00",
+      "count": 256,
+      "suffix": "\u0301",
+      "expected": "lexicon-invalid"
+    },
+    {
+      "id": "subject-over-grapheme-limit",
+      "record": "envelope",
+      "operation": "string",
+      "path": [
+        "contents",
+        "subject"
+      ],
+      "unit": "a",
+      "count": 257,
+      "suffix": "",
+      "expected": "lexicon-invalid"
+    },
+    {
+      "id": "markdown-at-byte-limit",
+      "record": "envelope",
+      "operation": "string",
+      "path": [
+        "contents",
+        "body",
+        "text"
+      ],
+      "unit": "\u00e9",
+      "count": 131072,
+      "suffix": "",
+      "expected": "valid"
+    },
+    {
+      "id": "markdown-over-byte-limit",
+      "record": "envelope",
+      "operation": "string",
+      "path": [
+        "contents",
+        "body",
+        "text"
+      ],
+      "unit": "\u00e9",
+      "count": 131072,
+      "suffix": "a",
+      "expected": "lexicon-invalid"
+    },
+    {
+      "id": "filename-at-byte-limit",
+      "record": "envelope",
+      "operation": "string",
+      "path": [
+        "contents",
+        "files",
+        0,
+        "name"
+      ],
+      "unit": "\u00e9",
+      "count": 127,
+      "suffix": "a",
+      "expected": "valid"
+    },
+    {
+      "id": "filename-over-byte-limit",
+      "record": "envelope",
+      "operation": "string",
+      "path": [
+        "contents",
+        "files",
+        0,
+        "name"
+      ],
+      "unit": "\u00e9",
+      "count": 128,
+      "suffix": "",
+      "expected": "lexicon-invalid"
+    },
+    {
+      "id": "label-at-both-limits",
+      "record": "label",
+      "operation": "string",
+      "path": [
+        "name"
+      ],
+      "unit": "\ud83d\ude00",
+      "count": 64,
+      "suffix": "",
+      "expected": "valid"
+    },
+    {
+      "id": "label-over-byte-limit",
+      "record": "label",
+      "operation": "string",
+      "path": [
+        "name"
+      ],
+      "unit": "\ud83d\ude00",
+      "count": 64,
+      "suffix": "\u0301",
+      "expected": "lexicon-invalid"
+    },
+    {
+      "id": "label-over-grapheme-limit",
+      "record": "label",
+      "operation": "string",
+      "path": [
+        "name"
+      ],
+      "unit": "a",
+      "count": 65,
+      "suffix": "",
+      "expected": "lexicon-invalid"
+    },
+    {
+      "id": "notes-at-byte-limit",
+      "record": "state",
+      "operation": "string",
+      "path": [
+        "notes"
+      ],
+      "unit": "\u00e9",
+      "count": 32768,
+      "suffix": "",
+      "expected": "valid"
+    },
+    {
+      "id": "notes-over-byte-limit",
+      "record": "state",
+      "operation": "string",
+      "path": [
+        "notes"
+      ],
+      "unit": "\u00e9",
+      "count": 32768,
+      "suffix": "a",
+      "expected": "lexicon-invalid"
+    },
+    {
+      "id": "envelope-dids-100",
+      "record": "envelope",
+      "operation": "array",
+      "path": [
+        "contents",
+        "to"
+      ],
+      "itemKind": "dids",
+      "count": 100,
+      "expected": "valid"
+    },
+    {
+      "id": "envelope-dids-101",
+      "record": "envelope",
+      "operation": "array",
+      "path": [
+        "contents",
+        "to"
+      ],
+      "itemKind": "dids",
+      "count": 101,
+      "expected": "lexicon-invalid"
+    },
+    {
+      "id": "envelope-ancestors-32",
+      "record": "envelope",
+      "operation": "array",
+      "path": [
+        "contents",
+        "ancestors"
+      ],
+      "itemKind": "ancestors",
+      "count": 32,
+      "expected": "valid"
+    },
+    {
+      "id": "envelope-ancestors-33",
+      "record": "envelope",
+      "operation": "array",
+      "path": [
+        "contents",
+        "ancestors"
+      ],
+      "itemKind": "ancestors",
+      "count": 33,
+      "expected": "lexicon-invalid"
+    },
+    {
+      "id": "state-uuids-100",
+      "record": "state",
+      "operation": "array",
+      "path": [
+        "labels"
+      ],
+      "itemKind": "uuids",
+      "count": 100,
+      "expected": "valid"
+    },
+    {
+      "id": "state-uuids-101",
+      "record": "state",
+      "operation": "array",
+      "path": [
+        "labels"
+      ],
+      "itemKind": "uuids",
+      "count": 101,
+      "expected": "lexicon-invalid"
+    },
+    {
+      "id": "draft-dids-100",
+      "record": "draft",
+      "operation": "array",
+      "path": [
+        "bcc"
+      ],
+      "itemKind": "dids",
+      "count": 100,
+      "expected": "valid"
+    },
+    {
+      "id": "draft-dids-101",
+      "record": "draft",
+      "operation": "array",
+      "path": [
+        "bcc"
+      ],
+      "itemKind": "dids",
+      "count": 101,
+      "expected": "lexicon-invalid"
+    },
+    {
+      "id": "attachment-count-at-limit",
+      "record": "envelope",
+      "operation": "attachments",
+      "count": 10,
+      "size": 20,
+      "expected": "valid"
+    },
+    {
+      "id": "attachment-count-over-limit",
+      "record": "envelope",
+      "operation": "attachments",
+      "count": 11,
+      "size": 20,
+      "expected": "lexicon-invalid"
+    },
+    {
+      "id": "attachment-size-at-limit",
+      "record": "envelope",
+      "operation": "attachments",
+      "count": 1,
+      "size": 26214400,
+      "expected": "valid"
+    },
+    {
+      "id": "attachment-size-over-limit",
+      "record": "envelope",
+      "operation": "attachments",
+      "count": 1,
+      "size": 26214401,
+      "expected": "lexicon-invalid"
+    },
+    {
+      "id": "aggregate-at-limit",
+      "record": "envelope",
+      "operation": "attachments",
+      "count": 2,
+      "size": 13107200,
+      "expected": "valid"
+    },
+    {
+      "id": "aggregate-over-limit",
+      "record": "envelope",
+      "operation": "attachments",
+      "count": 2,
+      "size": 13107201,
+      "expected": "protocol-invalid",
+      "code": "AttachmentsTooLarge"
+    },
+    {
+      "id": "delivery-encoded-524288",
+      "record": "delivery",
+      "operation": "encoded-size",
+      "targetBytes": 524288,
+      "expected": "valid"
+    },
+    {
+      "id": "delivery-encoded-524289",
+      "record": "delivery",
+      "operation": "encoded-size",
+      "targetBytes": 524289,
+      "expected": "protocol-invalid",
+      "code": "DeliveryTooLarge"
+    },
+    {
+      "id": "mail-encoded-1048576",
+      "record": "mail",
+      "operation": "encoded-size",
+      "targetBytes": 1048576,
+      "expected": "valid"
+    },
+    {
+      "id": "mail-encoded-1048577",
+      "record": "mail",
+      "operation": "encoded-size",
+      "targetBytes": 1048577,
+      "expected": "protocol-invalid",
+      "code": "RecordTooLarge"
+    },
+    {
+      "id": "state-encoded-131072",
+      "record": "state",
+      "operation": "encoded-size",
+      "targetBytes": 131072,
+      "expected": "valid"
+    },
+    {
+      "id": "state-encoded-131073",
+      "record": "state",
+      "operation": "encoded-size",
+      "targetBytes": 131073,
+      "expected": "protocol-invalid",
+      "code": "RecordTooLarge"
+    },
+    {
+      "id": "draft-encoded-1048576",
+      "record": "draft",
+      "operation": "encoded-size",
+      "targetBytes": 1048576,
+      "expected": "valid"
+    },
+    {
+      "id": "draft-encoded-1048577",
+      "record": "draft",
+      "operation": "encoded-size",
+      "targetBytes": 1048577,
+      "expected": "protocol-invalid",
+      "code": "RecordTooLarge"
+    },
+    {
+      "id": "label-encoded-4096",
+      "record": "label",
+      "operation": "encoded-size",
+      "targetBytes": 4096,
+      "expected": "valid"
+    },
+    {
+      "id": "label-encoded-4097",
+      "record": "label",
+      "operation": "encoded-size",
+      "targetBytes": 4097,
+      "expected": "protocol-invalid",
+      "code": "RecordTooLarge"
+    },
+    {
+      "id": "mail-sent-recipients-100",
+      "record": "mail-sent",
+      "operation": "array",
+      "path": [
+        "recipients"
+      ],
+      "itemKind": "sentRecipients",
+      "count": 100,
+      "expected": "valid"
+    },
+    {
+      "id": "mail-sent-recipients-101",
+      "record": "mail-sent",
+      "operation": "array",
+      "path": [
+        "recipients"
+      ],
+      "itemKind": "sentRecipients",
+      "count": 101,
+      "expected": "lexicon-invalid"
+    },
+    {
+      "id": "mixed-labels-100",
+      "record": "state",
+      "operation": "array",
+      "path": [
+        "labels"
+      ],
+      "count": 100,
+      "itemKind": "mixedLabels",
+      "expected": "valid"
+    },
+    {
+      "id": "mixed-labels-101",
+      "record": "state",
+      "operation": "array",
+      "path": [
+        "labels"
+      ],
+      "count": 101,
+      "itemKind": "mixedLabels",
+      "expected": "lexicon-invalid"
+    }
+  ],
+  "referenceItem": {
+    "sender": "did:example:alice",
+    "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+    "envelopeCid": {
+      "$link": "bafyreibyszba5i2vte3dxrtydqf7i4zw6zvza3gv6nh33odf2yq5t55rve"
+    }
+  }
+}

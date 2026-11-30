@@ -1,0 +1,14 @@
+{
+  "name": "atmail-network-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 --test-name-pattern=\"${ATMAIL_TEST_PATTERN:-.}\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=/artifacts/junit.xml tests/network.test.ts",
+    "test:unit": "node --test tests/control.test.ts tests/latency.test.ts",
+    "check": "npm run lint && npm run format:check && ../sdks/ts/node_modules/.bin/tsc -p tsconfig.json",
+    "lint": "../sdks/ts/node_modules/.bin/eslint . --max-warnings 0",
+    "lint:fix": "../sdks/ts/node_modules/.bin/eslint . --fix",
+    "format": "../sdks/ts/node_modules/.bin/prettier --write .",
+    "format:check": "../sdks/ts/node_modules/.bin/prettier --check ."
+  }
+}

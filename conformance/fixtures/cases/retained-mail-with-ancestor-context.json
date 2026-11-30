@@ -1,0 +1,90 @@
+{
+  "id": "retained-mail-with-ancestor-context",
+  "value": {
+    "$type": "network.atmail.mail",
+    "envelope": {
+      "$type": "network.atmail.envelope",
+      "contents": {
+        "messageId": "00000000-0000-4000-8000-000000000001",
+        "sender": "did:example:bob",
+        "to": [
+          "did:example:alice",
+          "did:example:carol"
+        ],
+        "cc": [],
+        "subject": "Meeting notes",
+        "files": [],
+        "createdAt": "2026-11-28T18:00:00.000Z",
+        "body": {
+          "$type": "network.atmail.markdown",
+          "text": "Here are the **notes**."
+        },
+        "ancestors": [
+          {
+            "sender": "did:example:alice",
+            "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+            "envelopeCid": {
+              "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+            }
+          }
+        ]
+      },
+      "attachments": []
+    },
+    "envelopeCid": {
+      "$link": "bafyreicsb4onqsyiknbbpbauzoxidrti6o4ogd27vf2se2tvey7bwlg5rm"
+    },
+    "context": [
+      {
+        "$type": "network.atmail.envelope",
+        "contents": {
+          "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+          "sender": "did:example:alice",
+          "to": [
+            "did:example:bob"
+          ],
+          "cc": [],
+          "subject": "Meeting notes",
+          "files": [
+            {
+              "attachment": 0,
+              "name": "notes.txt"
+            }
+          ],
+          "createdAt": "2026-11-28T18:00:00.000Z",
+          "body": {
+            "$type": "network.atmail.markdown",
+            "text": "Here are the **notes**."
+          }
+        },
+        "attachments": [
+          {
+            "$type": "blob",
+            "ref": {
+              "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+            },
+            "mimeType": "text/plain",
+            "size": 21
+          }
+        ]
+      }
+    ],
+    "storedAt": "2026-11-29T00:00:00Z",
+    "received": {
+      "sender": "did:example:bob",
+      "deliveryUri": "at:space/did:example:carol/network.atmail.mailbox/self/did:example:bob/network.atmail.delivery/00000000-0000-4000-8000-000000000002",
+      "deliveryCid": {
+        "$link": "bafyreiakpl5uvnok4wsim5ucrpl5mkgg2un7avvd6v4ih7jxpzmbc6dbaa"
+      },
+      "receivedAt": "2026-11-29T00:00:00Z"
+    }
+  },
+  "context": {
+    "recordKey": "925df56ad946b961a9d9e0fee93c74c3890f868e675b0b520fb66b324c00ddcf",
+    "ownerDid": "did:example:carol"
+  },
+  "expect": {
+    "lexicon": true,
+    "atmail": true
+  }
+}

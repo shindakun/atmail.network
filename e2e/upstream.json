@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/bluesky-social/atproto",
+  "revision": "355b73380411a24c751b9896ee9e17f5b593bca7",
+  "archiveSha256": "8c453899811688c013f9542ea649e6bd35a1b913bc2d711d90b48f431a92b3aa",
+  "image": "atmail-spaces-build:355b73380411"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "label-key-must-be-uuid",
+  "value": {
+    "$type": "network.atmail.label",
+    "name": "Work",
+    "color": "#3a7bd5"
+  },
+  "context": {
+    "recordKey": "work"
+  },
+  "expect": {
+    "lexicon": true,
+    "atmail": false,
+    "code": "InvalidUuid"
+  }
+}

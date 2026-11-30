@@ -1,0 +1,27 @@
+{
+  "id": "empty-draft",
+  "value": {
+    "$type": "network.atmail.draft",
+    "contents": {
+      "to": [],
+      "cc": [],
+      "subject": "",
+      "files": [],
+      "body": {
+        "$type": "network.atmail.markdown",
+        "text": ""
+      }
+    },
+    "attachments": [],
+    "bcc": [],
+    "createdAt": "2026-11-28T18:00:00.000Z",
+    "updatedAt": "2026-11-28T18:00:00.000Z"
+  },
+  "context": {
+    "recordKey": "41b1dbb4-9d74-43ed-b0ae-9224b4503aaa"
+  },
+  "expect": {
+    "lexicon": true,
+    "atmail": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "declaration-higher-limits-are-capped",
+  "value": {
+    "$type": "network.atmail.declaration",
+    "versions": [
+      2,
+      1
+    ],
+    "mailbox": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+    "limits": {
+      "maxDeliveryBytes": 524288,
+      "maxAttachments": 999,
+      "maxAttachmentBytes": 26214400,
+      "maxTotalAttachmentBytes": 26214400
+    }
+  },
+  "context": {
+    "recordKey": "self",
+    "ownerDid": "did:example:bob"
+  },
+  "expect": {
+    "lexicon": true,
+    "atmail": true
+  }
+}

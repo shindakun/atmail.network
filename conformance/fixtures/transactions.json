@@ -1,0 +1,2730 @@
+{
+  "formatVersion": 1,
+  "scope": "same store space and author repository",
+  "operationFormat": "Abstract fixture operations; expectedCid is not a proposed Spaces wire field.",
+  "scenarios": [
+    {
+      "id": "two-online-editors",
+      "spec": "10.2",
+      "initial": [
+        {
+          "collection": "network.atmail.draft",
+          "rkey": "41b1dbb4-9d74-43ed-b0ae-9224b4503aaa",
+          "value": {
+            "$type": "network.atmail.draft",
+            "contents": {
+              "to": [
+                "did:example:bob"
+              ],
+              "cc": [],
+              "subject": "Unsent",
+              "files": [
+                {
+                  "attachment": 0,
+                  "name": "notes.txt"
+                }
+              ],
+              "body": {
+                "$type": "network.atmail.markdown",
+                "text": "Work in progress"
+              }
+            },
+            "attachments": [
+              {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                },
+                "mimeType": "text/plain",
+                "size": 21
+              }
+            ],
+            "bcc": [
+              "did:example:carol"
+            ],
+            "createdAt": "2026-11-28T18:00:00.000Z",
+            "updatedAt": "2026-11-28T18:00:00.000Z"
+          }
+        }
+      ],
+      "parallel": [
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.draft",
+              "rkey": "41b1dbb4-9d74-43ed-b0ae-9224b4503aaa",
+              "value": {
+                "$type": "network.atmail.draft",
+                "contents": {
+                  "to": [
+                    "did:example:bob"
+                  ],
+                  "cc": [],
+                  "subject": "Unsent",
+                  "files": [
+                    {
+                      "attachment": 0,
+                      "name": "notes.txt"
+                    }
+                  ],
+                  "body": {
+                    "$type": "network.atmail.markdown",
+                    "text": "Editor A"
+                  }
+                },
+                "attachments": [
+                  {
+                    "$type": "blob",
+                    "ref": {
+                      "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                    },
+                    "mimeType": "text/plain",
+                    "size": 21
+                  }
+                ],
+                "bcc": [
+                  "did:example:carol"
+                ],
+                "createdAt": "2026-11-28T18:00:00.000Z",
+                "updatedAt": "2026-11-28T18:00:00.000Z"
+              },
+              "expectedCid": "bafyreiguwbnqtbdqhpknt5scnmiy6nlhpnnhyuuseqyb57t6msrglgyyoi"
+            }
+          ]
+        },
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.draft",
+              "rkey": "41b1dbb4-9d74-43ed-b0ae-9224b4503aaa",
+              "value": {
+                "$type": "network.atmail.draft",
+                "contents": {
+                  "to": [
+                    "did:example:bob"
+                  ],
+                  "cc": [],
+                  "subject": "Unsent",
+                  "files": [
+                    {
+                      "attachment": 0,
+                      "name": "notes.txt"
+                    }
+                  ],
+                  "body": {
+                    "$type": "network.atmail.markdown",
+                    "text": "Editor B"
+                  }
+                },
+                "attachments": [
+                  {
+                    "$type": "blob",
+                    "ref": {
+                      "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                    },
+                    "mimeType": "text/plain",
+                    "size": 21
+                  }
+                ],
+                "bcc": [
+                  "did:example:carol"
+                ],
+                "createdAt": "2026-11-28T18:00:00.000Z",
+                "updatedAt": "2026-11-28T18:00:00.000Z"
+              },
+              "expectedCid": "bafyreiguwbnqtbdqhpknt5scnmiy6nlhpnnhyuuseqyb57t6msrglgyyoi"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "successCount": 1,
+        "conflictCount": 1,
+        "finalAlternatives": [
+          [
+            {
+              "collection": "network.atmail.draft",
+              "rkey": "41b1dbb4-9d74-43ed-b0ae-9224b4503aaa",
+              "value": {
+                "$type": "network.atmail.draft",
+                "contents": {
+                  "to": [
+                    "did:example:bob"
+                  ],
+                  "cc": [],
+                  "subject": "Unsent",
+                  "files": [
+                    {
+                      "attachment": 0,
+                      "name": "notes.txt"
+                    }
+                  ],
+                  "body": {
+                    "$type": "network.atmail.markdown",
+                    "text": "Editor A"
+                  }
+                },
+                "attachments": [
+                  {
+                    "$type": "blob",
+                    "ref": {
+                      "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                    },
+                    "mimeType": "text/plain",
+                    "size": 21
+                  }
+                ],
+                "bcc": [
+                  "did:example:carol"
+                ],
+                "createdAt": "2026-11-28T18:00:00.000Z",
+                "updatedAt": "2026-11-28T18:00:00.000Z"
+              }
+            }
+          ],
+          [
+            {
+              "collection": "network.atmail.draft",
+              "rkey": "41b1dbb4-9d74-43ed-b0ae-9224b4503aaa",
+              "value": {
+                "$type": "network.atmail.draft",
+                "contents": {
+                  "to": [
+                    "did:example:bob"
+                  ],
+                  "cc": [],
+                  "subject": "Unsent",
+                  "files": [
+                    {
+                      "attachment": 0,
+                      "name": "notes.txt"
+                    }
+                  ],
+                  "body": {
+                    "$type": "network.atmail.markdown",
+                    "text": "Editor B"
+                  }
+                },
+                "attachments": [
+                  {
+                    "$type": "blob",
+                    "ref": {
+                      "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                    },
+                    "mimeType": "text/plain",
+                    "size": 21
+                  }
+                ],
+                "bcc": [
+                  "did:example:carol"
+                ],
+                "createdAt": "2026-11-28T18:00:00.000Z",
+                "updatedAt": "2026-11-28T18:00:00.000Z"
+              }
+            }
+          ]
+        ]
+      },
+      "ownerDid": "did:example:alice",
+      "space": "at:space/did:example:alice/network.atmail.store/private"
+    },
+    {
+      "id": "late-cid-mismatch-rolls-back",
+      "spec": "10.2",
+      "initial": [
+        {
+          "collection": "network.atmail.draft",
+          "rkey": "41b1dbb4-9d74-43ed-b0ae-9224b4503aaa",
+          "value": {
+            "$type": "network.atmail.draft",
+            "contents": {
+              "to": [
+                "did:example:bob"
+              ],
+              "cc": [],
+              "subject": "Unsent",
+              "files": [
+                {
+                  "attachment": 0,
+                  "name": "notes.txt"
+                }
+              ],
+              "body": {
+                "$type": "network.atmail.markdown",
+                "text": "Work in progress"
+              }
+            },
+            "attachments": [
+              {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                },
+                "mimeType": "text/plain",
+                "size": 21
+              }
+            ],
+            "bcc": [
+              "did:example:carol"
+            ],
+            "createdAt": "2026-11-28T18:00:00.000Z",
+            "updatedAt": "2026-11-28T18:00:00.000Z"
+          }
+        },
+        {
+          "collection": "network.atmail.label",
+          "rkey": "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+          "value": {
+            "$type": "network.atmail.label",
+            "name": "Work",
+            "color": "#3a7bd5"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "writes": [
+            {
+              "action": "create",
+              "collection": "network.atmail.label",
+              "rkey": "00000000-0000-4000-8000-000000000007",
+              "value": {
+                "$type": "network.atmail.label",
+                "name": "New",
+                "color": "#3a7bd5"
+              }
+            },
+            {
+              "action": "update",
+              "collection": "network.atmail.draft",
+              "rkey": "41b1dbb4-9d74-43ed-b0ae-9224b4503aaa",
+              "value": {
+                "$type": "network.atmail.draft",
+                "contents": {
+                  "to": [
+                    "did:example:bob"
+                  ],
+                  "cc": [],
+                  "subject": "Unsent",
+                  "files": [
+                    {
+                      "attachment": 0,
+                      "name": "notes.txt"
+                    }
+                  ],
+                  "body": {
+                    "$type": "network.atmail.markdown",
+                    "text": "Editor A"
+                  }
+                },
+                "attachments": [
+                  {
+                    "$type": "blob",
+                    "ref": {
+                      "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                    },
+                    "mimeType": "text/plain",
+                    "size": 21
+                  }
+                ],
+                "bcc": [
+                  "did:example:carol"
+                ],
+                "createdAt": "2026-11-28T18:00:00.000Z",
+                "updatedAt": "2026-11-28T18:00:00.000Z"
+              },
+              "expectedCid": "bafyreibsapppjkviwx4dfhz6lkx6vcqbmvjh4mjboixsctwhuanro7wp44"
+            },
+            {
+              "action": "delete",
+              "collection": "network.atmail.label",
+              "rkey": "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+              "expectedCid": "bafyreibsapppjkviwx4dfhz6lkx6vcqbmvjh4mjboixsctwhuanro7wp44"
+            }
+          ],
+          "expect": "conflict"
+        }
+      ],
+      "expect": {
+        "unchanged": true,
+        "noCommittedOperations": true
+      },
+      "ownerDid": "did:example:alice",
+      "space": "at:space/did:example:alice/network.atmail.store/private"
+    },
+    {
+      "id": "missing-record-rolls-back",
+      "spec": "10.2",
+      "initial": [
+        {
+          "collection": "network.atmail.label",
+          "rkey": "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+          "value": {
+            "$type": "network.atmail.label",
+            "name": "Work",
+            "color": "#3a7bd5"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "writes": [
+            {
+              "action": "create",
+              "collection": "network.atmail.draft",
+              "rkey": "41b1dbb4-9d74-43ed-b0ae-9224b4503aaa",
+              "value": {
+                "$type": "network.atmail.draft",
+                "contents": {
+                  "to": [
+                    "did:example:bob"
+                  ],
+                  "cc": [],
+                  "subject": "Unsent",
+                  "files": [
+                    {
+                      "attachment": 0,
+                      "name": "notes.txt"
+                    }
+                  ],
+                  "body": {
+                    "$type": "network.atmail.markdown",
+                    "text": "Work in progress"
+                  }
+                },
+                "attachments": [
+                  {
+                    "$type": "blob",
+                    "ref": {
+                      "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                    },
+                    "mimeType": "text/plain",
+                    "size": 21
+                  }
+                ],
+                "bcc": [
+                  "did:example:carol"
+                ],
+                "createdAt": "2026-11-28T18:00:00.000Z",
+                "updatedAt": "2026-11-28T18:00:00.000Z"
+              }
+            },
+            {
+              "action": "delete",
+              "collection": "network.atmail.label",
+              "rkey": "00000000-0000-4000-8000-000000000099",
+              "expectedCid": "bafyreibsapppjkviwx4dfhz6lkx6vcqbmvjh4mjboixsctwhuanro7wp44"
+            }
+          ],
+          "expect": "conflict"
+        }
+      ],
+      "expect": {
+        "unchanged": true,
+        "noCommittedOperations": true
+      },
+      "ownerDid": "did:example:alice",
+      "space": "at:space/did:example:alice/network.atmail.store/private"
+    },
+    {
+      "id": "direct-send-without-shared-draft",
+      "spec": "10.3",
+      "initial": [],
+      "steps": [
+        {
+          "writes": [
+            {
+              "action": "create",
+              "collection": "network.atmail.mail",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "value": {
+                "$type": "network.atmail.mail",
+                "envelope": {
+                  "$type": "network.atmail.envelope",
+                  "contents": {
+                    "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                    "sender": "did:example:alice",
+                    "to": [
+                      "did:example:bob"
+                    ],
+                    "cc": [],
+                    "subject": "Meeting notes",
+                    "files": [
+                      {
+                        "attachment": 0,
+                        "name": "notes.txt"
+                      }
+                    ],
+                    "createdAt": "2026-11-28T18:00:00.000Z",
+                    "body": {
+                      "$type": "network.atmail.markdown",
+                      "text": "Here are the **notes**."
+                    }
+                  },
+                  "attachments": [
+                    {
+                      "$type": "blob",
+                      "ref": {
+                        "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                      },
+                      "mimeType": "text/plain",
+                      "size": 21
+                    }
+                  ]
+                },
+                "envelopeCid": {
+                  "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+                },
+                "storedAt": "2026-11-28T18:00:03.000Z",
+                "recipients": [
+                  {
+                    "did": "did:example:bob",
+                    "role": "to"
+                  },
+                  {
+                    "did": "did:example:carol",
+                    "role": "bcc"
+                  }
+                ]
+              }
+            },
+            {
+              "action": "create",
+              "collection": "network.atmail.state",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "value": {
+                "$type": "network.atmail.state",
+                "read": true,
+                "placement": "outbox",
+                "labels": [],
+                "sentAt": "2026-11-28T18:00:01.000Z"
+              }
+            }
+          ],
+          "expect": "success"
+        },
+        {
+          "writes": [
+            {
+              "action": "create",
+              "collection": "network.atmail.mail",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "value": {
+                "$type": "network.atmail.mail",
+                "envelope": {
+                  "$type": "network.atmail.envelope",
+                  "contents": {
+                    "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                    "sender": "did:example:alice",
+                    "to": [
+                      "did:example:bob"
+                    ],
+                    "cc": [],
+                    "subject": "Meeting notes",
+                    "files": [
+                      {
+                        "attachment": 0,
+                        "name": "notes.txt"
+                      }
+                    ],
+                    "createdAt": "2026-11-28T18:00:00.000Z",
+                    "body": {
+                      "$type": "network.atmail.markdown",
+                      "text": "Here are the **notes**."
+                    }
+                  },
+                  "attachments": [
+                    {
+                      "$type": "blob",
+                      "ref": {
+                        "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                      },
+                      "mimeType": "text/plain",
+                      "size": 21
+                    }
+                  ]
+                },
+                "envelopeCid": {
+                  "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+                },
+                "storedAt": "2026-11-28T18:00:03.000Z",
+                "recipients": [
+                  {
+                    "did": "did:example:bob",
+                    "role": "to"
+                  },
+                  {
+                    "did": "did:example:carol",
+                    "role": "bcc"
+                  }
+                ]
+              }
+            },
+            {
+              "action": "create",
+              "collection": "network.atmail.state",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "value": {
+                "$type": "network.atmail.state",
+                "read": true,
+                "placement": "outbox",
+                "labels": [],
+                "sentAt": "2026-11-28T18:00:01.000Z"
+              }
+            }
+          ],
+          "expect": "conflict"
+        }
+      ],
+      "expect": {
+        "final": [
+          {
+            "collection": "network.atmail.mail",
+            "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+            "value": {
+              "$type": "network.atmail.mail",
+              "envelope": {
+                "$type": "network.atmail.envelope",
+                "contents": {
+                  "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                  "sender": "did:example:alice",
+                  "to": [
+                    "did:example:bob"
+                  ],
+                  "cc": [],
+                  "subject": "Meeting notes",
+                  "files": [
+                    {
+                      "attachment": 0,
+                      "name": "notes.txt"
+                    }
+                  ],
+                  "createdAt": "2026-11-28T18:00:00.000Z",
+                  "body": {
+                    "$type": "network.atmail.markdown",
+                    "text": "Here are the **notes**."
+                  }
+                },
+                "attachments": [
+                  {
+                    "$type": "blob",
+                    "ref": {
+                      "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                    },
+                    "mimeType": "text/plain",
+                    "size": 21
+                  }
+                ]
+              },
+              "envelopeCid": {
+                "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+              },
+              "storedAt": "2026-11-28T18:00:03.000Z",
+              "recipients": [
+                {
+                  "did": "did:example:bob",
+                  "role": "to"
+                },
+                {
+                  "did": "did:example:carol",
+                  "role": "bcc"
+                }
+              ]
+            }
+          },
+          {
+            "collection": "network.atmail.state",
+            "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+            "value": {
+              "$type": "network.atmail.state",
+              "read": true,
+              "placement": "outbox",
+              "labels": [],
+              "sentAt": "2026-11-28T18:00:01.000Z"
+            }
+          }
+        ],
+        "newRetainedPairs": 1,
+        "newDraftRecords": 0,
+        "additionalPublications": 0,
+        "copySavedAfterAllPublications": true
+      },
+      "ownerDid": "did:example:alice",
+      "space": "at:space/did:example:alice/network.atmail.store/private",
+      "preconditions": {
+        "allIntendedDeliveriesConfirmed": true,
+        "attachmentBytesRetainedInStore": true
+      }
+    },
+    {
+      "id": "no-op-unread-preserves-observed-cid",
+      "spec": "10.5",
+      "initial": [
+        {
+          "collection": "network.atmail.state",
+          "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+          "value": {
+            "$type": "network.atmail.state",
+            "read": false,
+            "placement": "inbox",
+            "labels": [
+              "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.state",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "value": {
+                "$type": "network.atmail.state",
+                "read": false,
+                "placement": "inbox",
+                "labels": [
+                  "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+                ]
+              },
+              "expectedCid": "bafyreihhvyyilzepiqlw7uxm6owlwhlzkrh3me66oduuws5pqe75emj4mu"
+            }
+          ],
+          "expect": "success"
+        },
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.state",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "value": {
+                "$type": "network.atmail.state",
+                "read": true,
+                "placement": "inbox",
+                "labels": [
+                  "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+                ]
+              },
+              "expectedCid": "bafyreihhvyyilzepiqlw7uxm6owlwhlzkrh3me66oduuws5pqe75emj4mu"
+            }
+          ],
+          "expect": "success"
+        }
+      ],
+      "expect": {
+        "final": [
+          {
+            "collection": "network.atmail.state",
+            "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+            "value": {
+              "$type": "network.atmail.state",
+              "read": true,
+              "placement": "inbox",
+              "labels": [
+                "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+              ]
+            }
+          }
+        ],
+        "noOpPreservesCid": true
+      },
+      "ownerDid": "did:example:bob",
+      "space": "at:space/did:example:bob/network.atmail.store/private"
+    },
+    {
+      "id": "deleted-mail-rejects-stale-update",
+      "spec": "10.6",
+      "initial": [
+        {
+          "collection": "network.atmail.mail",
+          "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+          "value": {
+            "$type": "network.atmail.mail",
+            "envelope": {
+              "$type": "network.atmail.envelope",
+              "contents": {
+                "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                "sender": "did:example:alice",
+                "to": [
+                  "did:example:bob"
+                ],
+                "cc": [],
+                "subject": "Meeting notes",
+                "files": [
+                  {
+                    "attachment": 0,
+                    "name": "notes.txt"
+                  }
+                ],
+                "createdAt": "2026-11-28T18:00:00.000Z",
+                "body": {
+                  "$type": "network.atmail.markdown",
+                  "text": "Here are the **notes**."
+                }
+              },
+              "attachments": [
+                {
+                  "$type": "blob",
+                  "ref": {
+                    "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                  },
+                  "mimeType": "text/plain",
+                  "size": 21
+                }
+              ]
+            },
+            "envelopeCid": {
+              "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+            },
+            "storedAt": "2026-11-28T18:00:00.000Z",
+            "received": {
+              "sender": "did:example:alice",
+              "deliveryUri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/one",
+              "deliveryCid": {
+                "$link": "bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy"
+              },
+              "receivedAt": "2026-11-28T18:00:00.000Z"
+            }
+          }
+        },
+        {
+          "collection": "network.atmail.state",
+          "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+          "value": {
+            "$type": "network.atmail.state",
+            "read": false,
+            "placement": "inbox",
+            "labels": [
+              "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        {
+          "writes": [
+            {
+              "action": "delete",
+              "collection": "network.atmail.mail",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreiglm6c4txq37bx3d2jq6hvhxkvbk5t2h5xrzrfxfn4vvocfo3zldq"
+            },
+            {
+              "action": "delete",
+              "collection": "network.atmail.state",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreihhvyyilzepiqlw7uxm6owlwhlzkrh3me66oduuws5pqe75emj4mu"
+            }
+          ],
+          "expect": "success"
+        },
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.state",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "value": {
+                "$type": "network.atmail.state",
+                "read": true,
+                "placement": "inbox",
+                "labels": [
+                  "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+                ]
+              },
+              "expectedCid": "bafyreihhvyyilzepiqlw7uxm6owlwhlzkrh3me66oduuws5pqe75emj4mu"
+            }
+          ],
+          "expect": "conflict"
+        }
+      ],
+      "expect": {
+        "final": [],
+        "reimportMustNotRecreate": true
+      },
+      "ownerDid": "did:example:bob",
+      "space": "at:space/did:example:bob/network.atmail.store/private"
+    },
+    {
+      "id": "complete-send-after-self-import",
+      "spec": "10.3",
+      "ownerDid": "did:example:alice",
+      "space": "at:space/did:example:alice/network.atmail.store/private",
+      "preconditions": {
+        "allIntendedDeliveriesConfirmed": true,
+        "attachmentBytesRetainedInStore": true
+      },
+      "initial": [
+        {
+          "collection": "network.atmail.mail",
+          "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+          "value": {
+            "$type": "network.atmail.mail",
+            "envelope": {
+              "$type": "network.atmail.envelope",
+              "contents": {
+                "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                "sender": "did:example:alice",
+                "to": [
+                  "did:example:bob",
+                  "did:example:alice"
+                ],
+                "cc": [],
+                "subject": "Meeting notes",
+                "files": [
+                  {
+                    "attachment": 0,
+                    "name": "notes.txt"
+                  }
+                ],
+                "createdAt": "2026-11-28T18:00:00.000Z",
+                "body": {
+                  "$type": "network.atmail.markdown",
+                  "text": "Here are the **notes**."
+                }
+              },
+              "attachments": [
+                {
+                  "$type": "blob",
+                  "ref": {
+                    "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                  },
+                  "mimeType": "text/plain",
+                  "size": 21
+                }
+              ]
+            },
+            "envelopeCid": {
+              "$link": "bafyreifbvydgd5woo6iojxowfpylefaituvpgzbm2zyllqz3en2r4zpkxq"
+            },
+            "storedAt": "2026-11-28T18:00:00.000Z",
+            "received": {
+              "sender": "did:example:alice",
+              "deliveryUri": "at:space/did:example:alice/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/one",
+              "deliveryCid": {
+                "$link": "bafyreif2j65uflcrlatho7vtfual3vqh3qez4j6fb6u2uh3qhubqxgnzqi"
+              },
+              "receivedAt": "2026-11-28T18:00:00.000Z"
+            }
+          }
+        },
+        {
+          "collection": "network.atmail.state",
+          "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+          "value": {
+            "$type": "network.atmail.state",
+            "read": false,
+            "placement": "inbox",
+            "labels": [
+              "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+            ],
+            "notes": "Keep this organization"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.mail",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreih3qnq3xmx44lqkj62uypu62erhwzvrtpru756g3zt2i57m7zplbu",
+              "value": {
+                "$type": "network.atmail.mail",
+                "envelope": {
+                  "$type": "network.atmail.envelope",
+                  "contents": {
+                    "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                    "sender": "did:example:alice",
+                    "to": [
+                      "did:example:bob",
+                      "did:example:alice"
+                    ],
+                    "cc": [],
+                    "subject": "Meeting notes",
+                    "files": [
+                      {
+                        "attachment": 0,
+                        "name": "notes.txt"
+                      }
+                    ],
+                    "createdAt": "2026-11-28T18:00:00.000Z",
+                    "body": {
+                      "$type": "network.atmail.markdown",
+                      "text": "Here are the **notes**."
+                    }
+                  },
+                  "attachments": [
+                    {
+                      "$type": "blob",
+                      "ref": {
+                        "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                      },
+                      "mimeType": "text/plain",
+                      "size": 21
+                    }
+                  ]
+                },
+                "envelopeCid": {
+                  "$link": "bafyreifbvydgd5woo6iojxowfpylefaituvpgzbm2zyllqz3en2r4zpkxq"
+                },
+                "storedAt": "2026-11-28T18:00:00.000Z",
+                "recipients": [
+                  {
+                    "did": "did:example:bob",
+                    "role": "to"
+                  },
+                  {
+                    "did": "did:example:carol",
+                    "role": "bcc"
+                  },
+                  {
+                    "did": "did:example:alice",
+                    "role": "to"
+                  }
+                ],
+                "received": {
+                  "sender": "did:example:alice",
+                  "deliveryUri": "at:space/did:example:alice/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/one",
+                  "deliveryCid": {
+                    "$link": "bafyreif2j65uflcrlatho7vtfual3vqh3qez4j6fb6u2uh3qhubqxgnzqi"
+                  },
+                  "receivedAt": "2026-11-28T18:00:00.000Z"
+                }
+              }
+            },
+            {
+              "action": "update",
+              "collection": "network.atmail.state",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreigzd4b7pehbdp7s34efxt5ts2brazdupyqoe6yxwmk2trvk3rhvv4",
+              "value": {
+                "$type": "network.atmail.state",
+                "read": false,
+                "placement": "inbox",
+                "labels": [
+                  "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+                ],
+                "notes": "Keep this organization",
+                "sentAt": "2026-11-28T18:00:01.000Z"
+              }
+            }
+          ],
+          "expect": "success"
+        },
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.mail",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreih3qnq3xmx44lqkj62uypu62erhwzvrtpru756g3zt2i57m7zplbu",
+              "value": {
+                "$type": "network.atmail.mail",
+                "envelope": {
+                  "$type": "network.atmail.envelope",
+                  "contents": {
+                    "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                    "sender": "did:example:alice",
+                    "to": [
+                      "did:example:bob",
+                      "did:example:alice"
+                    ],
+                    "cc": [],
+                    "subject": "Meeting notes",
+                    "files": [
+                      {
+                        "attachment": 0,
+                        "name": "notes.txt"
+                      }
+                    ],
+                    "createdAt": "2026-11-28T18:00:00.000Z",
+                    "body": {
+                      "$type": "network.atmail.markdown",
+                      "text": "Here are the **notes**."
+                    }
+                  },
+                  "attachments": [
+                    {
+                      "$type": "blob",
+                      "ref": {
+                        "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                      },
+                      "mimeType": "text/plain",
+                      "size": 21
+                    }
+                  ]
+                },
+                "envelopeCid": {
+                  "$link": "bafyreifbvydgd5woo6iojxowfpylefaituvpgzbm2zyllqz3en2r4zpkxq"
+                },
+                "storedAt": "2026-11-28T18:00:00.000Z",
+                "recipients": [
+                  {
+                    "did": "did:example:bob",
+                    "role": "to"
+                  },
+                  {
+                    "did": "did:example:carol",
+                    "role": "bcc"
+                  },
+                  {
+                    "did": "did:example:alice",
+                    "role": "to"
+                  }
+                ],
+                "received": {
+                  "sender": "did:example:alice",
+                  "deliveryUri": "at:space/did:example:alice/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/one",
+                  "deliveryCid": {
+                    "$link": "bafyreif2j65uflcrlatho7vtfual3vqh3qez4j6fb6u2uh3qhubqxgnzqi"
+                  },
+                  "receivedAt": "2026-11-28T18:00:00.000Z"
+                }
+              }
+            },
+            {
+              "action": "update",
+              "collection": "network.atmail.state",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreigzd4b7pehbdp7s34efxt5ts2brazdupyqoe6yxwmk2trvk3rhvv4",
+              "value": {
+                "$type": "network.atmail.state",
+                "read": false,
+                "placement": "inbox",
+                "labels": [
+                  "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+                ],
+                "notes": "Keep this organization",
+                "sentAt": "2026-11-28T18:00:01.000Z"
+              }
+            }
+          ],
+          "expect": "conflict"
+        }
+      ],
+      "expect": {
+        "final": [
+          {
+            "collection": "network.atmail.mail",
+            "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+            "value": {
+              "$type": "network.atmail.mail",
+              "envelope": {
+                "$type": "network.atmail.envelope",
+                "contents": {
+                  "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                  "sender": "did:example:alice",
+                  "to": [
+                    "did:example:bob",
+                    "did:example:alice"
+                  ],
+                  "cc": [],
+                  "subject": "Meeting notes",
+                  "files": [
+                    {
+                      "attachment": 0,
+                      "name": "notes.txt"
+                    }
+                  ],
+                  "createdAt": "2026-11-28T18:00:00.000Z",
+                  "body": {
+                    "$type": "network.atmail.markdown",
+                    "text": "Here are the **notes**."
+                  }
+                },
+                "attachments": [
+                  {
+                    "$type": "blob",
+                    "ref": {
+                      "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                    },
+                    "mimeType": "text/plain",
+                    "size": 21
+                  }
+                ]
+              },
+              "envelopeCid": {
+                "$link": "bafyreifbvydgd5woo6iojxowfpylefaituvpgzbm2zyllqz3en2r4zpkxq"
+              },
+              "storedAt": "2026-11-28T18:00:00.000Z",
+              "recipients": [
+                {
+                  "did": "did:example:bob",
+                  "role": "to"
+                },
+                {
+                  "did": "did:example:carol",
+                  "role": "bcc"
+                },
+                {
+                  "did": "did:example:alice",
+                  "role": "to"
+                }
+              ],
+              "received": {
+                "sender": "did:example:alice",
+                "deliveryUri": "at:space/did:example:alice/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/one",
+                "deliveryCid": {
+                  "$link": "bafyreif2j65uflcrlatho7vtfual3vqh3qez4j6fb6u2uh3qhubqxgnzqi"
+                },
+                "receivedAt": "2026-11-28T18:00:00.000Z"
+              }
+            }
+          },
+          {
+            "collection": "network.atmail.state",
+            "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+            "value": {
+              "$type": "network.atmail.state",
+              "read": false,
+              "placement": "inbox",
+              "labels": [
+                "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+              ],
+              "notes": "Keep this organization",
+              "sentAt": "2026-11-28T18:00:01.000Z"
+            }
+          }
+        ],
+        "retainedPairs": 1,
+        "organizationUnchanged": true,
+        "firstImportProvenanceUnchanged": true,
+        "additionalPublications": 0
+      }
+    },
+    {
+      "id": "self-copy-save-conflict-rolls-back",
+      "spec": "10.3",
+      "ownerDid": "did:example:alice",
+      "space": "at:space/did:example:alice/network.atmail.store/private",
+      "preconditions": {
+        "allIntendedDeliveriesConfirmed": true,
+        "attachmentBytesRetainedInStore": true
+      },
+      "initial": [
+        {
+          "collection": "network.atmail.mail",
+          "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+          "value": {
+            "$type": "network.atmail.mail",
+            "envelope": {
+              "$type": "network.atmail.envelope",
+              "contents": {
+                "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                "sender": "did:example:alice",
+                "to": [
+                  "did:example:bob",
+                  "did:example:alice"
+                ],
+                "cc": [],
+                "subject": "Meeting notes",
+                "files": [
+                  {
+                    "attachment": 0,
+                    "name": "notes.txt"
+                  }
+                ],
+                "createdAt": "2026-11-28T18:00:00.000Z",
+                "body": {
+                  "$type": "network.atmail.markdown",
+                  "text": "Here are the **notes**."
+                }
+              },
+              "attachments": [
+                {
+                  "$type": "blob",
+                  "ref": {
+                    "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                  },
+                  "mimeType": "text/plain",
+                  "size": 21
+                }
+              ]
+            },
+            "envelopeCid": {
+              "$link": "bafyreifbvydgd5woo6iojxowfpylefaituvpgzbm2zyllqz3en2r4zpkxq"
+            },
+            "storedAt": "2026-11-28T18:00:00.000Z",
+            "received": {
+              "sender": "did:example:alice",
+              "deliveryUri": "at:space/did:example:alice/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/one",
+              "deliveryCid": {
+                "$link": "bafyreif2j65uflcrlatho7vtfual3vqh3qez4j6fb6u2uh3qhubqxgnzqi"
+              },
+              "receivedAt": "2026-11-28T18:00:00.000Z"
+            }
+          }
+        },
+        {
+          "collection": "network.atmail.state",
+          "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+          "value": {
+            "$type": "network.atmail.state",
+            "read": false,
+            "placement": "inbox",
+            "labels": [
+              "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+              "trash"
+            ],
+            "notes": "Keep this organization"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.mail",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreih3qnq3xmx44lqkj62uypu62erhwzvrtpru756g3zt2i57m7zplbu",
+              "value": {
+                "$type": "network.atmail.mail",
+                "envelope": {
+                  "$type": "network.atmail.envelope",
+                  "contents": {
+                    "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                    "sender": "did:example:alice",
+                    "to": [
+                      "did:example:bob",
+                      "did:example:alice"
+                    ],
+                    "cc": [],
+                    "subject": "Meeting notes",
+                    "files": [
+                      {
+                        "attachment": 0,
+                        "name": "notes.txt"
+                      }
+                    ],
+                    "createdAt": "2026-11-28T18:00:00.000Z",
+                    "body": {
+                      "$type": "network.atmail.markdown",
+                      "text": "Here are the **notes**."
+                    }
+                  },
+                  "attachments": [
+                    {
+                      "$type": "blob",
+                      "ref": {
+                        "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                      },
+                      "mimeType": "text/plain",
+                      "size": 21
+                    }
+                  ]
+                },
+                "envelopeCid": {
+                  "$link": "bafyreifbvydgd5woo6iojxowfpylefaituvpgzbm2zyllqz3en2r4zpkxq"
+                },
+                "storedAt": "2026-11-28T18:00:00.000Z",
+                "recipients": [
+                  {
+                    "did": "did:example:bob",
+                    "role": "to"
+                  },
+                  {
+                    "did": "did:example:carol",
+                    "role": "bcc"
+                  },
+                  {
+                    "did": "did:example:alice",
+                    "role": "to"
+                  }
+                ],
+                "received": {
+                  "sender": "did:example:alice",
+                  "deliveryUri": "at:space/did:example:alice/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/one",
+                  "deliveryCid": {
+                    "$link": "bafyreif2j65uflcrlatho7vtfual3vqh3qez4j6fb6u2uh3qhubqxgnzqi"
+                  },
+                  "receivedAt": "2026-11-28T18:00:00.000Z"
+                }
+              }
+            },
+            {
+              "action": "update",
+              "collection": "network.atmail.state",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreigzd4b7pehbdp7s34efxt5ts2brazdupyqoe6yxwmk2trvk3rhvv4",
+              "value": {
+                "$type": "network.atmail.state",
+                "read": false,
+                "placement": "inbox",
+                "labels": [
+                  "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+                ],
+                "notes": "Keep this organization",
+                "sentAt": "2026-11-28T18:00:01.000Z"
+              }
+            }
+          ],
+          "expect": "conflict"
+        }
+      ],
+      "expect": {
+        "unchanged": true,
+        "noCommittedOperations": true,
+        "privateRecipientsStillAbsent": true,
+        "additionalPublications": 0
+      }
+    },
+    {
+      "id": "complete-send-preserves-self-trash",
+      "spec": "10.3",
+      "ownerDid": "did:example:alice",
+      "space": "at:space/did:example:alice/network.atmail.store/private",
+      "preconditions": {
+        "allIntendedDeliveriesConfirmed": true,
+        "attachmentBytesRetainedInStore": true
+      },
+      "initial": [
+        {
+          "collection": "network.atmail.mail",
+          "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+          "value": {
+            "$type": "network.atmail.mail",
+            "envelope": {
+              "$type": "network.atmail.envelope",
+              "contents": {
+                "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                "sender": "did:example:alice",
+                "to": [
+                  "did:example:bob",
+                  "did:example:alice"
+                ],
+                "cc": [],
+                "subject": "Meeting notes",
+                "files": [
+                  {
+                    "attachment": 0,
+                    "name": "notes.txt"
+                  }
+                ],
+                "createdAt": "2026-11-28T18:00:00.000Z",
+                "body": {
+                  "$type": "network.atmail.markdown",
+                  "text": "Here are the **notes**."
+                }
+              },
+              "attachments": [
+                {
+                  "$type": "blob",
+                  "ref": {
+                    "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                  },
+                  "mimeType": "text/plain",
+                  "size": 21
+                }
+              ]
+            },
+            "envelopeCid": {
+              "$link": "bafyreifbvydgd5woo6iojxowfpylefaituvpgzbm2zyllqz3en2r4zpkxq"
+            },
+            "storedAt": "2026-11-28T18:00:00.000Z",
+            "received": {
+              "sender": "did:example:alice",
+              "deliveryUri": "at:space/did:example:alice/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/one",
+              "deliveryCid": {
+                "$link": "bafyreif2j65uflcrlatho7vtfual3vqh3qez4j6fb6u2uh3qhubqxgnzqi"
+              },
+              "receivedAt": "2026-11-28T18:00:00.000Z"
+            }
+          }
+        },
+        {
+          "collection": "network.atmail.state",
+          "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+          "value": {
+            "$type": "network.atmail.state",
+            "read": false,
+            "placement": "inbox",
+            "labels": [
+              "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+              "trash"
+            ],
+            "notes": "Keep this organization"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.mail",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreih3qnq3xmx44lqkj62uypu62erhwzvrtpru756g3zt2i57m7zplbu",
+              "value": {
+                "$type": "network.atmail.mail",
+                "envelope": {
+                  "$type": "network.atmail.envelope",
+                  "contents": {
+                    "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                    "sender": "did:example:alice",
+                    "to": [
+                      "did:example:bob",
+                      "did:example:alice"
+                    ],
+                    "cc": [],
+                    "subject": "Meeting notes",
+                    "files": [
+                      {
+                        "attachment": 0,
+                        "name": "notes.txt"
+                      }
+                    ],
+                    "createdAt": "2026-11-28T18:00:00.000Z",
+                    "body": {
+                      "$type": "network.atmail.markdown",
+                      "text": "Here are the **notes**."
+                    }
+                  },
+                  "attachments": [
+                    {
+                      "$type": "blob",
+                      "ref": {
+                        "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                      },
+                      "mimeType": "text/plain",
+                      "size": 21
+                    }
+                  ]
+                },
+                "envelopeCid": {
+                  "$link": "bafyreifbvydgd5woo6iojxowfpylefaituvpgzbm2zyllqz3en2r4zpkxq"
+                },
+                "storedAt": "2026-11-28T18:00:00.000Z",
+                "recipients": [
+                  {
+                    "did": "did:example:bob",
+                    "role": "to"
+                  },
+                  {
+                    "did": "did:example:carol",
+                    "role": "bcc"
+                  },
+                  {
+                    "did": "did:example:alice",
+                    "role": "to"
+                  }
+                ],
+                "received": {
+                  "sender": "did:example:alice",
+                  "deliveryUri": "at:space/did:example:alice/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/one",
+                  "deliveryCid": {
+                    "$link": "bafyreif2j65uflcrlatho7vtfual3vqh3qez4j6fb6u2uh3qhubqxgnzqi"
+                  },
+                  "receivedAt": "2026-11-28T18:00:00.000Z"
+                }
+              }
+            },
+            {
+              "action": "update",
+              "collection": "network.atmail.state",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreibh4vxqyoriopyvygd7uqxjounjr66osooexegnduiiw7bjzr3my4",
+              "value": {
+                "$type": "network.atmail.state",
+                "read": false,
+                "placement": "inbox",
+                "labels": [
+                  "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+                  "trash"
+                ],
+                "notes": "Keep this organization",
+                "sentAt": "2026-11-28T18:00:01.000Z"
+              }
+            }
+          ],
+          "expect": "success"
+        }
+      ],
+      "expect": {
+        "final": [
+          {
+            "collection": "network.atmail.mail",
+            "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+            "value": {
+              "$type": "network.atmail.mail",
+              "envelope": {
+                "$type": "network.atmail.envelope",
+                "contents": {
+                  "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                  "sender": "did:example:alice",
+                  "to": [
+                    "did:example:bob",
+                    "did:example:alice"
+                  ],
+                  "cc": [],
+                  "subject": "Meeting notes",
+                  "files": [
+                    {
+                      "attachment": 0,
+                      "name": "notes.txt"
+                    }
+                  ],
+                  "createdAt": "2026-11-28T18:00:00.000Z",
+                  "body": {
+                    "$type": "network.atmail.markdown",
+                    "text": "Here are the **notes**."
+                  }
+                },
+                "attachments": [
+                  {
+                    "$type": "blob",
+                    "ref": {
+                      "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                    },
+                    "mimeType": "text/plain",
+                    "size": 21
+                  }
+                ]
+              },
+              "envelopeCid": {
+                "$link": "bafyreifbvydgd5woo6iojxowfpylefaituvpgzbm2zyllqz3en2r4zpkxq"
+              },
+              "storedAt": "2026-11-28T18:00:00.000Z",
+              "recipients": [
+                {
+                  "did": "did:example:bob",
+                  "role": "to"
+                },
+                {
+                  "did": "did:example:carol",
+                  "role": "bcc"
+                },
+                {
+                  "did": "did:example:alice",
+                  "role": "to"
+                }
+              ],
+              "received": {
+                "sender": "did:example:alice",
+                "deliveryUri": "at:space/did:example:alice/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/one",
+                "deliveryCid": {
+                  "$link": "bafyreif2j65uflcrlatho7vtfual3vqh3qez4j6fb6u2uh3qhubqxgnzqi"
+                },
+                "receivedAt": "2026-11-28T18:00:00.000Z"
+              }
+            }
+          },
+          {
+            "collection": "network.atmail.state",
+            "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+            "value": {
+              "$type": "network.atmail.state",
+              "read": false,
+              "placement": "inbox",
+              "labels": [
+                "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+                "trash"
+              ],
+              "notes": "Keep this organization",
+              "sentAt": "2026-11-28T18:00:01.000Z"
+            }
+          }
+        ],
+        "placement": "inbox",
+        "additionalPublications": 0,
+        "labels": [
+          "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+          "trash"
+        ]
+      }
+    },
+    {
+      "id": "self-import-after-sent-copy",
+      "spec": "10.3",
+      "ownerDid": "did:example:alice",
+      "space": "at:space/did:example:alice/network.atmail.store/private",
+      "preconditions": {
+        "allIntendedDeliveriesConfirmed": true,
+        "attachmentBytesRetainedInStore": true
+      },
+      "initial": [
+        {
+          "collection": "network.atmail.mail",
+          "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+          "value": {
+            "$type": "network.atmail.mail",
+            "envelope": {
+              "$type": "network.atmail.envelope",
+              "contents": {
+                "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                "sender": "did:example:alice",
+                "to": [
+                  "did:example:bob",
+                  "did:example:alice"
+                ],
+                "cc": [],
+                "subject": "Meeting notes",
+                "files": [
+                  {
+                    "attachment": 0,
+                    "name": "notes.txt"
+                  }
+                ],
+                "createdAt": "2026-11-28T18:00:00.000Z",
+                "body": {
+                  "$type": "network.atmail.markdown",
+                  "text": "Here are the **notes**."
+                }
+              },
+              "attachments": [
+                {
+                  "$type": "blob",
+                  "ref": {
+                    "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                  },
+                  "mimeType": "text/plain",
+                  "size": 21
+                }
+              ]
+            },
+            "envelopeCid": {
+              "$link": "bafyreifbvydgd5woo6iojxowfpylefaituvpgzbm2zyllqz3en2r4zpkxq"
+            },
+            "storedAt": "2026-11-28T18:00:03.000Z",
+            "recipients": [
+              {
+                "did": "did:example:bob",
+                "role": "to"
+              },
+              {
+                "did": "did:example:carol",
+                "role": "bcc"
+              },
+              {
+                "did": "did:example:alice",
+                "role": "to"
+              }
+            ]
+          }
+        },
+        {
+          "collection": "network.atmail.state",
+          "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+          "value": {
+            "$type": "network.atmail.state",
+            "read": true,
+            "placement": "outbox",
+            "labels": [
+              "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+            ],
+            "sentAt": "2026-11-28T18:00:01.000Z"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.mail",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreicqddofkzbf4tuxl2fhtjn53xogmcqj7frkbucv4i6jaia4n4eawi",
+              "value": {
+                "$type": "network.atmail.mail",
+                "envelope": {
+                  "$type": "network.atmail.envelope",
+                  "contents": {
+                    "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                    "sender": "did:example:alice",
+                    "to": [
+                      "did:example:bob",
+                      "did:example:alice"
+                    ],
+                    "cc": [],
+                    "subject": "Meeting notes",
+                    "files": [
+                      {
+                        "attachment": 0,
+                        "name": "notes.txt"
+                      }
+                    ],
+                    "createdAt": "2026-11-28T18:00:00.000Z",
+                    "body": {
+                      "$type": "network.atmail.markdown",
+                      "text": "Here are the **notes**."
+                    }
+                  },
+                  "attachments": [
+                    {
+                      "$type": "blob",
+                      "ref": {
+                        "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                      },
+                      "mimeType": "text/plain",
+                      "size": 21
+                    }
+                  ]
+                },
+                "envelopeCid": {
+                  "$link": "bafyreifbvydgd5woo6iojxowfpylefaituvpgzbm2zyllqz3en2r4zpkxq"
+                },
+                "storedAt": "2026-11-28T18:00:03.000Z",
+                "recipients": [
+                  {
+                    "did": "did:example:bob",
+                    "role": "to"
+                  },
+                  {
+                    "did": "did:example:carol",
+                    "role": "bcc"
+                  },
+                  {
+                    "did": "did:example:alice",
+                    "role": "to"
+                  }
+                ],
+                "received": {
+                  "sender": "did:example:alice",
+                  "deliveryUri": "at:space/did:example:alice/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/one",
+                  "deliveryCid": {
+                    "$link": "bafyreif2j65uflcrlatho7vtfual3vqh3qez4j6fb6u2uh3qhubqxgnzqi"
+                  },
+                  "receivedAt": "2026-11-28T18:00:00.000Z"
+                }
+              }
+            }
+          ],
+          "expect": "success"
+        }
+      ],
+      "expect": {
+        "final": [
+          {
+            "collection": "network.atmail.mail",
+            "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+            "value": {
+              "$type": "network.atmail.mail",
+              "envelope": {
+                "$type": "network.atmail.envelope",
+                "contents": {
+                  "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                  "sender": "did:example:alice",
+                  "to": [
+                    "did:example:bob",
+                    "did:example:alice"
+                  ],
+                  "cc": [],
+                  "subject": "Meeting notes",
+                  "files": [
+                    {
+                      "attachment": 0,
+                      "name": "notes.txt"
+                    }
+                  ],
+                  "createdAt": "2026-11-28T18:00:00.000Z",
+                  "body": {
+                    "$type": "network.atmail.markdown",
+                    "text": "Here are the **notes**."
+                  }
+                },
+                "attachments": [
+                  {
+                    "$type": "blob",
+                    "ref": {
+                      "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                    },
+                    "mimeType": "text/plain",
+                    "size": 21
+                  }
+                ]
+              },
+              "envelopeCid": {
+                "$link": "bafyreifbvydgd5woo6iojxowfpylefaituvpgzbm2zyllqz3en2r4zpkxq"
+              },
+              "storedAt": "2026-11-28T18:00:03.000Z",
+              "recipients": [
+                {
+                  "did": "did:example:bob",
+                  "role": "to"
+                },
+                {
+                  "did": "did:example:carol",
+                  "role": "bcc"
+                },
+                {
+                  "did": "did:example:alice",
+                  "role": "to"
+                }
+              ],
+              "received": {
+                "sender": "did:example:alice",
+                "deliveryUri": "at:space/did:example:alice/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/one",
+                "deliveryCid": {
+                  "$link": "bafyreif2j65uflcrlatho7vtfual3vqh3qez4j6fb6u2uh3qhubqxgnzqi"
+                },
+                "receivedAt": "2026-11-28T18:00:00.000Z"
+              }
+            }
+          },
+          {
+            "collection": "network.atmail.state",
+            "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+            "value": {
+              "$type": "network.atmail.state",
+              "read": true,
+              "placement": "outbox",
+              "labels": [
+                "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+              ],
+              "sentAt": "2026-11-28T18:00:01.000Z"
+            }
+          }
+        ],
+        "organizationUnchanged": true,
+        "privateRecipientsUnchanged": true,
+        "additionalPublications": 0
+      }
+    },
+    {
+      "id": "restored-mail-rejects-scheduled-deletion",
+      "spec": "10.6",
+      "ownerDid": "did:example:bob",
+      "space": "at:space/did:example:bob/network.atmail.store/private",
+      "preconditions": {
+        "trashDeletionDue": true
+      },
+      "initial": [
+        {
+          "collection": "network.atmail.mail",
+          "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+          "value": {
+            "$type": "network.atmail.mail",
+            "envelope": {
+              "$type": "network.atmail.envelope",
+              "contents": {
+                "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                "sender": "did:example:alice",
+                "to": [
+                  "did:example:bob"
+                ],
+                "cc": [],
+                "subject": "Meeting notes",
+                "files": [
+                  {
+                    "attachment": 0,
+                    "name": "notes.txt"
+                  }
+                ],
+                "createdAt": "2026-11-28T18:00:00.000Z",
+                "body": {
+                  "$type": "network.atmail.markdown",
+                  "text": "Here are the **notes**."
+                }
+              },
+              "attachments": [
+                {
+                  "$type": "blob",
+                  "ref": {
+                    "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                  },
+                  "mimeType": "text/plain",
+                  "size": 21
+                }
+              ]
+            },
+            "envelopeCid": {
+              "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+            },
+            "storedAt": "2026-11-28T18:00:00.000Z",
+            "received": {
+              "sender": "did:example:alice",
+              "deliveryUri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/one",
+              "deliveryCid": {
+                "$link": "bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy"
+              },
+              "receivedAt": "2026-11-28T18:00:00.000Z"
+            }
+          }
+        },
+        {
+          "collection": "network.atmail.state",
+          "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+          "value": {
+            "$type": "network.atmail.state",
+            "read": false,
+            "placement": "inbox",
+            "labels": [
+              "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+              "trash"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.state",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreieorq3wotdjykpxaewwiixxsancwqnwkbs24amuu5u4qp2kskz7uu",
+              "value": {
+                "$type": "network.atmail.state",
+                "read": false,
+                "placement": "inbox",
+                "labels": [
+                  "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+                ]
+              }
+            }
+          ],
+          "expect": "success"
+        },
+        {
+          "writes": [
+            {
+              "action": "delete",
+              "collection": "network.atmail.mail",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreiglm6c4txq37bx3d2jq6hvhxkvbk5t2h5xrzrfxfn4vvocfo3zldq"
+            },
+            {
+              "action": "delete",
+              "collection": "network.atmail.state",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreieorq3wotdjykpxaewwiixxsancwqnwkbs24amuu5u4qp2kskz7uu"
+            }
+          ],
+          "expect": "conflict"
+        }
+      ],
+      "expect": {
+        "final": [
+          {
+            "collection": "network.atmail.mail",
+            "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+            "value": {
+              "$type": "network.atmail.mail",
+              "envelope": {
+                "$type": "network.atmail.envelope",
+                "contents": {
+                  "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                  "sender": "did:example:alice",
+                  "to": [
+                    "did:example:bob"
+                  ],
+                  "cc": [],
+                  "subject": "Meeting notes",
+                  "files": [
+                    {
+                      "attachment": 0,
+                      "name": "notes.txt"
+                    }
+                  ],
+                  "createdAt": "2026-11-28T18:00:00.000Z",
+                  "body": {
+                    "$type": "network.atmail.markdown",
+                    "text": "Here are the **notes**."
+                  }
+                },
+                "attachments": [
+                  {
+                    "$type": "blob",
+                    "ref": {
+                      "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                    },
+                    "mimeType": "text/plain",
+                    "size": 21
+                  }
+                ]
+              },
+              "envelopeCid": {
+                "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+              },
+              "storedAt": "2026-11-28T18:00:00.000Z",
+              "received": {
+                "sender": "did:example:alice",
+                "deliveryUri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/one",
+                "deliveryCid": {
+                  "$link": "bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy"
+                },
+                "receivedAt": "2026-11-28T18:00:00.000Z"
+              }
+            }
+          },
+          {
+            "collection": "network.atmail.state",
+            "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+            "value": {
+              "$type": "network.atmail.state",
+              "read": false,
+              "placement": "inbox",
+              "labels": [
+                "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+              ]
+            }
+          }
+        ],
+        "staleDeletionRolledBackEntireBatch": true
+      }
+    },
+    {
+      "id": "identical-retrashed-state-allows-observed-deletion",
+      "spec": "10.6",
+      "ownerDid": "did:example:bob",
+      "space": "at:space/did:example:bob/network.atmail.store/private",
+      "preconditions": {
+        "trashDeletionDue": true
+      },
+      "initial": [
+        {
+          "collection": "network.atmail.mail",
+          "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+          "value": {
+            "$type": "network.atmail.mail",
+            "envelope": {
+              "$type": "network.atmail.envelope",
+              "contents": {
+                "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                "sender": "did:example:alice",
+                "to": [
+                  "did:example:bob"
+                ],
+                "cc": [],
+                "subject": "Meeting notes",
+                "files": [
+                  {
+                    "attachment": 0,
+                    "name": "notes.txt"
+                  }
+                ],
+                "createdAt": "2026-11-28T18:00:00.000Z",
+                "body": {
+                  "$type": "network.atmail.markdown",
+                  "text": "Here are the **notes**."
+                }
+              },
+              "attachments": [
+                {
+                  "$type": "blob",
+                  "ref": {
+                    "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                  },
+                  "mimeType": "text/plain",
+                  "size": 21
+                }
+              ]
+            },
+            "envelopeCid": {
+              "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+            },
+            "storedAt": "2026-11-28T18:00:00.000Z",
+            "received": {
+              "sender": "did:example:alice",
+              "deliveryUri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/one",
+              "deliveryCid": {
+                "$link": "bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy"
+              },
+              "receivedAt": "2026-11-28T18:00:00.000Z"
+            }
+          }
+        },
+        {
+          "collection": "network.atmail.state",
+          "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+          "value": {
+            "$type": "network.atmail.state",
+            "read": false,
+            "placement": "inbox",
+            "labels": [
+              "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+              "trash"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.state",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreieorq3wotdjykpxaewwiixxsancwqnwkbs24amuu5u4qp2kskz7uu",
+              "value": {
+                "$type": "network.atmail.state",
+                "read": false,
+                "placement": "inbox",
+                "labels": [
+                  "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+                ]
+              }
+            }
+          ],
+          "expect": "success"
+        },
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.state",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreihhvyyilzepiqlw7uxm6owlwhlzkrh3me66oduuws5pqe75emj4mu",
+              "value": {
+                "$type": "network.atmail.state",
+                "read": false,
+                "placement": "inbox",
+                "labels": [
+                  "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+                  "trash"
+                ]
+              }
+            }
+          ],
+          "expect": "success"
+        },
+        {
+          "writes": [
+            {
+              "action": "delete",
+              "collection": "network.atmail.mail",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreiglm6c4txq37bx3d2jq6hvhxkvbk5t2h5xrzrfxfn4vvocfo3zldq"
+            },
+            {
+              "action": "delete",
+              "collection": "network.atmail.state",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreieorq3wotdjykpxaewwiixxsancwqnwkbs24amuu5u4qp2kskz7uu"
+            }
+          ],
+          "expect": "success"
+        }
+      ],
+      "expect": {
+        "final": [],
+        "restoredStateCidMatchesOriginal": true,
+        "deletionSuppressionPreserved": true
+      }
+    },
+    {
+      "id": "due-trash-deletion-removes-pair",
+      "spec": "10.6",
+      "ownerDid": "did:example:bob",
+      "space": "at:space/did:example:bob/network.atmail.store/private",
+      "preconditions": {
+        "trashDeletionDue": true
+      },
+      "initial": [
+        {
+          "collection": "network.atmail.mail",
+          "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+          "value": {
+            "$type": "network.atmail.mail",
+            "envelope": {
+              "$type": "network.atmail.envelope",
+              "contents": {
+                "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+                "sender": "did:example:alice",
+                "to": [
+                  "did:example:bob"
+                ],
+                "cc": [],
+                "subject": "Meeting notes",
+                "files": [
+                  {
+                    "attachment": 0,
+                    "name": "notes.txt"
+                  }
+                ],
+                "createdAt": "2026-11-28T18:00:00.000Z",
+                "body": {
+                  "$type": "network.atmail.markdown",
+                  "text": "Here are the **notes**."
+                }
+              },
+              "attachments": [
+                {
+                  "$type": "blob",
+                  "ref": {
+                    "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                  },
+                  "mimeType": "text/plain",
+                  "size": 21
+                }
+              ]
+            },
+            "envelopeCid": {
+              "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+            },
+            "storedAt": "2026-11-28T18:00:00.000Z",
+            "received": {
+              "sender": "did:example:alice",
+              "deliveryUri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/one",
+              "deliveryCid": {
+                "$link": "bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy"
+              },
+              "receivedAt": "2026-11-28T18:00:00.000Z"
+            }
+          }
+        },
+        {
+          "collection": "network.atmail.state",
+          "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+          "value": {
+            "$type": "network.atmail.state",
+            "read": false,
+            "placement": "inbox",
+            "labels": [
+              "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+              "trash"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        {
+          "writes": [
+            {
+              "action": "delete",
+              "collection": "network.atmail.mail",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreiglm6c4txq37bx3d2jq6hvhxkvbk5t2h5xrzrfxfn4vvocfo3zldq"
+            },
+            {
+              "action": "delete",
+              "collection": "network.atmail.state",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "expectedCid": "bafyreieorq3wotdjykpxaewwiixxsancwqnwkbs24amuu5u4qp2kskz7uu"
+            }
+          ],
+          "expect": "success"
+        }
+      ],
+      "expect": {
+        "final": [],
+        "deletionSuppressionPreserved": true,
+        "reimportMustNotRecreate": true
+      }
+    },
+    {
+      "id": "changed-state-rejects-automatic-read",
+      "spec": "10.5",
+      "initial": [
+        {
+          "collection": "network.atmail.state",
+          "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+          "value": {
+            "$type": "network.atmail.state",
+            "read": false,
+            "placement": "inbox",
+            "labels": [
+              "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.state",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "value": {
+                "$type": "network.atmail.state",
+                "read": false,
+                "placement": "inbox",
+                "labels": [
+                  "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+                  "archive"
+                ]
+              },
+              "expectedCid": "bafyreihhvyyilzepiqlw7uxm6owlwhlzkrh3me66oduuws5pqe75emj4mu"
+            }
+          ],
+          "expect": "success"
+        },
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.state",
+              "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+              "value": {
+                "$type": "network.atmail.state",
+                "read": true,
+                "placement": "inbox",
+                "labels": [
+                  "29ab6b9d-d003-42ee-a788-6fe93c4f79af"
+                ]
+              },
+              "expectedCid": "bafyreihhvyyilzepiqlw7uxm6owlwhlzkrh3me66oduuws5pqe75emj4mu"
+            }
+          ],
+          "expect": "conflict"
+        }
+      ],
+      "expect": {
+        "final": [
+          {
+            "collection": "network.atmail.state",
+            "rkey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+            "value": {
+              "$type": "network.atmail.state",
+              "read": false,
+              "placement": "inbox",
+              "labels": [
+                "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+                "archive"
+              ]
+            }
+          }
+        ]
+      },
+      "ownerDid": "did:example:bob",
+      "space": "at:space/did:example:bob/network.atmail.store/private"
+    },
+    {
+      "id": "draft-delete-rejects-late-update",
+      "spec": "10.6",
+      "ownerDid": "did:example:alice",
+      "space": "at:space/did:example:alice/network.atmail.store/private",
+      "initial": [
+        {
+          "collection": "network.atmail.draft",
+          "rkey": "41b1dbb4-9d74-43ed-b0ae-9224b4503aaa",
+          "value": {
+            "$type": "network.atmail.draft",
+            "contents": {
+              "to": [
+                "did:example:bob"
+              ],
+              "cc": [],
+              "subject": "Unsent",
+              "files": [
+                {
+                  "attachment": 0,
+                  "name": "notes.txt"
+                }
+              ],
+              "body": {
+                "$type": "network.atmail.markdown",
+                "text": "Work in progress"
+              }
+            },
+            "attachments": [
+              {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                },
+                "mimeType": "text/plain",
+                "size": 21
+              }
+            ],
+            "bcc": [
+              "did:example:carol"
+            ],
+            "createdAt": "2026-11-28T18:00:00.000Z",
+            "updatedAt": "2026-11-28T18:00:00.000Z"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "writes": [
+            {
+              "action": "delete",
+              "collection": "network.atmail.draft",
+              "rkey": "41b1dbb4-9d74-43ed-b0ae-9224b4503aaa",
+              "expectedCid": "bafyreiguwbnqtbdqhpknt5scnmiy6nlhpnnhyuuseqyb57t6msrglgyyoi"
+            }
+          ],
+          "expect": "success"
+        },
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.draft",
+              "rkey": "41b1dbb4-9d74-43ed-b0ae-9224b4503aaa",
+              "expectedCid": "bafyreiguwbnqtbdqhpknt5scnmiy6nlhpnnhyuuseqyb57t6msrglgyyoi",
+              "value": {
+                "$type": "network.atmail.draft",
+                "contents": {
+                  "to": [
+                    "did:example:bob"
+                  ],
+                  "cc": [],
+                  "subject": "Unsent",
+                  "files": [
+                    {
+                      "attachment": 0,
+                      "name": "notes.txt"
+                    }
+                  ],
+                  "body": {
+                    "$type": "network.atmail.markdown",
+                    "text": "Updated saved draft"
+                  }
+                },
+                "attachments": [
+                  {
+                    "$type": "blob",
+                    "ref": {
+                      "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                    },
+                    "mimeType": "text/plain",
+                    "size": 21
+                  }
+                ],
+                "bcc": [
+                  "did:example:carol"
+                ],
+                "createdAt": "2026-11-28T18:00:00.000Z",
+                "updatedAt": "2026-11-28T18:01:00.000Z"
+              }
+            }
+          ],
+          "expect": "conflict"
+        }
+      ],
+      "expect": {
+        "final": [],
+        "noCommittedOperationsInFailedBatch": true
+      }
+    },
+    {
+      "id": "edited-draft-rejects-old-delete",
+      "spec": "10.2",
+      "ownerDid": "did:example:alice",
+      "space": "at:space/did:example:alice/network.atmail.store/private",
+      "initial": [
+        {
+          "collection": "network.atmail.draft",
+          "rkey": "41b1dbb4-9d74-43ed-b0ae-9224b4503aaa",
+          "value": {
+            "$type": "network.atmail.draft",
+            "contents": {
+              "to": [
+                "did:example:bob"
+              ],
+              "cc": [],
+              "subject": "Unsent",
+              "files": [
+                {
+                  "attachment": 0,
+                  "name": "notes.txt"
+                }
+              ],
+              "body": {
+                "$type": "network.atmail.markdown",
+                "text": "Work in progress"
+              }
+            },
+            "attachments": [
+              {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                },
+                "mimeType": "text/plain",
+                "size": 21
+              }
+            ],
+            "bcc": [
+              "did:example:carol"
+            ],
+            "createdAt": "2026-11-28T18:00:00.000Z",
+            "updatedAt": "2026-11-28T18:00:00.000Z"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.draft",
+              "rkey": "41b1dbb4-9d74-43ed-b0ae-9224b4503aaa",
+              "expectedCid": "bafyreiguwbnqtbdqhpknt5scnmiy6nlhpnnhyuuseqyb57t6msrglgyyoi",
+              "value": {
+                "$type": "network.atmail.draft",
+                "contents": {
+                  "to": [
+                    "did:example:bob"
+                  ],
+                  "cc": [],
+                  "subject": "Unsent",
+                  "files": [
+                    {
+                      "attachment": 0,
+                      "name": "notes.txt"
+                    }
+                  ],
+                  "body": {
+                    "$type": "network.atmail.markdown",
+                    "text": "Updated saved draft"
+                  }
+                },
+                "attachments": [
+                  {
+                    "$type": "blob",
+                    "ref": {
+                      "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                    },
+                    "mimeType": "text/plain",
+                    "size": 21
+                  }
+                ],
+                "bcc": [
+                  "did:example:carol"
+                ],
+                "createdAt": "2026-11-28T18:00:00.000Z",
+                "updatedAt": "2026-11-28T18:01:00.000Z"
+              }
+            }
+          ],
+          "expect": "success"
+        },
+        {
+          "writes": [
+            {
+              "action": "delete",
+              "collection": "network.atmail.draft",
+              "rkey": "41b1dbb4-9d74-43ed-b0ae-9224b4503aaa",
+              "expectedCid": "bafyreiguwbnqtbdqhpknt5scnmiy6nlhpnnhyuuseqyb57t6msrglgyyoi"
+            }
+          ],
+          "expect": "conflict"
+        }
+      ],
+      "expect": {
+        "final": [
+          {
+            "collection": "network.atmail.draft",
+            "rkey": "41b1dbb4-9d74-43ed-b0ae-9224b4503aaa",
+            "value": {
+              "$type": "network.atmail.draft",
+              "contents": {
+                "to": [
+                  "did:example:bob"
+                ],
+                "cc": [],
+                "subject": "Unsent",
+                "files": [
+                  {
+                    "attachment": 0,
+                    "name": "notes.txt"
+                  }
+                ],
+                "body": {
+                  "$type": "network.atmail.markdown",
+                  "text": "Updated saved draft"
+                }
+              },
+              "attachments": [
+                {
+                  "$type": "blob",
+                  "ref": {
+                    "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                  },
+                  "mimeType": "text/plain",
+                  "size": 21
+                }
+              ],
+              "bcc": [
+                "did:example:carol"
+              ],
+              "createdAt": "2026-11-28T18:00:00.000Z",
+              "updatedAt": "2026-11-28T18:01:00.000Z"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "label-round-trip-restores-observed-cid",
+      "spec": "10.2",
+      "ownerDid": "did:example:alice",
+      "space": "at:space/did:example:alice/network.atmail.store/private",
+      "initial": [
+        {
+          "collection": "network.atmail.label",
+          "rkey": "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+          "value": {
+            "$type": "network.atmail.label",
+            "name": "Work",
+            "color": "#3a7bd5"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.label",
+              "rkey": "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+              "expectedCid": "bafyreibsapppjkviwx4dfhz6lkx6vcqbmvjh4mjboixsctwhuanro7wp44",
+              "value": {
+                "$type": "network.atmail.label",
+                "name": "Temporary name",
+                "color": "#3a7bd5"
+              }
+            }
+          ],
+          "expect": "success"
+        },
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.label",
+              "rkey": "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+              "expectedCid": "bafyreias242w7l5yyt2l4nraqchce2wohob5uqjkpykvoo2dcxyra3i4t4",
+              "value": {
+                "$type": "network.atmail.label",
+                "name": "Work",
+                "color": "#3a7bd5"
+              }
+            }
+          ],
+          "expect": "success"
+        },
+        {
+          "writes": [
+            {
+              "action": "update",
+              "collection": "network.atmail.label",
+              "rkey": "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+              "expectedCid": "bafyreibsapppjkviwx4dfhz6lkx6vcqbmvjh4mjboixsctwhuanro7wp44",
+              "value": {
+                "$type": "network.atmail.label",
+                "name": "Work",
+                "color": "#112233"
+              }
+            }
+          ],
+          "expect": "success"
+        }
+      ],
+      "expect": {
+        "final": [
+          {
+            "collection": "network.atmail.label",
+            "rkey": "29ab6b9d-d003-42ee-a788-6fe93c4f79af",
+            "value": {
+              "$type": "network.atmail.label",
+              "name": "Work",
+              "color": "#112233"
+            }
+          }
+        ],
+        "restoredContentsRestoreCid": true
+      }
+    }
+  ]
+}

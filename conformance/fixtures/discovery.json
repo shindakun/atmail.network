@@ -1,0 +1,82 @@
+{
+  "versions": [
+    {
+      "advertised": [
+        1,
+        3,
+        2
+      ],
+      "supported": [
+        1,
+        2
+      ],
+      "selected": 2
+    },
+    {
+      "advertised": [
+        9,
+        1
+      ],
+      "supported": [
+        1
+      ],
+      "selected": 1
+    },
+    {
+      "advertised": [
+        2
+      ],
+      "supported": [
+        1
+      ],
+      "selected": null
+    },
+    {
+      "advertised": [
+        1,
+        2
+      ],
+      "supported": [
+        2,
+        1
+      ],
+      "selected": 2
+    }
+  ],
+  "limits": [
+    {
+      "advertised": {},
+      "effective": {
+        "maxDeliveryBytes": 524288,
+        "maxAttachments": 10,
+        "maxAttachmentBytes": 26214400,
+        "maxTotalAttachmentBytes": 26214400
+      }
+    },
+    {
+      "advertised": {
+        "maxAttachments": 999,
+        "maxDeliveryBytes": 100
+      },
+      "effective": {
+        "maxDeliveryBytes": 100,
+        "maxAttachments": 10,
+        "maxAttachmentBytes": 26214400,
+        "maxTotalAttachmentBytes": 26214400
+      }
+    },
+    {
+      "advertised": {
+        "maxAttachments": 0,
+        "maxAttachmentBytes": 1,
+        "maxTotalAttachmentBytes": 2
+      },
+      "effective": {
+        "maxDeliveryBytes": 524288,
+        "maxAttachments": 0,
+        "maxAttachmentBytes": 1,
+        "maxTotalAttachmentBytes": 2
+      }
+    }
+  ]
+}
