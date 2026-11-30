@@ -380,7 +380,7 @@ maps them to HTTP status:
 | Layer | Test | Runs in |
 | --- | --- | --- |
 | Encoding | `canonical.json` hex, CIDs, mail keys. | `go test` |
-| Validation | All 143 `cases/*.json`, `boundaries.json`, `blobs.json`, `discovery.json`. Codes must match. | `go test` |
+| Validation | All 149 `cases/*.json`, `boundaries.json`, `blobs.json`, `discovery.json`. Codes must match. | `go test` |
 | Spaces crypto | Upstream `@atproto/space` test vectors. | `go test` |
 | Library core | Memory store fake. Send, import, sync, history, uncertain outcomes. | `go test -race` |
 | Network | `atmaild` container on the e2e network. `demo.test.ts` against its API. | `npm run test:e2e` |
