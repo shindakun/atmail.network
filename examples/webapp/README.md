@@ -8,7 +8,7 @@ From the repository root, with Docker running and Node 22.13 or later:
 npm run demo
 ```
 
-Open **http://127.0.0.1:4173**. Startup builds the pinned Spaces PDS and SDK, creates the accounts and spaces, and sends a few welcome messages. The containers stay running after the command returns.
+Open **<http://127.0.0.1:4173>**. Startup builds the pinned Spaces PDS and SDK, creates the accounts and spaces, and sends a few welcome messages. The containers stay running after the command returns.
 
 Switch accounts, compose a message to one or both peers, reply, and browse Inbox or Outbox. The app syncs every two seconds while visible. Search filters the messages loaded in the current folder; use **Load more** to fetch older mail. Markdown bodies display as plain text. Replies show “Earlier in this conversation” by resolving ancestor references against the selected account’s retained Inbox and Outbox, even when the delivery omits context. Originals must match the exact envelope CID. Forwarded context fills remaining gaps and keeps its attribution; unavailable ancestors are shown as missing. A retained parent can also supply older context. Lookups never use another account’s private store.
 
