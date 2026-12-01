@@ -689,6 +689,13 @@ async function starVectors() {
     { name: 'meta-version-2', archive: withMeta({ ver: 2 }) },
     { name: 'meta-rev-not-tid', archive: withMeta({ rev: 'not-a-tid' }) },
     { name: 'meta-over-64k', archive: withMeta({ filler: 'x'.repeat(64 * 1024) }) },
+    { name: 'meta-extra-field', archive: withMeta({ extra: 'x' }) },
+    { name: 'meta-missing-data', archive: star({ meta: cbor.encode(Object.fromEntries(Object.entries(meta).filter(([k]) => k !== 'data'))), pairs }) },
+    { name: 'meta-data-string', archive: withMeta({ data: 'abc' }) },
+    { name: 'meta-ver-string', archive: withMeta({ ver: '1' }) },
+    { name: 'meta-repo-not-did', archive: withMeta({ repo: 'alice' }) },
+    { name: 'meta-space-not-ref', archive: withMeta({ space: 'not-a-space' }) },
+    { name: 'meta-type-not-string', archive: withMeta({ $type: 1 }) },
     { name: 'key-over-4k', archive: onePair({ key: utf8(`network.atmail.test/${'x'.repeat(4 * 1024)}`), value: cbor.encode({}) }) },
     {
       name: 'value-over-1m',
@@ -707,11 +714,57 @@ async function starVectors() {
       name: 'record-extra',
       archive: star({ meta: metaBytes, pairs: [...pairs, { key: utf8('network.atmail.zzz/3mbcq3p7ad404'), value: cbor.encode({ text: 'extra' }) }] }),
     },
+    ...(await recordValueCases()),
     {
       name: 'record-value-changed',
       archive: star({ meta: metaBytes, pairs: [...pairs.slice(0, -1), { ...pairs.at(-1), value: cbor.encode({ text: 'changed' }) }] }),
     },
   ]
+
+  // One-record repos whose commit covers a hand-built value, so the only
+  // question is whether the value decodes as a record. Upstream decodes with
+  // cborg in strict mode and hashes the raw bytes.
+  async function recordValueCases() {
+    const textKey = (k) => concat(cborHead(3, k.length), utf8(k))
+    const hexBytes = (h) => fromHex(h.replaceAll(' ', ''))
+    const cidBytes = concat(Uint8Array.of(0x00), records[0].cid.bytes)
+    const values = {
+      'value-unsorted-keys': hexBytes('a2 6162 01 6161 02'),
+      'value-float': hexBytes('a1 6161 fb 3ff8000000000000'),
+      'value-float-half': hexBytes('a1 6161 f9 3e00'),
+      'value-float64-integral': hexBytes('a1 6161 fb 3ff0000000000000'),
+      'value-nan': hexBytes('a1 6161 f9 7e00'),
+      'value-non-minimal-int': hexBytes('a1 6161 1801'),
+      'value-non-minimal-length': hexBytes('a1 780161 01'),
+      'value-indefinite-map': hexBytes('bf 6161 01 ff'),
+      'value-indefinite-string': hexBytes('a1 6161 7f 6161 ff'),
+      'value-duplicate-key': hexBytes('a2 6161 01 6161 02'),
+      'value-int-key': hexBytes('a1 01 02'),
+      'value-undefined': hexBytes('a1 6161 f7'),
+      'value-null': hexBytes('a1 6161 f6'),
+      'value-simple-other': hexBytes('a1 6161 f0'),
+      'value-other-tag': hexBytes('a1 6161 c1 1a00000000'),
+      'value-cid': concat(hexBytes('a1 6161 d82a'), cborHead(2, cidBytes.length), cidBytes),
+      'value-cid-no-prefix': concat(hexBytes('a1 6161 d82a'), cborHead(2, cidBytes.length - 1), cidBytes.subarray(1)),
+      'value-bare-cid': concat(hexBytes('d82a'), cborHead(2, cidBytes.length), cidBytes),
+      'value-big-uint': hexBytes('a1 6161 1b ffffffffffffffff'),
+      'value-big-negative': hexBytes('a1 6161 3b ffffffffffffffff'),
+      'value-invalid-utf8': hexBytes('a1 6161 62 c328'),
+      'value-invalid-utf8-key': hexBytes('a1 62 c328 01'),
+      'value-trailing-bytes': hexBytes('a1 6161 01 00'),
+      'value-empty-map': hexBytes('a0'),
+      'value-array': hexBytes('81 01'),
+      'value-nested': concat(hexBytes('a1'), textKey('a'), hexBytes('a2 6162 82 01 a0 6163 43 010203')),
+    }
+    const out = []
+    for (const [name, value] of Object.entries(values)) {
+      const one = { collection: 'network.atmail.test', rkey: '3mbcq3p7ad401', cid: await lexData.cidForCbor(value) }
+      const c = space.RepoCommit.fromRecords([one]).toCommit(ctx)
+      const metaOne = cbor.encode({ $type: 'atproto-space-repo', ...c })
+      out.push({ name, archive: star({ meta: metaOne, pairs: [{ key: utf8(`${one.collection}/${one.rkey}`), value }] }), commit: c })
+    }
+    return out
+  }
 
   const out = []
   for (const c of cases) {
