@@ -421,7 +421,7 @@ M0 is built ([0002](0002-m0-plan.md)). M1 is built ([0003](0003-m1-plan.md)). M2
 | G3 | `deleted` retention markers are read but never written. Deletion suppression (spec §7) does not exist yet. | `adapter.ts` | Needs CAS. M6. |
 | G4 | No declaration cache. Spec §3.2 recommends 5 minutes. | `discovery.ts:44` | Closed in M1. `identity.Resolver` caches results for 5 minutes and never caches failures. |
 | G5 | No notification receiver. Spec §6 says to use Spaces notifications. | `mailbox-sync.ts` | Poll in M3. Receiver in M4. |
-| G6 | No blocking or rate limits. Spec §9 requires both. | TS SDK | Implemented in Go (§11). |
+| G6 | No blocking or rate limits. Spec §9 requires both. | TS SDK | Implemented in Go in M3. Scope in [0007](0007-spam-audit.md) §7. |
 | G7 | `DeliveryCidMismatch` and `DeliveryUriMismatch` stop the whole sync pass. | `mailbox-sync.ts:545-549` | Go rejects the record and continues. |
 | G8 | The verification mirror is in memory. Every restart forces a full `getRepo` of every writer. | `network.ts` | `MirrorStore` in SQLite. |
 | G9 | The credential `exp` is read without signature verification. | `network.ts` | Same in Go: `token.ParseCredential` (M1). The PDS enforces the credential. |
@@ -439,6 +439,8 @@ M0 is built ([0002](0002-m0-plan.md)). M1 is built ([0003](0003-m1-plan.md)). M2
 | G21 | indigo `dasl/star` does not reject non-minimal varints or non-canonical meta. Upstream STAR does. | indigo `dasl/star` | Closed in M1. `atmail/internal/spaces/star`. See [0003](0003-m1-plan.md). |
 | G22 | indigo `atdata.UnmarshalCBOR` rejects record values that upstream accepts: floats, and other forms strict `cborg` allows. A repo host hashes raw bytes, so a reader built on it would refuse valid repos. | indigo `atproto/atdata` | Closed in M1. `atmail/internal/spaces/lexcbor` checks values by upstream's rules; `star.json` holds 26 cases. |
 | G23 | indigo `Identity.PDSEndpoint` checks neither the service type nor the URL scheme. The SDK requires `AtprotoPersonalDataServer` and `https`. | indigo `atproto/identity` | Closed in M1. `identity.Identity.PDS` checks both. |
+| G24 | The identity and declaration caches never evict. Many sender DIDs grow memory without bound. | `atmail/internal/identity` | Bounded LRU caches in M3. [0007](0007-spam-audit.md) S9. |
+| G25 | Sync imports every valid delivery from every writer, with blob fetches. Spam costs each recipient storage and bandwidth. | TS SDK `mailbox-sync.ts`, Go plan | Screen before import in M3. [0007](0007-spam-audit.md) S2, S7. |
 
 ## 16 Decisions
 

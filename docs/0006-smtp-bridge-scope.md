@@ -229,6 +229,9 @@ Under model B, the user needs the correspondent's DID. Options:
 
 ## 10 Security and abuse
 
+The spam and abuse audit, [0007](0007-spam-audit.md), lists each vector in detail.
+The table below is the summary.
+
 | Risk | Control |
 | --- | --- |
 | Inbound spam into Atmail | SPF, DKIM, DMARC, and reputation checks; per-sender and per-domain rate limits; the `screen` label; user block lists; a reject path before `250`. |
@@ -303,6 +306,7 @@ Version 1 does not name a field for extensions or say how a profile marks them
 | B15 | The bridge needs the M4 OAuth session and multi-user handling, and M3 sync. | Schedule after M4. |
 | B16 | Spec §13 says SMTP needs a separate profile. The pinned Spaces revision may change. | Write the profile against a released Spaces API. |
 | B17 | Legal duties (abuse contact, data protection, retention) depend on the operator's jurisdiction. | Operator decision. Not in this document. |
+| B18 | Model B creates a DID per external address. Forged `From` addresses can create DIDs without limit. | Create a DID only after DMARC alignment and abuse checks; cap new DIDs per recipient and per domain; remove unused `did:web` identifiers. [0007](0007-spam-audit.md) S17, S18. |
 
 ## 15 Decisions
 
