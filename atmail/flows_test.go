@@ -186,7 +186,7 @@ func prepared(t *testing.T) *PreparedSend {
 		Text:        "Here are the **notes**.",
 		Attachments: []AttachmentInput{{Name: "notes.txt", MimeType: "text/plain", Bytes: []byte("Discuss the prototype")}},
 	})
-	p, err := prepareSend(m, []Recipient{recipient(carol, carolBox), recipient(bob, bobBox)}, t0)
+	p, err := prepareSend(m, []Recipient{recipient(carol, carolBox), recipient(bob, bobBox)}, t0, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -255,17 +255,17 @@ func TestPrepareRejects(t *testing.T) {
 	}
 	for name, tt := range tests {
 		t.Run(name, func(t *testing.T) {
-			_, err := prepareSend(m, tt.targets, t0)
+			_, err := prepareSend(m, tt.targets, t0, nil)
 			wantCode(t, err, tt.code)
 		})
 	}
 	bad := *m
 	bad.RecordKey = strings.Repeat("0", 64)
-	_, err := prepareSend(&bad, []Recipient{recipient(bob, bobBox)}, t0)
+	_, err := prepareSend(&bad, []Recipient{recipient(bob, bobBox)}, t0, nil)
 	wantCode(t, err, CodeMailKeyMismatch)
 	bad = *m
 	bad.EnvelopeCID = mustCID(t, map[string]any{"x": "y"})
-	_, err = prepareSend(&bad, []Recipient{recipient(bob, bobBox)}, t0)
+	_, err = prepareSend(&bad, []Recipient{recipient(bob, bobBox)}, t0, nil)
 	wantCode(t, err, CodeEnvelopeCidMismatch)
 }
 

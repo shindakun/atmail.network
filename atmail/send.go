@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"slices"
 	"sort"
+	"strings"
 	"time"
 
 	"github.com/bluesky-social/indigo/atproto/syntax"
@@ -90,8 +91,9 @@ func (m *FinalizedMessage) sentMail(storedAt string, context []any) (map[string]
 }
 
 // prepareSend builds one delivery per target, as send.ts prepareSend does.
-// Each delivery gets a random UUID record key.
-func prepareSend(m *FinalizedMessage, targets []Recipient, now time.Time) (*PreparedSend, error) {
+// Each delivery gets a random UUID record key, and the context the map holds
+// for its recipient.
+func prepareSend(m *FinalizedMessage, targets []Recipient, now time.Time, contexts map[syntax.DID][]any) (*PreparedSend, error) {
 	envCID, err := cidOf(m.Envelope)
 	if err != nil {
 		return nil, err
@@ -151,6 +153,17 @@ func prepareSend(m *FinalizedMessage, targets []Recipient, now time.Time) (*Prep
 			"envelope":    env,
 			"envelopeCid": envLink,
 			"createdAt":   ts,
+		}
+		if ctx := contexts[r.DID]; len(ctx) > 0 {
+			copied := make([]any, len(ctx))
+			for i, e := range ctx {
+				c, err := clone(obj(e))
+				if err != nil {
+					return nil, err
+				}
+				copied[i] = c
+			}
+			value["context"] = copied
 		}
 		if err := check(value, validate.Context{RecordKey: key, AuthorDID: sender.String(), Space: r.Mailbox.String(), Limits: r.Limits}); err != nil {
 			return nil, err
@@ -316,9 +329,9 @@ func validatePair(pair *MailPair, owner syntax.DID) error {
 	return check(pair.State, validate.Context{RecordKey: pair.RecordKey, OwnerDID: owner.String(), Envelope: obj(pair.Mail["envelope"])})
 }
 
-// compareTimestamps orders ISO timestamps by second, then by fraction, as
-// send.ts compareTimestamps does.
-func compareTimestamps(a, b string) int {
+// compareInstants orders ISO times by whole second, then by the zero-padded
+// fraction, as the SDK's datetime.ts compareInstants does.
+func compareInstants(a, b string) int {
 	ta, errA := time.Parse(time.RFC3339Nano, a)
 	tb, errB := time.Parse(time.RFC3339Nano, b)
 	if errA == nil && errB == nil {
@@ -336,17 +349,16 @@ func compareTimestamps(a, b string) int {
 	for len(fb) < len(fa) {
 		fb += "0"
 	}
-	switch {
-	case fa < fb:
-		return -1
-	case fa > fb:
-		return 1
-	case a < b:
-		return -1
-	case a > b:
-		return 1
+	return strings.Compare(fa, fb)
+}
+
+// compareTimestamps is compareInstants with a final string comparison, as
+// send.ts compareTimestamps does.
+func compareTimestamps(a, b string) int {
+	if c := compareInstants(a, b); c != 0 {
+		return c
 	}
-	return 0
+	return strings.Compare(a, b)
 }
 
 func fraction(s string) string {

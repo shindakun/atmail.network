@@ -256,27 +256,65 @@ func (a *spacesAdapter) readBlob(ctx context.Context, blob atdata.Blob, space sy
 	return a.reader.GetBlob(ctx, space, writer, blob, maxBytes)
 }
 
-// getMail reads the own store through a verified snapshot, as the SDK does.
-func (a *spacesAdapter) getMail(ctx context.Context, store Store, recordKey string) (MailSnapshot, error) {
+// storeRows reads the own store through a verified snapshot, as the SDK
+// does, grouped by record key and collection. Only mail, state, and
+// retention records are kept.
+func (a *spacesAdapter) storeRows(ctx context.Context, store Store) (map[string]map[string]Snapshot, error) {
 	snap, err := a.reader.GetRepo(ctx, store.Space, store.OwnerDID)
 	if rpcCode(err) == "RepoNotFound" {
-		return MailSnapshot{Kind: MailAbsent}, nil
+		return nil, nil
 	}
 	if err != nil {
-		return MailSnapshot{}, err
+		return nil, err
 	}
-	rows := map[string]Snapshot{}
+	rows := map[string]map[string]Snapshot{}
 	for _, r := range snap.Records {
-		if r.RKey.String() != recordKey {
+		coll := r.Collection.String()
+		if coll != collMail && coll != collState && coll != collRetention {
 			continue
 		}
 		v, err := atdata.UnmarshalCBOR(r.Bytes)
 		if err != nil {
-			return MailSnapshot{}, fmt.Errorf("atmail: own record %s/%s: %w", r.Collection, r.RKey, err)
+			return nil, fmt.Errorf("atmail: own record %s/%s: %w", r.Collection, r.RKey, err)
 		}
-		rows[r.Collection.String()] = Snapshot{RecordKey: recordKey, CID: r.CID, Value: v}
+		key := r.RKey.String()
+		if rows[key] == nil {
+			rows[key] = map[string]Snapshot{}
+		}
+		rows[key][coll] = Snapshot{RecordKey: key, CID: r.CID, Value: v}
 	}
-	return mailFromRows(rows)
+	return rows, nil
+}
+
+func (a *spacesAdapter) getMail(ctx context.Context, store Store, recordKey string) (MailSnapshot, error) {
+	rows, err := a.storeRows(ctx, store)
+	if err != nil {
+		return MailSnapshot{}, err
+	}
+	return mailFromRows(rows[recordKey])
+}
+
+func (a *spacesAdapter) storePairs(ctx context.Context, store Store) ([]PairSnapshot, error) {
+	rows, err := a.storeRows(ctx, store)
+	if err != nil {
+		return nil, err
+	}
+	return pairsFromRows(rows)
+}
+
+// pairsFromRows keeps the present pairs of a store's rows.
+func pairsFromRows(rows map[string]map[string]Snapshot) ([]PairSnapshot, error) {
+	var out []PairSnapshot
+	for _, r := range rows {
+		snap, err := mailFromRows(r)
+		if err != nil {
+			return nil, err
+		}
+		if snap.Kind == MailPresent {
+			out = append(out, *snap.Pair)
+		}
+	}
+	return out, nil
 }
 
 // mailFromRows interprets the records under one mail key.

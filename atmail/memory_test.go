@@ -5,6 +5,7 @@ import (
 	"errors"
 	"net/http"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -139,6 +140,21 @@ func (a *memAdapter) getMail(_ context.Context, s Store, key string) (MailSnapsh
 	return mailFromRows(rows)
 }
 
+func (a *memAdapter) storePairs(_ context.Context, s Store) ([]PairSnapshot, error) {
+	rows := map[string]map[string]Snapshot{}
+	for k, r := range a.n.repo(s.Space, s.OwnerDID) {
+		coll, _, _ := strings.Cut(k, "/")
+		if coll != collMail && coll != collState && coll != collRetention {
+			continue
+		}
+		if rows[r.RecordKey] == nil {
+			rows[r.RecordKey] = map[string]Snapshot{}
+		}
+		rows[r.RecordKey][coll] = r
+	}
+	return pairsFromRows(rows)
+}
+
 func (a *memAdapter) commit(_ context.Context, plan *storePlan, blobs []AttachmentData) error {
 	for _, c := range plan.checks {
 		if c.expected != "" {
@@ -227,7 +243,7 @@ func deliveryFor(t *testing.T, w *world, did syntax.DID, box syntax.SpaceRef) st
 func TestSendAndReceive(t *testing.T) {
 	w := newWorld(t)
 	ctx := context.Background()
-	sent, err := w.alice.Send(ctx, message)
+	sent, err := w.alice.Send(ctx, message, SendOptions{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -264,7 +280,7 @@ func TestSendAndReceive(t *testing.T) {
 func TestReceiveAfterDeletion(t *testing.T) {
 	w := newWorld(t)
 	ctx := context.Background()
-	sent, err := w.alice.Send(ctx, message)
+	sent, err := w.alice.Send(ctx, message, SendOptions{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -286,7 +302,7 @@ func TestResumeAfterFailure(t *testing.T) {
 		t.Run(step, func(t *testing.T) {
 			w := newWorld(t)
 			w.aliceAd.fail[step] = true
-			_, err := w.alice.Send(context.Background(), message)
+			_, err := w.alice.Send(context.Background(), message, SendOptions{})
 			var se *SendError
 			if !errors.As(err, &se) || !errors.Is(err, errInjected) {
 				t.Fatalf("got %v", err)
@@ -307,7 +323,7 @@ func TestResumeAfterFailure(t *testing.T) {
 func TestPublicationUncertain(t *testing.T) {
 	w := newWorld(t)
 	w.aliceAd.fail["publish-after-attempt"] = true
-	_, err := w.alice.Send(context.Background(), message)
+	_, err := w.alice.Send(context.Background(), message, SendOptions{})
 	var se *SendError
 	if !errors.As(err, &se) {
 		t.Fatal(err)
@@ -322,7 +338,7 @@ func TestPublicationUncertain(t *testing.T) {
 func TestUncertainCopySave(t *testing.T) {
 	w := newWorld(t)
 	w.aliceAd.fail["commit-before"] = true
-	_, err := w.alice.Send(context.Background(), message)
+	_, err := w.alice.Send(context.Background(), message, SendOptions{})
 	var se *SendError
 	if !errors.As(err, &se) || !se.Checkpoint.CopySaveAttempted {
 		t.Fatalf("got %v", err)
@@ -337,7 +353,7 @@ func TestUncertainCopySave(t *testing.T) {
 func TestCopySavedButResponseLost(t *testing.T) {
 	w := newWorld(t)
 	w.aliceAd.fail["commit-lost-response"] = true
-	_, err := w.alice.Send(context.Background(), message)
+	_, err := w.alice.Send(context.Background(), message, SendOptions{})
 	var se *SendError
 	if !errors.As(err, &se) {
 		t.Fatal(err)
@@ -351,7 +367,7 @@ func TestCopySavedButResponseLost(t *testing.T) {
 func TestCheckpointValidation(t *testing.T) {
 	w := newWorld(t)
 	w.aliceAd.fail["publish-before"] = true
-	_, err := w.alice.Send(context.Background(), message)
+	_, err := w.alice.Send(context.Background(), message, SendOptions{})
 	var se *SendError
 	if !errors.As(err, &se) {
 		t.Fatal(err)
@@ -381,11 +397,11 @@ func TestCheckpointValidation(t *testing.T) {
 
 func TestSendToUndeclared(t *testing.T) {
 	w := newWorld(t)
-	_, err := w.alice.Send(context.Background(), ComposeInput{To: []string{"did:example:nobody"}})
+	_, err := w.alice.Send(context.Background(), ComposeInput{To: []string{"did:example:nobody"}}, SendOptions{})
 	if CodeOf(err) != CodeAtmailUnavailable {
 		t.Fatalf("got %v", err)
 	}
-	_, err = w.alice.Send(context.Background(), ComposeInput{To: []string{"someone.example"}})
+	_, err = w.alice.Send(context.Background(), ComposeInput{To: []string{"someone.example"}}, SendOptions{})
 	if CodeOf(err) != CodeHandleMismatch {
 		t.Fatalf("handle: %v", err)
 	}

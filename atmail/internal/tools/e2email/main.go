@@ -113,7 +113,7 @@ func run(in io.Reader) (map[string]any, error) {
 			}
 			input.Attachments = append(input.Attachments, atmail.AttachmentInput{Name: a.Name, MimeType: a.MimeType, Bytes: data})
 		}
-		sent, err := client.Send(ctx, input)
+		sent, err := client.Send(ctx, input, atmail.SendOptions{})
 		if err != nil {
 			return nil, err
 		}

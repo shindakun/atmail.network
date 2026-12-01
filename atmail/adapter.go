@@ -24,6 +24,8 @@ type adapter interface {
 	readBlob(ctx context.Context, blob atdata.Blob, space syntax.SpaceRef, writer syntax.DID, maxBytes int64) ([]byte, error)
 	// getMail reads the pair and retention marker under a mail key.
 	getMail(ctx context.Context, store Store, recordKey string) (MailSnapshot, error)
+	// storePairs reads every complete, undeleted pair in the store.
+	storePairs(ctx context.Context, store Store) ([]PairSnapshot, error)
 	// commit uploads blobs, then applies the plan atomically. It returns
 	// CodeWriteConflict only when the batch did not commit.
 	commit(ctx context.Context, plan *storePlan, blobs []AttachmentData) error

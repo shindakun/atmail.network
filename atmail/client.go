@@ -5,6 +5,7 @@ import (
 	"crypto/x509"
 	"errors"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/bluesky-social/indigo/atproto/atdata"
@@ -121,10 +122,20 @@ func (c *Client) resolve(ctx context.Context, in ComposeInput) (ComposeInput, er
 	return out, err
 }
 
+// SendOptions set how a send forwards thread context.
+type SendOptions struct {
+	// OmitContext sends no ancestor envelopes.
+	OmitContext bool
+	// Context, when set, selects the ancestor envelopes each recipient
+	// receives. Nil includes every available ancestor. Returning false
+	// withholds an envelope, never a reference.
+	Context func(r Recipient, envelope map[string]any) bool
+}
+
 // Send sends a new message. Recipients may be DIDs or handles. On SendError,
 // call ResumeSend with its checkpoint; never call Send again for the same
 // message.
-func (c *Client) Send(ctx context.Context, input ComposeInput) (*SentMessage, error) {
+func (c *Client) Send(ctx context.Context, input ComposeInput, opts SendOptions) (*SentMessage, error) {
 	resolved, err := c.resolve(ctx, input)
 	if err != nil {
 		return nil, err
@@ -146,11 +157,108 @@ func (c *Client) Send(ctx context.Context, input ComposeInput) (*SentMessage, er
 		}
 		targets = append(targets, t)
 	}
-	p, err := prepareSend(m, targets, now)
+	contexts, err := c.contexts(ctx, m, targets, opts)
 	if err != nil {
 		return nil, err
 	}
-	return c.ResumeSend(ctx, &SendCheckpoint{Version: 1, Store: c.store.Space, Prepared: *p, Blobs: d.blobs})
+	p, err := prepareSend(m, targets, now, contexts)
+	if err != nil {
+		return nil, err
+	}
+	// Context attachments come from the sender's own retained copies.
+	ctxBlobs, err := readAttachments(mailAttachments(map[string]any{}, sentContext(p)), func(b atdata.Blob) ([]byte, error) {
+		return c.ad.readBlob(ctx, b, c.store.Space, c.store.OwnerDID, b.Size)
+	})
+	if err != nil {
+		return nil, err
+	}
+	blobs := append(append([]AttachmentData{}, d.blobs...), ctxBlobs...)
+	return c.ResumeSend(ctx, &SendCheckpoint{Version: 1, Store: c.store.Space, Prepared: *p, Blobs: blobs})
+}
+
+// contexts selects each recipient's ancestor envelopes from the retained
+// parents and the context they carry, as sendPreparedDraft does.
+func (c *Client) contexts(ctx context.Context, m *FinalizedMessage, targets []Recipient, opts SendOptions) (map[syntax.DID][]any, error) {
+	refs := arr(obj(m.Envelope["contents"])["ancestors"])
+	if opts.OmitContext || len(refs) == 0 {
+		return nil, nil
+	}
+	supplied := map[syntax.CID]map[string]any{}
+	for _, r := range refs {
+		ref := refOf(r)
+		key, err := mailKey(ref.Sender, ref.MessageID)
+		if err != nil {
+			return nil, err
+		}
+		item, err := c.GetMail(ctx, key)
+		if err != nil {
+			return nil, err
+		}
+		if item == nil {
+			continue
+		}
+		for _, e := range append([]any{item.Mail.Value["envelope"]}, arr(item.Mail.Value["context"])...) {
+			env := obj(e)
+			cid, err := cidOf(env)
+			if err != nil {
+				return nil, err
+			}
+			supplied[cid] = env
+		}
+	}
+	var available []map[string]any
+	for _, r := range refs {
+		if env, ok := supplied[refOf(r).EnvelopeCID]; ok {
+			available = append(available, env)
+		}
+	}
+	out := map[syntax.DID][]any{}
+	for _, t := range targets {
+		for _, env := range available {
+			if opts.Context == nil || opts.Context(t, env) {
+				out[t.DID] = append(out[t.DID], env)
+			}
+		}
+	}
+	return out, nil
+}
+
+// Reply sends a reply to stored mail. Recipients are explicit, so a reply
+// never reveals Bcc or widens the audience by itself. An empty subject
+// becomes "Re: " and the parent's subject.
+func (c *Client) Reply(ctx context.Context, recordKey string, input ComposeInput, opts SendOptions) (*SentMessage, error) {
+	parent, err := c.GetMail(ctx, recordKey)
+	if err != nil {
+		return nil, err
+	}
+	if parent == nil {
+		return nil, &Error{Code: CodeMailNotFound}
+	}
+	env := parent.Mail.Value["envelope"]
+	subject := str(obj(obj(env)["contents"])["subject"])
+	if input.Subject == "" {
+		input.Subject = subject
+		if !strings.HasPrefix(strings.ToLower(subject), "re:") {
+			input.Subject = "Re: " + subject
+		}
+	}
+	input.Ancestors = replyAncestors(obj(env), syntax.CID(linkString(parent.Mail.Value["envelopeCid"])))
+	return c.Send(ctx, input, opts)
+}
+
+// replyAncestors appends the parent to its ancestors, keeping the root and
+// the most recent entries within 32 (spec §5.1).
+func replyAncestors(env map[string]any, envCID syntax.CID) []MessageRef {
+	var refs []MessageRef
+	for _, a := range arr(obj(env["contents"])["ancestors"]) {
+		refs = append(refs, refOf(a))
+	}
+	c := obj(env["contents"])
+	refs = append(refs, MessageRef{Sender: syntax.DID(str(c["sender"])), MessageID: str(c["messageId"]), EnvelopeCID: envCID})
+	if len(refs) > 32 {
+		refs = append([]MessageRef{refs[0]}, refs[len(refs)-31:]...)
+	}
+	return refs
 }
 
 // ResumeSend continues a send from its checkpoint. It never publishes a
