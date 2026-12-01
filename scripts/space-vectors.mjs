@@ -53,6 +53,13 @@ const crypto = await load('@atproto/crypto')
 const cbor = await load('@atproto/lex-cbor')
 const lexData = await load('@atproto/lex-data')
 const sf = await load('structured-headers')
+// multiformats exports its bases under the ESM "import" condition only, so
+// resolve the package directory and import the files.
+// lex-data resolves to <lex-data>/dist/index.js; pnpm links its dependencies
+// into <lex-data>/node_modules.
+const multiformats = path.resolve(path.dirname(resolve('@atproto/lex-data')), '../node_modules/multiformats')
+const { base58btc } = await import(pathToFileURL(path.join(multiformats, 'dist/src/bases/base58.js')).href)
+const { base32upper } = await import(pathToFileURL(path.join(multiformats, 'dist/src/bases/base32.js')).href)
 
 // ---- Helpers ----
 
@@ -204,12 +211,36 @@ async function kemVectors() {
 
 // ---- mac.json ----
 
+// Headers from {name: value | [value, ...]}, with repeated fields appended as a
+// server would receive them.
+function fetchHeaders(obj) {
+  const h = new Headers()
+  for (const [k, v] of Object.entries(obj)) {
+    for (const x of Array.isArray(v) ? v : [v]) h.append(k, x)
+  }
+  return h
+}
+
 // Rewrites the label of a signature in signature-input and signature.
 const relabel = (headers, label) => ({
   ...headers,
   'signature-input': headers['signature-input'].replace(/^mac=/, `${label}=`),
   signature: headers.signature.replace(/^mac=/, `${label}=`),
 })
+
+// A host response whose covered header is `header` verbatim, with a correct MAC
+// over its re-serialized form under the request's signature parameters.
+function macOverHeader(base, header, profile = space.COMMIT_MAC_PROFILE) {
+  const signatureParams = base['signature-input'].slice('mac='.length)
+  let covered = header
+  try {
+    covered = sf.serializeDictionary(sf.parseDictionary(header))
+  } catch {
+    // An unparseable header gets a MAC over its raw text.
+  }
+  const macBase = httpSig.signatureBase([[profile, new Map([['sf', true]])]], [covered], signatureParams)
+  return { ...base, [profile]: header, signature: `mac=:${b64(crypto.hmacSha256(sharedSecret, macBase))}:` }
+}
 
 // A host response whose MAC uses the given signature parameters verbatim.
 function commitHeadersWithParams(signatureParams, c = commit) {
@@ -229,6 +260,16 @@ async function macVectors() {
 
   const base = commitHeaders()
   const tag = space.COMMIT_MAC_PROFILE
+  const dataText = base['atproto-space-commit'].match(/data=:([^:]*):/)[1]
+  const withData = (text) => base['atproto-space-commit'].replace(/data=:[^:]*:/, `data=:${text}:`)
+  // Base64 of the data with the last character bumped within its padding
+  // bits: same bytes under a loose decoder.
+  const overflowData = (() => {
+    const t = dataText.replace(/=+$/, '')
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
+    const last = alphabet.indexOf(t.at(-1))
+    return `${t.slice(0, -1)}${alphabet[last | 1]}${dataText.slice(t.length)}`
+  })()
   const params = (extra = '') => `("atproto-space-commit";sf);keyid="${keyShare}";tag="${tag}"${extra}`
   const commitCases = [
     { name: 'valid', headers: base },
@@ -289,25 +330,35 @@ async function macVectors() {
     { name: 'signature-with-params', headers: { ...base, signature: `${base.signature};x=1` } },
     { name: 'signature-not-bytes', headers: { ...base, signature: 'mac="abc"' } },
     { name: 'covered-header-malformed', headers: { ...base, 'atproto-space-commit': 'ver=1, repo="unterminated' } },
+    { name: 'data-not-bytes', headers: macOverHeader(base, base['atproto-space-commit'].replace(/data=:[^:]*:/, 'data="abc"')) },
+    // How the byte sequence text decodes (lex-data fromBase64).
+    { name: 'data-unpadded', headers: macOverHeader(base, withData(dataText.replace(/=+$/, ''))) },
+    { name: 'data-overflow-bits', note: 'The last character carries nonzero unused bits.', headers: macOverHeader(base, withData(overflowData)) },
+    { name: 'data-extra-padding', headers: macOverHeader(base, withData(`${dataText.replace(/=+$/, '')}==`)) },
+    { name: 'data-padding-in-middle', headers: macOverHeader(base, withData(`AAAA=AAA${dataText.slice(8)}`)) },
     {
-      name: 'data-not-bytes',
-      headers: (() => {
-        const header = base['atproto-space-commit'].replace(/data=:[^:]*:/, 'data="abc"')
-        const signatureParams = base['signature-input'].slice('mac='.length)
-        const macBase = httpSig.signatureBase([['atproto-space-commit', new Map([['sf', true]])]], [header], signatureParams)
-        return {
-          ...base,
-          'atproto-space-commit': header,
-          signature: `mac=:${b64(crypto.hmacSha256(sharedSecret, macBase))}:`,
-        }
-      })(),
+      name: 'data-dangling-char',
+      note: 'A final chunk of one character holds no whole byte.',
+      headers: macOverHeader(base, withData(`${dataText.replace(/=+$/, '')}AA`)),
     },
+    { name: 'data-31-bytes', headers: macOverHeader(base, withData(b64(commit.data.subarray(0, 31)))) },
+    { name: 'data-number', headers: macOverHeader(base, base['atproto-space-commit'].replace(/data=:[^:]*:/, 'data=1')) },
+    { name: 'ver-decimal', note: 'ver=1.0 parses as the number 1.', headers: macOverHeader(base, base['atproto-space-commit'].replace('ver=1', 'ver=1.0')) },
+    { name: 'ver-string', headers: macOverHeader(base, base['atproto-space-commit'].replace('ver=1', 'ver="1"')) },
+    { name: 'repo-token', headers: macOverHeader(base, base['atproto-space-commit'].replace(`repo="${WRITER}"`, `repo=${WRITER}`)) },
+    { name: 'member-inner-list', headers: macOverHeader(base, base['atproto-space-commit'].replace('ver=1', 'ver=(1)')) },
+    { name: 'header-repeated', note: 'Headers.get joins repeated fields with ", ".', headers: base, repeat: { 'atproto-space-commit': base['atproto-space-commit'].split(', ') } },
+    { name: 'signature-unpadded', headers: { ...base, signature: base.signature.replace(/=+:$/, ':') } },
+    { name: 'signature-bad-base64', headers: { ...base, signature: base.signature.replace(/:([^:]*):$/, ':$1A:') } },
+    { name: 'signature-truncated', headers: { ...base, signature: `mac=:${b64(Buffer.from(base.signature.slice(5, -1), 'base64').subarray(0, 31))}:` } },
+    { name: 'tag-as-token', headers: commitHeadersWithParams(params().replace(`tag="${tag}"`, `tag=${tag}`)) },
+    { name: 'keyid-as-token', headers: commitHeadersWithParams(params().replace(`keyid="${keyShare}"`, `keyid=${keyShare}`)) },
   ]
 
   const commitOut = []
   for (const c of commitCases) {
     const subject = c.commit ?? commit
-    const headers = Object.fromEntries(Object.entries(c.headers).filter(([, v]) => v !== undefined))
+    const headers = { ...Object.fromEntries(Object.entries(c.headers).filter(([, v]) => v !== undefined)), ...c.repeat }
     const secret = c.secret ?? sharedSecret
     const request = { space: c.space ?? SPACE, repo: c.repo ?? WRITER }
     commitOut.push({
@@ -319,7 +370,7 @@ async function macVectors() {
       sharedSecret: hex(secret),
       headers,
       expect: await outcome(() => {
-        space.verifyCommit(subject, { ...request, keyShare, sharedSecret: secret, headers: new Headers(headers) })
+        space.verifyCommit(subject, { ...request, keyShare, sharedSecret: secret, headers: fetchHeaders(headers) })
       }),
     })
   }
@@ -349,6 +400,10 @@ async function macVectors() {
     { name: 'mac-over-other-cid', headers: recordHeaders(uri, otherCid) },
     { name: 'mac-over-other-uri', headers: recordHeaders(`${SPACE}/${WRITER}/${rec.collection}/3mbcq3p7ad499`) },
     { name: 'commit-profile-mac', headers: commitHeaders() },
+    { name: 'cid-base58btc', note: 'CID.parse reads base58btc; the MAC names the canonical base32 form.', headers: rbase, record: { ...record, cid: rec.cid.toString(base58btc) } },
+    { name: 'cid-base32-upper', headers: rbase, record: { ...record, cid: rec.cid.toString(base32upper) } },
+    { name: 'mac-over-base58btc-cid', headers: macOverHeader(rbase, `uri="${uri}", cid="${rec.cid.toString(base58btc)}"`, space.RECORD_MAC_PROFILE) },
+    { name: 'cid-header-token', headers: macOverHeader(rbase, `uri="${uri}", cid=${rec.cid.toString()}`, space.RECORD_MAC_PROFILE) },
   ]
   const recordOut = []
   for (const c of recordCases) {
