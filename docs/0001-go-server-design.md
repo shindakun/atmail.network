@@ -313,7 +313,8 @@ from hosts. `atmaild` is a host in that sense.
 ## 10 HTTP API
 
 Version 0 matches the demo API, so the existing UI and `demo.test.ts` run
-unchanged. `{account}` is the account DID.
+unchanged. `{account}` is the account's configured ID, as the demo uses
+(`alice`). See [0005](0005-m3-plan.md) §4.
 
 | Method and path | Request | Response |
 | --- | --- | --- |
