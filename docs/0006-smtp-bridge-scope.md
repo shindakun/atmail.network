@@ -197,13 +197,29 @@ Under model B, the user needs the correspondent's DID. Options:
      optional (decision D4).
    - Attachments: fetch blobs with the read client and attach them.
    - `Auto-Submitted` and loop headers per RFC 3834 for bridge-generated mail.
-5. Sign with DKIM for the From domain. A custom domain needs a DKIM key that the
-   user delegates to the bridge.
+5. Sign with DKIM for the From domain (§8.1). A custom domain needs a DKIM key
+   that the user delegates to the bridge.
 6. Queue and deliver. Look up MX records. Apply MTA-STS (RFC 8461) and DANE where
    published. Retry with backoff for transient failures.
 7. On a permanent failure or a bounce (RFC 3464), send an Atmail message from the
    bridge postmaster DID to the sender. Atmail has no receipts (C12).
 8. Add hard-bouncing addresses to the suppression list.
+
+### 8.1 Sending reputation
+
+The bridge runs its own outbound relay. A new relay has no IP or domain
+reputation, so these controls start with the first message.
+
+| Control | Rule |
+| --- | --- |
+| Warm-up tiers | A new bridged user gets low limits for 14 days. Week 1: 2 messages per hour, 10 per day. Week 2: 10 per hour, 50 per day. The standard limits apply from day 15. |
+| Automatic pause | Pause a user or a custom domain when its bounce rate is more than 5 percent, or its complaint rate is more than 0.08 percent, over 24 hours. Send the user a postmaster message. The operator reviews the account and resumes it. |
+| Two DKIM signatures | Sign custom-domain mail two times: `d=` the custom domain, for DMARC alignment, and `d=` the bridge domain, so provider feedback comes to the bridge. Sign bridge-domain mail one time. |
+| Feedback attribution | Add a `Feedback-ID` header with an opaque account ID. The header never contains a DID, a handle, or an address. |
+| Provider feedback programs | Register the bridge domain and sending IPs with Gmail Postmaster Tools, Microsoft SNDS and JMRP, and Yahoo CFL. Do this before P2 sends to real users. |
+| Inbound reports | Accept delivery status notifications (RFC 3464) and complaint reports (RFC 5965) on port 25. Find the account through the message map and the `Feedback-ID`. Count the report against that account. A complaint adds the address to the suppression list. |
+| DKIM key rotation | Rotate each domain's DKIM key on a schedule. Publish the new selector before the bridge signs with it. Remove the old selector after mail signed with it is delivered. |
+| Event log | Record each send, bounce, complaint, pause, and resume as an event. Events contain no subjects, bodies, or addresses. The abuse rules read the events. |
 
 ## 9 Fidelity
 
@@ -235,7 +251,7 @@ The table below is the summary.
 | Risk | Control |
 | --- | --- |
 | Inbound spam into Atmail | SPF, DKIM, DMARC, and reputation checks; per-sender and per-domain rate limits; the `screen` label; user block lists; a reject path before `250`. |
-| The bridge as a spam source | Registered users only; new-account sending limits; per-DID and per-domain rate limits; complaint feedback loops; suspension. |
+| The bridge as a spam source | Registered users only; warm-up tiers for new users; per-DID and per-domain rate limits; automatic pause on bounce and complaint rates; complaint feedback loops; suspension (§8.1). |
 | Open relay | Accept only registered recipient addresses. Relay outbound only for registered senders. |
 | Backscatter | Reject during the SMTP transaction when possible. Bounce only to DMARC-aligned senders after acceptance. |
 | Header injection | Reject CR and LF in every value that becomes a header, including subjects, names, and filenames. |
@@ -250,7 +266,17 @@ The table below is the summary.
 
 1. The user authenticates to the bridge with atproto OAuth (as M4).
 2. The user selects an address form (§6.1). A custom domain needs DNS
-   verification: MX, a TXT challenge, and a DKIM key.
+   verification:
+   - Domain control: the user's handle is the domain, or a TXT record at
+     `_atproto.<domain>` names the user's DID, or the user publishes a TXT
+     challenge.
+   - MX: points at the bridge.
+   - SPF: present, without `+all`.
+   - DKIM: a `v=DKIM1` record for each selector the bridge issues.
+   - DMARC: present, with `p=quarantine` or `p=reject`.
+
+   The bridge checks these records again every hour. A failed check stops
+   sending for the domain until the records pass. Inbound mail continues.
 3. The bridge records the registration. A public registration record in the
    user's repo is optional (gap B13): it lets other tools discover the bridge
    address, and it also publishes that the user uses email.
@@ -269,6 +295,8 @@ consent to receive email.
 | Message map | Long enough for replies. Threading breaks for older messages (gap B7). |
 | Inbound and outbound queues | Until delivered or bounced, then deleted. |
 | Suppression list | Until the address is confirmed valid again. |
+| Rate and reputation counters | For the 24-hour pause window and the 14-day warm-up. |
+| Event log | Set by the operator. Events contain no mail content. |
 | Authentication results | In origin data only. Not kept separately. |
 
 ## 13 Protocol additions
@@ -302,7 +330,7 @@ Version 1 does not name a field for extensions or say how a profile marks them
 | B11 | An outbound message can name Atmail users who have no bridge address. Email recipients cannot reply to them. | Omit them from email headers and tell the sender, or list them as display text. |
 | B12 | `Reply-To` has no Atmail field. Model B replies go to the `From` correspondent DID. | The bridge routes replies by `Reply-To` from origin data. |
 | B13 | A public registration record reveals that a user has email. | Make it optional. |
-| B14 | Deliverability needs IP and domain reputation that a new operator does not have. | Operator plan: warm-up, feedback loops, a shared reputation effort such as the Atmosphere Mail proposal. |
+| B14 | Deliverability needs IP and domain reputation that a new operator does not have. | The bridge's own relay, with the §8.1 controls: warm-up tiers, automatic pause, provider feedback programs, and report processing. |
 | B15 | The bridge needs the M4 OAuth session and multi-user handling, and M3 sync. | Schedule after M4. |
 | B16 | Spec §13 says SMTP needs a separate profile. The pinned Spaces revision may change. | Write the profile against a released Spaces API. |
 | B17 | Legal duties (abuse contact, data protection, retention) depend on the operator's jurisdiction. | Operator decision. Not in this document. |
@@ -329,10 +357,10 @@ With model B, the extension Lexicons `network.atmail.smtp.recipients` and
 | --- | --- | --- |
 | P0 | The SMTP profile draft with `network.atmail.smtp.origin` and the optional registration record. | Profile and Lexicons reviewed. |
 | P1 | Inbound only: registration, the address directory, MX, authentication checks, conversion, delivery. | An email sent to a test MX appears in an Atmail inbox with origin data. |
-| P2 | Outbound: mailbox sync, MIME build, DKIM, queue, bounces. | A reply from Atmail arrives at an external mailbox with valid DKIM and correct threading headers. |
+| P2 | Outbound: mailbox sync, MIME build, DKIM, queue, bounces, warm-up tiers, provider feedback programs. | A reply from Atmail arrives at an external mailbox with valid DKIM and correct threading headers. |
 | P3 | Threading both ways through the message map and origin data. | A multi-message thread keeps its order on both sides. |
-| P4 | Custom domains. | A verified custom domain sends and receives with aligned DMARC. |
-| P5 | Abuse hardening and operator tooling. | Rate limits, suppression, feedback loops, and suspension under test. |
+| P4 | Custom domains. | A verified custom domain sends and receives with aligned DMARC. A removed DMARC record stops its sending at the next check. |
+| P5 | Abuse hardening and operator tooling. | Rate limits, warm-up tiers, automatic pause, suppression, report processing, and suspension under test. |
 
 P1 depends on M3 (sync) and M4 (sessions). The e2e network can add an SMTP
 sink container and a test MX for P1 and P2. Deliverability to real providers is
@@ -344,8 +372,6 @@ A search found no established atproto to SMTP gateway. These are relevant:
 
 - [Nostr Mail Bridge](https://nogringo.github.io/nostr-mail/bridge): a two-way
   email bridge for Nostr, with an inbound service.
-- [Atmosphere Mail vision](https://forge.blacksky.community/scottlanoue.com/atmosphere-mail/blob/main/atmosphere-mail-vision.md):
-  a proposal for shared email reputation among atproto PDS operators.
 - [orly SMTP bridge package](https://pkg.go.dev/git.smesh.lol/orly/pkg/bridge/smtp):
   a Go SMTP bridge with a DKIM signer and an inbound server.
 
