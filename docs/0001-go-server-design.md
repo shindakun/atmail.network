@@ -85,12 +85,16 @@ repo root. The `go` directive is 1.27, the minimum indigo requires.
 | `atmail/encoding` | Public | DRISL-CBOR encode, record CID, blob CID, mail key, encoded size. |
 | `atmail/validate` | Public | Atmail rules from spec §5. Diagnostic codes match `conformance/lib/protocol.mjs`. |
 | `atmail/internal/identity` | Private | Handle and DID resolution, reverse handle check, PDS endpoint, KEM key, declaration fetch and cache. |
-| `atmail/internal/spaces` | Private | Space credentials, HTTP signatures, KEM, MACs, commit and STAR verification, LtHash, XRPC calls. |
+| `atmail/internal/spaces` | Private | The read client: XRPC calls, grants, limits, `listRepoOps` sync. Subpackages `kem`, `mac`, `sig`, `httpsig`, `token`, `lthash`, `repo`, `star`, `lexcbor`, `verify` port `@atproto/space`. |
+| `atmail/internal/sf` | Private | RFC 9651 structured fields, as the `structured-headers` npm package parses and serializes them. |
+| `atmail/internal/safehttp` | Private | The HTTP client for destinations other parties choose: private addresses refused after DNS, no redirects, no proxy. |
+| `atmail/internal/tools` | Private | Test tools. `e2eread` reads a record for the e2e suite. |
 | `atmail/internal/store` | Private | Store plans, retention markers, publication records, listings. |
 | `cmd/atmaild` | Binary | Flags, config, HTTP listener, signal handling. |
 | `internal/server` | Private | HTTP handlers, JSON types, host and origin checks, job table. |
 | `internal/auth` | Private | atproto OAuth client, browser login, session encryption. |
 | `internal/db` | Private | SQLite access and the migration runner. |
+| `internal/conformance`, `internal/testpki` | Private | Test support: fixture loading, a throwaway CA for TLS tests. |
 | `migrations` | | Numbered SQL files and their `embed.go`. |
 | `docs` | | Numbered design docs. |
 
@@ -128,7 +132,7 @@ three with SQLite.
 | Dependency | Use |
 | --- | --- |
 | Go stdlib | `net/http`, `crypto/hpke`, `crypto/ecdh`, `crypto/ecdsa`, `crypto/hmac`, `crypto/sha256`, `crypto/aes`, `crypto/cipher`, `encoding/json`, `log/slog`, `database/sql`, `embed`. |
-| `github.com/bluesky-social/indigo` | `atproto/syntax` (DIDs, NSIDs, space URIs, space refs), `atproto/atdata` (CBOR, CID links, blobs), `atproto/identity` (DID resolution), `atproto/atcrypto` (P-256 and secp256k1 keys), `atproto/auth/oauth`, `dasl/star` (STAR read), `api/atproto` (generated `com.atproto.space.*` and `memberspace.*` types). |
+| `github.com/bluesky-social/indigo` | `atproto/syntax` (DIDs, NSIDs, space URIs, space refs), `atproto/atdata` (CBOR, CID links, blobs), `atproto/identity` (DID resolution), `atproto/atcrypto` (P-256 and secp256k1 keys), `atproto/auth/oauth`, `api/atproto` (generated `com.atproto.space.*` and `memberspace.*` types). |
 | `lukechampine.com/blake3` | LtHash element expansion. indigo already depends on it. |
 | `github.com/glebarez/go-sqlite` | `atmaild` database, through `database/sql`. Pure Go over `modernc.org/sqlite`. The library does not import it. |
 
@@ -152,7 +156,9 @@ The Go port covers the parts the SDK calls:
 | `sync/consumer.ts` | `verifyRepoStarFull`, op application. | A strict STAR reader (G21) |
 
 Every ported function runs the upstream vectors from `packages/space/src/*.test.ts`
-as Go table tests.
+as Go table tests, and the cross-implementation vectors in
+`conformance/fixtures/spaces`. M1 built the port; see [0003](0003-m1-plan.md).
+indigo `dasl/star` is not used: it is less strict than upstream (G21).
 
 The credential `exp` claim is read without signature verification. It only
 schedules renewal. The PDS enforces the credential.
@@ -395,12 +401,14 @@ a bug in one of them or in the spec.
 | Milestone | Content | Exit check |
 | --- | --- | --- |
 | M0 | `atmail/encoding`, `atmail/lexicon`, `atmail/validate`. Adapter Lexicons and spec section. | All value fixtures pass in Go and Node. |
-| M1 | `atmail/internal/spaces`, `atmail/internal/identity`. | Upstream vectors pass. Read a delivery from the e2e PDSes. |
+| M1 | `atmail/internal/spaces`, `atmail/internal/identity`, `atmail/internal/safehttp`. | Upstream vectors pass. Read a delivery from the e2e PDSes. |
 | M2 | Send and import in `atmail`. | Go sends A to B and B imports, across split PDSes. TS and Go interop. |
 | M3 | Sync, listings, history. `atmaild` with SQLite and API v0. Polling. | `demo.test.ts` passes against `atmaild`. |
 | M4 | OAuth login, many users, session encryption, notification receiver. | Login against a non-test PDS. A notification triggers sync. |
 | M5 | Drafts, labels, and attachments in the API and UI. | Create and list through the UI. |
 | M6 | CAS-gated actions and the transaction harness. | `transactions.json` and `lifecycles.json` pass. Blocked on upstream. |
+
+M0 is built ([0002](0002-m0-plan.md)). M1 is built ([0003](0003-m1-plan.md)).
 
 ## 15 Gaps
 
@@ -409,14 +417,14 @@ a bug in one of them or in the spec.
 | G1 | Upstream `applyWrites` has no record-CID CAS. Edits, deletion, and self-mail merges are blocked. | spec §10.2, §13.2 | Gated. M6. |
 | G2 | The SDK wrote three `network.atmail.adapter.*` collections with no Lexicon and no spec section. | `docs/internals.md`, spec §10.2 | Closed. Spec §5.11 and `lexicons/network/atmail/adapter/`. |
 | G3 | `deleted` retention markers are read but never written. Deletion suppression (spec §7) does not exist yet. | `adapter.ts` | Needs CAS. M6. |
-| G4 | No declaration cache. Spec §3.2 recommends 5 minutes. | `discovery.ts:44` | 5-minute cache in Go. |
+| G4 | No declaration cache. Spec §3.2 recommends 5 minutes. | `discovery.ts:44` | Closed in M1. `identity.Resolver` caches results for 5 minutes and never caches failures. |
 | G5 | No notification receiver. Spec §6 says to use Spaces notifications. | `mailbox-sync.ts` | Poll in M3. Receiver in M4. |
 | G6 | No blocking or rate limits. Spec §9 requires both. | TS SDK | Implemented in Go (§11). |
 | G7 | `DeliveryCidMismatch` and `DeliveryUriMismatch` stop the whole sync pass. | `mailbox-sync.ts:545-549` | Go rejects the record and continues. |
 | G8 | The verification mirror is in memory. Every restart forces a full `getRepo` of every writer. | `network.ts` | `MirrorStore` in SQLite. |
-| G9 | The credential `exp` is read without signature verification. | `network.ts` | Same in Go. The PDS enforces the credential. |
+| G9 | The credential `exp` is read without signature verification. | `network.ts` | Same in Go: `token.ParseCredential` (M1). The PDS enforces the credential. |
 | G10 | `copySave` state `confirmed-uncommitted` exists in the type but nothing sets it. | `store.ts:64` | Not ported. |
-| G11 | The 72-hour window, 8 MiB and 32 MiB caps, 15 s timeout, and pagination caps are SDK policy, not spec. | TS SDK | Go uses the same values. |
+| G11 | The 72-hour window, 8 MiB and 32 MiB caps, 15 s timeout, and pagination caps are SDK policy, not spec. | TS SDK | Go uses the same values. The M1 read client enforces all but the 72-hour window, which arrives with sync in M3. |
 | G12 | No runner for `transactions.json` and `lifecycles.json`. Spec §13.1 asks for one. | `scripts/check.mjs` | M6. |
 | G13 | The demo has no user authentication, keeps credentials and jobs in memory, and caps jobs at 1,000 per account. | `examples/webapp` | `atmaild` M3 and M4. |
 | G14 | The root README example calls `markRead`, `archive`, `trash`, and `restore`. These throw on the pinned revision. | `README.md` | Separate change. |
@@ -426,7 +434,9 @@ a bug in one of them or in the spec.
 | G18 | A multi-user server reads every user's plaintext mail and Bcc lists. | spec §9 | Trust model in §9.3. |
 | G19 | Each pending send holds up to 25 MiB of attachment bytes (aggregate limit, spec §5.5). | spec §5.7 | 7-day expiry for failed sends. |
 | G20 | indigo `syntax.ParseATURI` rejects `at:space/...` record URIs. The Lexicon `at-uri` format on `received.deliveryUri` fails in indigo's validator. | indigo `atproto/lexicon` | Closed in M0. `atmail/lexicon` checks the field as a full Spaces record URI. See [0002](0002-m0-plan.md). |
-| G21 | indigo `dasl/star` does not reject non-minimal varints or non-canonical meta. Upstream STAR does. | indigo `dasl/star` | Strict reader in M1. See [0003](0003-m1-plan.md). |
+| G21 | indigo `dasl/star` does not reject non-minimal varints or non-canonical meta. Upstream STAR does. | indigo `dasl/star` | Closed in M1. `atmail/internal/spaces/star`. See [0003](0003-m1-plan.md). |
+| G22 | indigo `atdata.UnmarshalCBOR` rejects record values that upstream accepts: floats, and other forms strict `cborg` allows. A repo host hashes raw bytes, so a reader built on it would refuse valid repos. | indigo `atproto/atdata` | Closed in M1. `atmail/internal/spaces/lexcbor` checks values by upstream's rules; `star.json` holds 26 cases. |
+| G23 | indigo `Identity.PDSEndpoint` checks neither the service type nor the URL scheme. The SDK requires `AtprotoPersonalDataServer` and `https`. | indigo `atproto/identity` | Closed in M1. `identity.Identity.PDS` checks both. |
 
 ## 16 Decisions
 

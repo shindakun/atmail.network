@@ -73,8 +73,10 @@ be checked against an implementation when that dependency is available.
 ## Go
 
 The Go library and the `atmaild` server are under construction. The design is
-[docs/0001-go-server-design.md](docs/0001-go-server-design.md). The current
-milestone is [docs/0003-m1-plan.md](docs/0003-m1-plan.md).
+[docs/0001-go-server-design.md](docs/0001-go-server-design.md). Milestones M0
+(validation, [docs/0002-m0-plan.md](docs/0002-m0-plan.md)) and M1 (the Spaces
+read path, [docs/0003-m1-plan.md](docs/0003-m1-plan.md)) are built. M2, send
+and import, is next.
 
 Use Go 1.27 or later, golangci-lint v2, and pre-commit:
 
