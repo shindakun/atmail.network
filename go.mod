@@ -7,6 +7,7 @@ require (
 	github.com/ipfs/go-cid v0.6.2
 	github.com/ipfs/go-ipld-cbor v0.1.0
 	github.com/multiformats/go-multihash v0.2.3
+	lukechampine.com/blake3 v1.4.1
 )
 
 require (
@@ -40,7 +41,6 @@ require (
 	golang.org/x/time v0.16.0 // indirect
 	golang.org/x/xerrors v0.0.0-20231012003039-104605ab7028 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
-	lukechampine.com/blake3 v1.4.1 // indirect
 )
 
 // npm installs (sdks/ts, e2e, examples) can contain Go sources that are not
