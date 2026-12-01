@@ -480,6 +480,28 @@ async function tokenVectors() {
     { name: 'missing-iat', header: H, payload: without(P, 'iat') },
     { name: 'exp-equals-iat', header: H, payload: { ...P, exp: P.iat } },
     { name: 'lifetime-over-max', header: H, payload: { ...P, exp: P.iat + 3601 } },
+    // JavaScript semantics: truthiness, number types, base64url forms, and the
+    // signature part, which upstream decodes last.
+    { name: 'iss-number', header: H, payload: { ...P, iss: 5 } },
+    { name: 'iss-zero', header: H, payload: { ...P, iss: 0 } },
+    { name: 'iss-false', header: H, payload: { ...P, iss: false } },
+    { name: 'sub-empty', header: H, payload: { ...P, sub: '' } },
+    { name: 'fractional-exp', header: H, payload: { ...P, exp: P.exp + 0.5 } },
+    { name: 'iat-string', header: H, payload: { ...P, iat: String(P.iat) } },
+    { name: 'jti-number', header: H, payload: { ...P, jti: 7 } },
+    { name: 'cnf-string', header: H, payload: { ...P, cnf: credentialKey.did() } },
+    { name: 'alg-number', header: { ...H, alg: 1 }, payload: P },
+    { name: 'kid-number', header: { ...H, kid: 1 }, payload: P },
+    { name: 'payload-array', token: `${b64url(utf8(JSON.stringify(H)))}.${b64url(utf8('[1]'))}.c2ln` },
+    { name: 'payload-null', token: `${b64url(utf8(JSON.stringify(H)))}.${b64url(utf8('null'))}.c2ln` },
+    { name: 'payload-string', token: `${b64url(utf8(JSON.stringify(H)))}.${b64url(utf8('"x"'))}.c2ln` },
+    { name: 'header-bom', token: `${b64url(concat(Uint8Array.of(0xef, 0xbb, 0xbf), utf8(JSON.stringify(H))))}.${b64url(utf8(JSON.stringify(P)))}.c2ln` },
+    { name: 'parts-padded', token: validCredential.split('.').map((x) => x.padEnd(Math.ceil(x.length / 4) * 4, '=')).join('.') },
+    { name: 'header-over-padded', token: `${validCredential.split('.')[0]}====.${validCredential.split('.').slice(1).join('.')}` },
+    { name: 'header-std-alphabet', token: `${Buffer.from(JSON.stringify({ ...H, x: '\u00fb\u00ff' })).toString('base64').replace(/=+$/, '')}.${b64url(utf8(JSON.stringify(P)))}.c2ln` },
+    { name: 'signature-empty', token: `${validCredential.split('.').slice(0, 2).join('.')}.` },
+    { name: 'signature-one-char', token: `${validCredential.split('.').slice(0, 2).join('.')}.x` },
+    { name: 'signature-std-alphabet', token: `${validCredential.split('.').slice(0, 2).join('.')}.ab+/` },
   ]
   const out = []
   for (const c of cases) {
@@ -488,8 +510,8 @@ async function tokenVectors() {
       name: c.name,
       token,
       expect: await outcome(() => {
-        const { payload } = space.parseSpaceToken('credential', token)
-        return { iss: payload.iss, sub: payload.sub, iat: payload.iat, exp: payload.exp, jti: payload.jti, cnfKid: payload.cnf.kid }
+        const { payload, sig } = space.parseSpaceToken('credential', token)
+        return { iss: payload.iss, sub: payload.sub, iat: payload.iat, exp: payload.exp, jti: payload.jti, cnfKid: payload.cnf.kid, sig: hex(sig) }
       }),
     })
   }
