@@ -6,9 +6,13 @@
 // tagged atproto-space-credential:
 //
 //	authorization: Atproto-Space-Credential <jwt>
-//	atproto-space-audience: <host DID>#atproto_pds
+//	atproto-space-audience: <repo DID>
 //	signature-input: sig=("authorization" "atproto-space-audience");tag="atproto-space-credential"
 //	signature: sig=:<64-byte compact signature, padded base64>:
+//
+// The audience is the bare DID of the repo the request reads, or of the space
+// authority for listWriters. The PDS rejects anything that is not a DID and
+// compares it with the request.
 package httpsig
 
 import (
@@ -51,10 +55,6 @@ func SignatureInput() (string, error) {
 		Params: sf.Params{{Key: "tag", Value: sf.String(Tag)}},
 	}.Serialize()
 }
-
-// Audience returns the audience of a request to a repo host:
-// <host DID>#atproto_pds.
-func Audience(hostDID string) string { return hostDID + "#atproto_pds" }
 
 // Headers returns the four headers of a request authorized by credential, a
 // space credential JWT, for audience. key is the credential's bound key.

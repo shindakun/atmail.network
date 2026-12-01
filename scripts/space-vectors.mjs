@@ -524,7 +524,9 @@ const P256_ORDER = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc6
 
 async function httpsigVectors() {
   const authorization = `Atproto-Space-Credential ${validCredential}`
-  const audience = space.spaceHostAud(AUTHORITY)
+  // The audience is the bare DID of the repo read (the space authority for
+  // listWriters). The PDS requires a DID and compares it with the request.
+  const audience = WRITER
   const { headers } = await space.createSpaceSigHeaders({ authorization, audience, keypair: credentialKey })
   const signatureInput = headers['signature-input'].slice('sig='.length)
   const components = [
@@ -555,7 +557,7 @@ async function httpsigVectors() {
     { name: 'other-key', headers, keyId: otherKey.did() },
     { name: 'secp256k1-key', headers, keyId: (await k256('credential/k256')).did() },
     { name: 'signed-by-other-key', headers: await withParams(signatureInput, undefined, undefined, otherKey) },
-    { name: 'tampered-audience', headers: { ...headers, 'atproto-space-audience': space.spaceHostAud('did:example:carol') } },
+    { name: 'tampered-audience', headers: { ...headers, 'atproto-space-audience': 'did:example:carol' } },
     { name: 'tampered-authorization', headers: { ...headers, authorization: `${authorization}x` } },
     { name: 'missing-audience', headers: { ...headers, 'atproto-space-audience': undefined } },
     { name: 'missing-authorization', headers: { ...headers, authorization: undefined } },

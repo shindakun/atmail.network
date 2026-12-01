@@ -82,9 +82,6 @@ func TestSigningStrings(t *testing.T) {
 	if err != nil || string(base) != f.SignatureBase {
 		t.Fatalf("base = %q, %v\nwant %q", base, err, f.SignatureBase)
 	}
-	if got := Audience("did:example:bob"); got != f.Audience {
-		t.Fatalf("Audience = %q, want %q", got, f.Audience)
-	}
 }
 
 func TestHeaders(t *testing.T) {
@@ -151,7 +148,7 @@ func TestRepeatedFields(t *testing.T) {
 		t.Fatalf("second authorization line: %v", err)
 	}
 	extra = h.Clone()
-	extra.Add(AudienceHeader, "did:example:carol#atproto_pds")
+	extra.Add(AudienceHeader, "did:example:carol")
 	if err := Verify(extra, f.CredentialKey); !errors.Is(err, ErrSignature) {
 		t.Fatalf("second audience line: %v", err)
 	}
