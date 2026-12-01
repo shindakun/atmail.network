@@ -406,7 +406,7 @@ a bug in one of them or in the spec.
 | M1 | `atmail/internal/spaces`, `atmail/internal/identity`, `internal/safehttp`. | Upstream vectors pass. Read a delivery from the e2e PDSes. |
 | M2 | Send and import in `atmail`. | Go sends A to B and B imports, across split PDSes. TS and Go interop. |
 | M3 | Sync, listings, history. `atmaild` with SQLite and API v0. Polling. | `demo.test.ts` passes against `atmaild`. |
-| M4 | OAuth login, many users, session encryption, notification receiver. | Login against a non-test PDS. A notification triggers sync. |
+| M4 | OAuth login, many users, session encryption, notification receiver, rate limits. Plan: [0008](0008-m4-plan.md). | OAuth login against the live test PDS and bsky.social, with mail on the live test PDS. A notification triggers sync. |
 | M5 | Drafts, labels, and attachments in the API and UI. | Create and list through the UI. |
 | M6 | CAS-gated actions and the transaction harness. | `transactions.json` and `lifecycles.json` pass. Blocked on upstream. |
 
@@ -441,7 +441,10 @@ M0 is built ([0002](0002-m0-plan.md)). M1 is built ([0003](0003-m1-plan.md)). M2
 | G23 | indigo `Identity.PDSEndpoint` checks neither the service type nor the URL scheme. The SDK requires `AtprotoPersonalDataServer` and `https`. | indigo `atproto/identity` | Closed in M1. `identity.Identity.PDS` checks both. |
 | G24 | The identity and declaration caches never evict. Many sender DIDs grow memory without bound. | `atmail/internal/identity` | Closed in M3. LRU caches bounded at 10,000 entries each. [0007](0007-spam-audit.md) S9. |
 | G25 | Sync imports every valid delivery from every writer, with blob fetches. Spam costs each recipient storage and bandwidth. | TS SDK `mailbox-sync.ts`, Go plan | Closed in M3. Unknown writers are screened before any repo request. [0007](0007-spam-audit.md) S2, S7. |
-| G26 | No rate limits per writer, per host, or per account send. A writer under the budget can still deliver without limit, and an account can send without a time limit. | Go M3 | Open. Not assigned to a milestone. [0007](0007-spam-audit.md) §7 (admission policy, send limits), S10; [0005](0005-m3-plan.md) §7. |
+| G26 | No rate limits per writer, per host, or per account send. A writer under the budget can still deliver without limit, and an account can send without a time limit. | Go M3 | M4. Values in [0008](0008-m4-plan.md) D7. [0007](0007-spam-audit.md) §7 (admission policy, send limits), S10. |
+| G27 | The session key has no rotation. A leaked key file exposes every session. | `atmaild` | M4 adds a key ID byte to each sealed value. The re-seal command comes after M4. [0008](0008-m4-plan.md) D8. |
+| G28 | Localhost mode has no notifications. A PDS cannot reach localhost. | `atmaild` | Polling covers it. Production mode needs a public HTTPS origin. |
+| G29 | indigo `AuthRequestData` drops the PAR `expires_in`. | indigo `atproto/auth/oauth` | A fixed 10-minute auth request lifetime. [0008](0008-m4-plan.md) D6. |
 
 ## 16 Decisions
 
