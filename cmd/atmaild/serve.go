@@ -63,16 +63,9 @@ func serve(ctx context.Context, args []string) error {
 	}
 	log := slog.New(slog.NewTextHandler(os.Stderr, nil))
 
-	net := atmail.NetworkConfig{AllowPrivate: *allowPrivate}
-	if *caFile != "" {
-		pem, err := os.ReadFile(*caFile)
-		if err != nil {
-			return err
-		}
-		net.RootCAs = x509.NewCertPool()
-		if !net.RootCAs.AppendCertsFromPEM(pem) {
-			return fmt.Errorf("%s holds no certificates", *caFile)
-		}
+	net, err := networkConfig(*caFile, *allowPrivate)
+	if err != nil {
+		return err
 	}
 	raw, err := os.ReadFile(*devAccounts)
 	if err != nil {
@@ -260,4 +253,22 @@ func instanceID() string {
 	b[6] = b[6]&0x0f | 0x40
 	b[8] = b[8]&0x3f | 0x80
 	return fmt.Sprintf("%x-%x-%x-%x-%x", b[0:4], b[4:6], b[6:8], b[8:10], b[10:16])
+}
+
+// networkConfig builds the network settings from the -ca-file and
+// -allow-private flags.
+func networkConfig(caFile string, allowPrivate bool) (atmail.NetworkConfig, error) {
+	net := atmail.NetworkConfig{AllowPrivate: allowPrivate}
+	if caFile == "" {
+		return net, nil
+	}
+	pem, err := os.ReadFile(caFile)
+	if err != nil {
+		return net, err
+	}
+	net.RootCAs = x509.NewCertPool()
+	if !net.RootCAs.AppendCertsFromPEM(pem) {
+		return net, fmt.Errorf("%s holds no certificates", caFile)
+	}
+	return net, nil
 }

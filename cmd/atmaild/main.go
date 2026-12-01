@@ -42,6 +42,8 @@ func run() error {
 		return nil
 	case "serve":
 		return serve(ctx, args[1:])
+	case "lexicons":
+		return lexiconsCmd(ctx, args[1:])
 	default:
 		usage()
 		return fmt.Errorf("unknown command %q", cmd)
@@ -55,6 +57,7 @@ Usage:
   atmaild <command> [flags]
 
 Commands:
+  lexicons Publish or check the Atmail Lexicons (atmaild lexicons)
   serve    Serve the API and UI, and poll mailboxes (atmaild serve -h)
   version  Print the version and exit
 `)

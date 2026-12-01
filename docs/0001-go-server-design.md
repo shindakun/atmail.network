@@ -445,6 +445,7 @@ M0 is built ([0002](0002-m0-plan.md)). M1 is built ([0003](0003-m1-plan.md)). M2
 | G27 | The session key has no rotation. A leaked key file exposes every session. | `atmaild` | M4 adds a key ID byte to each sealed value. The re-seal command comes after M4. [0008](0008-m4-plan.md) D8. |
 | G28 | Localhost mode has no notifications. A PDS cannot reach localhost. | `atmaild` | Polling covers it. Production mode needs a public HTTPS origin. |
 | G29 | indigo `AuthRequestData` drops the PAR `expires_in`. | indigo `atproto/auth/oauth` | A fixed 10-minute auth request lifetime. [0008](0008-m4-plan.md) D6. |
+| G30 | `_lexicon.atmail.network` is not published. No live PDS grants the Atmail space scopes, so OAuth sign-in fails outside test networks. | DNS, NSID authority | The domain owner publishes with `atmaild lexicons publish`. [0009](0009-lexicon-publication.md). |
 
 ## 16 Decisions
 
