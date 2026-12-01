@@ -269,12 +269,19 @@ export class Actor {
 
 let identitySlot = 0
 
-export async function createActor(pds: PdsName, source = 'client-a') {
+export async function createActor(
+  pds: PdsName,
+  source = 'client-a',
+  options: { did?: DidString } = {},
+) {
   const name = 'u' + randomUUID().replaceAll('-', '').slice(0, 12)
-  assert(identitySlot < 256, 'Temporary identity slots exhausted')
-  const did = ('did:web:account-' +
-    identitySlot++ +
-    '.identity.test') as DidString
+  assert(
+    options.did || identitySlot < 256,
+    'Temporary identity slots exhausted',
+  )
+  const did =
+    options.did ??
+    (('did:web:account-' + identitySlot++ + '.identity.test') as DidString)
   const handle = name + '.' + pds + '.test'
   const endpoint = 'https://' + pds + '.test'
   const password = randomUUID() + randomUUID()

@@ -223,6 +223,9 @@ subjectAltName=DNS:pds-a.test,DNS:pds-b.test,DNS:pds-c.test,DNS:identity.test,DN
       'PDS_ADMIN_PASSWORD=' + hex(),
       'PDS_DPOP_SECRET=' + hex(),
       'PDS_PLC_ROTATION_KEY_K256_PRIVATE_KEY_HEX=' + hex(),
+      // Space scopes need each space type's Lexicon. The suite publishes the
+      // Atmail Lexicons in this account (e2e/src/lexicons.ts).
+      'PDS_LEXICON_AUTHORITY_DID=did:web:lexicons.identity.test',
     ].join('\n') + '\n',
     { mode: 0o600 },
   )
@@ -242,10 +245,13 @@ subjectAltName=DNS:pds-a.test,DNS:pds-b.test,DNS:pds-c.test,DNS:identity.test,DN
         gateway: {
           networks: {
             private: {
-              aliases: Array.from(
-                { length: 256 },
-                (_, i) => 'account-' + i + '.identity.test',
-              ),
+              aliases: [
+                ...Array.from(
+                  { length: 256 },
+                  (_, i) => 'account-' + i + '.identity.test',
+                ),
+                'lexicons.identity.test',
+              ],
             },
           },
         },
