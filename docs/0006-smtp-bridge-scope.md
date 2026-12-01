@@ -1,6 +1,6 @@
 # 0006: SMTP bridge scope
 
-Status: draft. Decisions in §15 are open. Date: 2026-11-30.
+Status: scoped. Decisions in §15 are made. Date: 2026-11-30.
 Related: [spec](../specs/README.md) §1, §5, §8.3, §9, §11, §13;
 [0001](0001-go-server-design.md); [0004](0004-m2-plan.md); [0005](0005-m3-plan.md).
 
@@ -125,7 +125,7 @@ clients, and blocking and threading work per correspondent. Use hashed DID
 identifiers, so the public DID does not reveal the address (gap B6). Put the
 address only in origin data, which only recipients receive.
 
-Model B costs more to operate. Decision D1 in §15 confirms the choice.
+Model B costs more to operate. Decision D1 in §15 selects it.
 
 ## 6 Addressing
 
@@ -306,21 +306,24 @@ Version 1 does not name a field for extensions or say how a profile marks them
 
 ## 15 Decisions
 
-| # | Decision | Options | Recommendation |
+| # | Decision | Selected | Rejected |
 | --- | --- | --- | --- |
-| D1 | Identity model | A: one bridge DID and extensions. B: one DID per correspondent. | B (§5.3). |
-| D2 | Default bridge address | Handle-derived, chosen alias, or custom domain only. | Chosen alias, with custom domains as an option. |
-| D3 | Operator model | One shared bridge, one per PDS operator, or self-hosted only. | Self-hosted first, so the design does not assume one central operator. |
-| D4 | HTML handling | Text only, or a sanitized HTML body type later. | Text only in the first release. |
-| D5 | Oversize mail | Reject during SMTP, or deliver without the excess parts and an explicit note. | Reject during SMTP. It keeps the no-silent-loss rule. |
-| D6 | Unregistered writers in bridge mailboxes | Silently ignore, or reply with a bounce message. | Ignore, and log the DID. A reply invites abuse. |
-| D7 | Where the bridge code lives | This repo as `cmd/atmail-bridge`, or a separate repo. | This repo, so it shares the library and the e2e network. |
+| D1 | Identity model | B: one hashed DID per external correspondent (§5.2). | A: one bridge DID and extension fields. |
+| D2 | Default bridge address | Chosen alias, `alice@bridge.example`. Custom domains as an option. | Handle-derived; custom domain only. |
+| D3 | Operator model | Self-hosted first. The design assumes no central operator. | One shared bridge; one per PDS operator. |
+| D4 | HTML handling | Text only in the first release. | A sanitized HTML body type. |
+| D5 | Oversize mail | Reject during the SMTP transaction. | Deliver without the excess parts. |
+| D6 | Unregistered writers in bridge mailboxes | Ignore, and log the DID. | Reply with a notice. |
+| D7 | Code location | This repo, as `cmd/atmail-bridge`. | A separate repo. |
+
+With model B, the extension Lexicons `network.atmail.smtp.recipients` and
+`network.atmail.smtp.bcc` in §13 are not needed. Gaps B6 and B8 apply.
 
 ## 16 Phases
 
 | Phase | Content | Exit check |
 | --- | --- | --- |
-| P0 | Decisions D1 to D7. The SMTP profile draft with Lexicons for §13. | Profile and Lexicons reviewed. |
+| P0 | The SMTP profile draft with `network.atmail.smtp.origin` and the optional registration record. | Profile and Lexicons reviewed. |
 | P1 | Inbound only: registration, the address directory, MX, authentication checks, conversion, delivery. | An email sent to a test MX appears in an Atmail inbox with origin data. |
 | P2 | Outbound: mailbox sync, MIME build, DKIM, queue, bounces. | A reply from Atmail arrives at an external mailbox with valid DKIM and correct threading headers. |
 | P3 | Threading both ways through the message map and origin data. | A multi-message thread keeps its order on both sides. |
