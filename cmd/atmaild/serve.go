@@ -50,6 +50,7 @@ func serve(ctx context.Context, args []string) error {
 	caFile := fs.String("ca-file", "", "PEM file of root CAs that replace the system roots")
 	allowPrivate := fs.Bool("allow-private", false, "allow private network addresses (test networks only)")
 	poll := fs.Duration("poll", 30*time.Second, "mailbox poll interval; 0 disables polling")
+	logErrors := fs.Bool("log-errors", false, "log error text, which can name Bcc recipients (test networks only)")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -87,7 +88,7 @@ func serve(ctx context.Context, args []string) error {
 	}
 	defer func() { _ = database.Close() }()
 
-	srv := server.New(server.Config{Origin: originURL, UI: *ui, DB: database, Logger: log}, instanceID())
+	srv := server.New(server.Config{Origin: originURL, UI: *ui, DB: database, Logger: log, LogErrors: *logErrors}, instanceID())
 	httpServer := &http.Server{
 		Addr: *addr, Handler: srv,
 		ReadHeaderTimeout: 10 * time.Second, ReadTimeout: 30 * time.Second, WriteTimeout: 60 * time.Second,
@@ -222,7 +223,7 @@ func pollAll(ctx context.Context, srv *server.Server, profiles []*server.Profile
 			go func() {
 				defer wg.Done()
 				if err := srv.Sync(ctx, p); err != nil && ctx.Err() == nil {
-					log.Warn("poll", "account", p.Account.ID, "code", atmail.CodeOf(err))
+					log.Warn("poll", srv.LogAttrs(err, "account", p.Account.ID)...)
 				}
 			}()
 		}

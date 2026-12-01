@@ -17,7 +17,8 @@
     "bench:latency": "node e2e/run.mjs --latency",
     "demo": "node e2e/run.mjs --demo",
     "demo:stop": "node e2e/demo-stop.mjs",
-    "demo:check": "node e2e/run.mjs --demo-test"
+    "demo:check": "node e2e/run.mjs --demo-test",
+    "demo:check:atmaild": "node e2e/run.mjs --demo-test --atmaild"
   },
   "devDependencies": {
     "@atproto/lex-cbor": "0.1.11",

@@ -70,6 +70,9 @@ type Config struct {
 	DB *db.DB
 	// Logger receives operational logs. They carry no mail content.
 	Logger *slog.Logger
+	// LogErrors adds error text to logs. Error text can name Bcc
+	// recipients, so only test networks set it (design §9.3).
+	LogErrors bool
 }
 
 // Server serves the API and the UI.
@@ -161,10 +164,22 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			writeJSON(w, he.status, map[string]string{"error": he.msg})
 			return
 		}
-		s.cfg.Logger.Error("request failed", "path", r.URL.Path, "code", atmail.CodeOf(err))
+		s.cfg.Logger.Error("request failed", s.errAttrs(err, "path", r.URL.Path)...)
 		writeJSON(w, http.StatusBadGateway, map[string]string{"error": msgUnreachable})
 	}
 }
+
+// errAttrs are log attributes for err: its code, and its text when enabled.
+func (s *Server) errAttrs(err error, kv ...any) []any {
+	kv = append(kv, "code", atmail.CodeOf(err))
+	if s.cfg.LogErrors {
+		kv = append(kv, "err", err.Error())
+	}
+	return kv
+}
+
+// LogAttrs is errAttrs for callers outside the package.
+func (s *Server) LogAttrs(err error, kv ...any) []any { return s.errAttrs(err, kv...) }
 
 func writeJSON(w http.ResponseWriter, status int, v any) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
@@ -698,7 +713,7 @@ func (s *Server) run(p *Profile, req *db.SendRequest, in *sendInput) {
 				req.Checkpoint = se.Checkpoint
 			}
 			req.State, req.Error = db.StateFailed, msgPaused
-			s.cfg.Logger.Warn("send paused", "account", p.Account.ID, "send", req.ID, "code", atmail.CodeOf(err))
+			s.cfg.Logger.Warn("send paused", s.errAttrs(err, "account", p.Account.ID, "send", req.ID)...)
 		}
 		if err := s.cfg.DB.UpdateRequest(ctx, req); err != nil {
 			s.cfg.Logger.Error("save send", "account", p.Account.ID, "send", req.ID, "err", fmt.Sprint(err))

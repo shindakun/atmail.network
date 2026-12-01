@@ -73,7 +73,7 @@ services:
       retries: 30
   demo:
     image: atmail-network-suite:local
-    command: ['node', '../examples/webapp/server.ts']
+    command: ['node', '../examples/webapp/${ATMAIL_DEMO_ENTRY:-server.ts}']
     environment:
       NODE_EXTRA_CA_CERTS: /pki/ca.pem
       ATMAIL_DEMO_ORIGIN: '${ATMAIL_DEMO_ORIGIN:-http://127.0.0.1:4173}'

@@ -31,14 +31,15 @@ const (
 // MailboxProgress is the sync position in a mailbox. It is a local
 // optimization: retained mail and retention markers stay authoritative.
 type MailboxProgress struct {
-	Version int
-	Mailbox syntax.SpaceRef
-	Store   syntax.SpaceRef
-	// SpaceCursor is the last writer-set update a pass completed.
-	SpaceCursor  syntax.TID
-	LastSyncedAt time.Time
+	Version int             `json:"version"`
+	Mailbox syntax.SpaceRef `json:"mailbox"`
+	Store   syntax.SpaceRef `json:"store"`
+	// SpaceCursor is the last writer-set update a pass completed. It is
+	// empty until a pass completes.
+	SpaceCursor  syntax.TID `json:"spaceCursor,omitempty"`
+	LastSyncedAt time.Time  `json:"lastSyncedAt"`
 	// Writers maps each synced writer to the repo revision it reached.
-	Writers map[syntax.DID]syntax.TID
+	Writers map[syntax.DID]syntax.TID `json:"writers"`
 }
 
 // MailboxProgressStore persists progress. SaveProgress must be durable when

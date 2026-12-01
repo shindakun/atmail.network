@@ -29,9 +29,14 @@ if (demo && (await readFile(demoState, 'utf8').catch(() => ''))) {
     'A demo already has saved state. Run npm run demo:stop first.',
   )
 }
+// --atmaild runs the demo service on the Go server instead of the Node one.
+const atmaild = process.argv.includes('--atmaild')
 const benchmark = process.argv.includes('--latency')
 if ([demo, demoTest, benchmark].filter(Boolean).length > 1) {
   throw new Error('Choose one runner mode')
+}
+if (atmaild && !demo && !demoTest) {
+  throw new Error('--atmaild applies to --demo and --demo-test only')
 }
 const benchmarkArgs = process.argv
   .slice(2)
@@ -46,6 +51,7 @@ const env = {
   ATMAIL_DEMO_ORIGIN: `http://127.0.0.1:${demoPort}`,
   ATMAIL_PKI: path.join(secrets, 'pki'),
   ATMAIL_PDS_ENV: path.join(secrets, 'pds.env'),
+  ATMAIL_DEMO_ENTRY: atmaild ? 'atmaild-demo.ts' : 'server.ts',
 }
 const override = path.join(secrets, 'identities.json')
 const composeArgs = [

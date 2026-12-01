@@ -85,6 +85,14 @@ func TestProgressAndMirrors(t *testing.T) {
 	if got, err := p.LoadProgress(ctx, alice.Mailbox); err != nil || got != nil {
 		t.Fatalf("empty: %+v, %v", got, err)
 	}
+	// Before a pass completes, the cursor is empty and the time is zero.
+	first := &atmail.MailboxProgress{Version: 1, Mailbox: alice.Mailbox, Store: alice.Store, Writers: map[syntax.DID]syntax.TID{"did:web:bob.test": "3mbcq3p7ad42c"}}
+	if err := p.SaveProgress(ctx, first); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := p.LoadProgress(ctx, alice.Mailbox); err != nil || got.SpaceCursor != "" || !got.LastSyncedAt.IsZero() || len(got.Writers) != 1 {
+		t.Fatalf("partial progress: %+v, %v", got, err)
+	}
 	want := &atmail.MailboxProgress{
 		Version: 1, Mailbox: alice.Mailbox, Store: alice.Store, SpaceCursor: "3mbcq3p7ad42b",
 		LastSyncedAt: time.Unix(1795000000, 0).UTC(), Writers: map[syntax.DID]syntax.TID{"did:web:bob.test": "3mbcq3p7ad42c"},
