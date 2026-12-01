@@ -899,7 +899,7 @@ const serialize = (body) => `${JSON.stringify({ format: FORMAT, ...body }, null,
 
 // ---- Verify values from another implementation ----
 
-// The file holds:
+// The file holds any of:
 //   httpsig:    [{name, keyId, headers}]                       verifyCredentialSig must pass
 //   kem:        [{name, recipientPrivateKey, keyShare, sharedSecret}]  decapsulate must match
 //   macRequest: [{name, profile, keyShare, header}]            parseMacRequest and formatMacRequest must match
@@ -915,11 +915,14 @@ async function verify(file) {
       failures.push(`${section}/${item.name}: ${err.message}`)
     }
   }
-  for (const section of ['httpsig', 'kem', 'macRequest']) {
-    if (!Array.isArray(input[section]) || input[section].length === 0) {
-      failures.push(`${section}: missing or empty`)
-    }
+  // Each implementation package writes the sections it produces. A file needs
+  // at least one, and every section present must be a non-empty array.
+  const sections = ['httpsig', 'kem', 'macRequest']
+  for (const key of Object.keys(input)) {
+    if (!sections.includes(key)) failures.push(`${key}: unknown section`)
+    else if (!Array.isArray(input[key]) || input[key].length === 0) failures.push(`${key}: empty`)
   }
+  if (!sections.some((key) => key in input)) failures.push('no sections')
   for (const item of input.httpsig ?? []) {
     await check('httpsig', item, () => space.verifyCredentialSig(item.headers, item.keyId))
   }
