@@ -41,6 +41,10 @@ import './cases/crashes.ts'
 import './cases/lifecycle.ts'
 import './cases/discovery.ts'
 import './cases/bounds.ts'
+import './cases/goread.ts'
+import './cases/gomail.ts'
+import './cases/gooauth.ts'
+import './cases/atmaild-oauth.ts'
 import './cases/notifications.ts'
 
 beforeEach(async () => {

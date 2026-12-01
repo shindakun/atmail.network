@@ -10,13 +10,15 @@
     "test": "node --test tests/*.test.mjs",
     "check": "node scripts/check.mjs",
     "check:spaces": "node scripts/check-spaces-source.mjs",
+    "vectors:spaces": "node scripts/space-vectors.mjs",
     "test:sdk": "npm --prefix sdks/ts test",
     "test:e2e": "node e2e/run.mjs",
     "test:e2e:unit": "node --experimental-strip-types --test e2e/tests/control.test.ts e2e/tests/latency.test.ts",
     "bench:latency": "node e2e/run.mjs --latency",
     "demo": "node e2e/run.mjs --demo",
     "demo:stop": "node e2e/demo-stop.mjs",
-    "demo:check": "node e2e/run.mjs --demo-test"
+    "demo:check": "node e2e/run.mjs --demo-test",
+    "demo:check:atmaild": "node e2e/run.mjs --demo-test --atmaild"
   },
   "devDependencies": {
     "@atproto/lex-cbor": "0.1.11",

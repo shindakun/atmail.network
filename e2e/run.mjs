@@ -29,9 +29,14 @@ if (demo && (await readFile(demoState, 'utf8').catch(() => ''))) {
     'A demo already has saved state. Run npm run demo:stop first.',
   )
 }
+// --atmaild runs the demo service on the Go server instead of the Node one.
+const atmaild = process.argv.includes('--atmaild')
 const benchmark = process.argv.includes('--latency')
 if ([demo, demoTest, benchmark].filter(Boolean).length > 1) {
   throw new Error('Choose one runner mode')
+}
+if (atmaild && !demo && !demoTest) {
+  throw new Error('--atmaild applies to --demo and --demo-test only')
 }
 const benchmarkArgs = process.argv
   .slice(2)
@@ -46,6 +51,7 @@ const env = {
   ATMAIL_DEMO_ORIGIN: `http://127.0.0.1:${demoPort}`,
   ATMAIL_PKI: path.join(secrets, 'pki'),
   ATMAIL_PDS_ENV: path.join(secrets, 'pds.env'),
+  ATMAIL_DEMO_ENTRY: atmaild ? 'atmaild-demo.ts' : 'server.ts',
 }
 const override = path.join(secrets, 'identities.json')
 const composeArgs = [
@@ -217,6 +223,9 @@ subjectAltName=DNS:pds-a.test,DNS:pds-b.test,DNS:pds-c.test,DNS:identity.test,DN
       'PDS_ADMIN_PASSWORD=' + hex(),
       'PDS_DPOP_SECRET=' + hex(),
       'PDS_PLC_ROTATION_KEY_K256_PRIVATE_KEY_HEX=' + hex(),
+      // Space scopes need each space type's Lexicon. The suite publishes the
+      // Atmail Lexicons in this account (e2e/src/lexicons.ts).
+      'PDS_LEXICON_AUTHORITY_DID=did:web:lexicons.identity.test',
     ].join('\n') + '\n',
     { mode: 0o600 },
   )
@@ -236,10 +245,13 @@ subjectAltName=DNS:pds-a.test,DNS:pds-b.test,DNS:pds-c.test,DNS:identity.test,DN
         gateway: {
           networks: {
             private: {
-              aliases: Array.from(
-                { length: 256 },
-                (_, i) => 'account-' + i + '.identity.test',
-              ),
+              aliases: [
+                ...Array.from(
+                  { length: 256 },
+                  (_, i) => 'account-' + i + '.identity.test',
+                ),
+                'lexicons.identity.test',
+              ],
             },
           },
         },

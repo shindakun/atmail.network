@@ -15,6 +15,33 @@ export interface UnknownTyped {
   [key: string]: unknown
 }
 
+export interface PublicationRecord {
+  $type: 'network.atmail.adapter.publication'
+  version: number
+  uri: string
+  cid: string
+  confirmedAt: string
+  [key: string]: unknown
+}
+
+export interface PublicationAttemptRecord {
+  $type: 'network.atmail.adapter.publicationAttempt'
+  version: number
+  uri: string
+  cid: string
+  [key: string]: unknown
+}
+
+export interface RetentionMarker {
+  $type: 'network.atmail.adapter.retention'
+  version: number
+  sender: string
+  messageId: Uuid
+  recipient: string
+  status: 'retained' | 'deleted'
+  [key: string]: unknown
+}
+
 export interface Declaration {
   $type: 'network.atmail.declaration'
   versions: Array<number>
@@ -152,6 +179,9 @@ export interface State {
 }
 
 export interface RecordTypes {
+  'network.atmail.adapter.publication': PublicationRecord
+  'network.atmail.adapter.publicationAttempt': PublicationAttemptRecord
+  'network.atmail.adapter.retention': RetentionMarker
   'network.atmail.declaration': Declaration
   'network.atmail.delivery': Delivery
   'network.atmail.draft': Draft
@@ -160,6 +190,9 @@ export interface RecordTypes {
   'network.atmail.state': State
 }
 export interface ValueTypes {
+  'network.atmail.adapter.publication': PublicationRecord
+  'network.atmail.adapter.publicationAttempt': PublicationAttemptRecord
+  'network.atmail.adapter.retention': RetentionMarker
   'network.atmail.declaration': Declaration
   'network.atmail.defs#messageRef': MessageRef
   'network.atmail.defs#file': FileDescription

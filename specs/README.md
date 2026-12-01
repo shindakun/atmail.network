@@ -1,6 +1,6 @@
 # Atmail protocol draft
 
-Status: initial design draft. Updated: 2026-11-28.
+Status: initial design draft. Updated: 2026-11-30.
 
 Atmail is personal mail over AT Protocol and Spaces. Sender-owned deliveries live
 in recipient mailbox spaces; private store spaces hold independently retained
@@ -43,6 +43,9 @@ no [Groups][groups] host.
 | `network.atmail.markdown` | Embedded object | Supply a Markdown body with a `text` field. |
 | `network.atmail.draft#contents` | Embedded object | Hold unfinished mail headers, a body, and attachment descriptions. |
 | `network.atmail.defs#messageRef` | Shared object definition | Reference a message independently of its transport location. |
+| `network.atmail.adapter.retention` | Record | Record retention and deletion suppression for one stored message (§5.11). |
+| `network.atmail.adapter.publicationAttempt` | Record | Record that a delivery publication was attempted (§5.11). |
+| `network.atmail.adapter.publication` | Record | Record that a delivery publication was confirmed (§5.11). |
 
 ## 3 Identity and discovery
 
@@ -523,6 +526,32 @@ The [conformance runner](../conformance/README.md) exercises value and encoding
 rules. Transaction and lifecycle fixtures require an implementation harness;
 their diagnostic labels are not RPC errors.
 
+### 5.11 Bookkeeping records
+
+The store owner writes three private bookkeeping collections in its store. They
+hold retention and publication knowledge that must survive restarts and
+migration. They never appear in envelopes, deliveries, or another account's store.
+
+| Collection | Key | Fields |
+| --- | --- | --- |
+| `network.atmail.adapter.retention` | Mail key (§5.3.1). | `version` (1), `sender`, `messageId`, `recipient`, `status` (`retained` or `deleted`). |
+| `network.atmail.adapter.publicationAttempt` | CID string of the DRISL-CBOR map `{uri}`, where `uri` is the delivery URI. | `version` (1), `uri`, `cid` (CID string of the delivery record value). |
+| `network.atmail.adapter.publication` | Same as the attempt. | `version` (1), `uri`, `cid`, `confirmedAt`. |
+
+First retention creates `mail`, `state`, and a `retained` marker in one atomic
+batch (§5.3.4). A `retained` marker without its `mail`/`state` pair is an
+inconsistent store, not permission to recreate the pair. Permanent deletion
+replaces the marker with `deleted` in the deletion batch (§10.6). A `deleted`
+marker suppresses import of that key (§7).
+
+A sender writes the attempt record before it publishes a delivery and the
+confirmation after its host confirms the delivery. Both are immutable. An attempt
+without a confirmation and an absent delivery is an uncertain publication: do not
+publish again (§7). These records do not schedule sends; pending work remains
+client-managed (§5.7).
+
+All three records are portable with the store (§10).
+
 ## 6 Delivery sequence
 
 1. Finalize the envelope and prepare client-managed pending work (§10.3).
@@ -649,8 +678,8 @@ required.
 
 Atmail expects future per-record CID CAS within atomic
 [`com.atproto.space.applyWrites`][space-apply-writes] batches. The reviewed API
-lacks it; exact request fields and errors remain open (§13). No guard records
-or provisional wire fields are defined.
+lacks it; exact request fields and errors remain open (§13). Atmail defines no
+guard records or provisional wire fields beyond the bookkeeping records in §5.11.
 
 Use create-only writes for new records and CID-conditional update-only or delete
 operations for existing records. A missing record or mismatched CID must reject

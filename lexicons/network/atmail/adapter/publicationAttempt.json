@@ -1,0 +1,28 @@
+{
+  "lexicon": 1,
+  "id": "network.atmail.adapter.publicationAttempt",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "description": "Private record that a delivery publication was attempted. Keyed by the CID string of {uri: deliveryUri}. Written before the delivery is published. Immutable.",
+      "record": {
+        "type": "object",
+        "required": ["version", "uri", "cid"],
+        "properties": {
+          "version": { "type": "integer", "const": 1 },
+          "uri": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "Spaces record URI of the delivery."
+          },
+          "cid": {
+            "type": "string",
+            "format": "cid",
+            "description": "CID of the exact delivery record value."
+          }
+        }
+      }
+    }
+  }
+}

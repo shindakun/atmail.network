@@ -35,7 +35,7 @@ try {
   })
   const native = await import(pathToFileURL(output))
   const directory = path.join(project, 'lexicons/network/atmail')
-  const docs = await Promise.all((await readdir(directory)).filter((file) => file.endsWith('.json')).sort().map(async (file) => JSON.parse(await readFile(path.join(directory, file), 'utf8'))))
+  const docs = await Promise.all((await readdir(directory, { recursive: true })).filter((file) => file.endsWith('.json')).sort().map(async (file) => JSON.parse(await readFile(path.join(directory, file), 'utf8'))))
   for (const doc of docs) native.lexiconDocumentSchema.validate(doc)
   // Main refs may omit #main in documents; this runtime builder expects it.
   function fullRefs(value) {

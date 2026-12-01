@@ -132,7 +132,7 @@ export function createGateway(artifactDirectory: string) {
       if (req.url === '/document') {
         if (
           typeof body.did !== 'string' ||
-          !/^did:web:account-[0-9]+\.identity\.test$/.test(body.did)
+          !/^did:web:(account-[0-9]+|lexicons)\.identity\.test$/.test(body.did)
         ) {
           return json(res, { error: 'InvalidDid' }, 400)
         }

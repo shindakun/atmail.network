@@ -26,8 +26,8 @@ First retention creates mail, state, and a private retention marker in one batch
 A complete preexisting pair can be read without a marker. A retained marker with
 missing content is an inconsistency, not permission to recreate mail.
 
-The following version-1 collections are implementation details, not standardized
-Atmail Lexicons:
+The connection writes three bookkeeping collections. Spec §5.11 defines them, and
+their Lexicons are in `lexicons/network/atmail/adapter/`:
 
 - `network.atmail.adapter.retention`: keyed by the mail key; contains sender,
   message ID, recipient and retained/deleted status. Deleted markers are recognized;

@@ -1,0 +1,18 @@
+{
+  "id": "valid-adapter-publication",
+  "value": {
+    "$type": "network.atmail.adapter.publication",
+    "version": 1,
+    "uri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/one",
+    "cid": "bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy",
+    "confirmedAt": "2026-11-28T18:00:01.000Z"
+  },
+  "context": {
+    "recordKey": "bafyreidtutplefvgfwo4xfktulkxm5t5fduh5b3h7xvqnoumklk2qks74e",
+    "ownerDid": "did:example:alice"
+  },
+  "expect": {
+    "lexicon": true,
+    "atmail": true
+  }
+}

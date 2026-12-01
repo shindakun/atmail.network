@@ -1,0 +1,19 @@
+{
+  "id": "valid-adapter-retention",
+  "value": {
+    "$type": "network.atmail.adapter.retention",
+    "version": 1,
+    "sender": "did:example:alice",
+    "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+    "recipient": "did:example:bob",
+    "status": "retained"
+  },
+  "context": {
+    "recordKey": "210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+    "ownerDid": "did:example:bob"
+  },
+  "expect": {
+    "lexicon": true,
+    "atmail": true
+  }
+}

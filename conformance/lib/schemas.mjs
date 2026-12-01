@@ -46,9 +46,9 @@ export function parseSpaceAddress(value, record = false) {
 
 export async function loadSchemas() {
   const folder = new URL('../../lexicons/network/atmail/', import.meta.url)
-  const docs = await Promise.all((await readdir(folder)).filter((f) => f.endsWith('.json')).sort().map(async (file) => {
+  const docs = await Promise.all((await readdir(folder, { recursive: true })).filter((f) => f.endsWith('.json')).sort().map(async (file) => {
     const doc = JSON.parse(await readFile(new URL(file, folder), 'utf8'))
-    if (doc.id !== `network.atmail.${file.slice(0, -5)}`) throw new Error(`Wrong schema path: ${file}`)
+    if (doc.id !== `network.atmail.${file.slice(0, -5).replaceAll('/', '.')}`) throw new Error(`Wrong schema path: ${file}`)
     lexiconDocumentSchema.validate(compatibleDocument(doc))
     return doc
   }))

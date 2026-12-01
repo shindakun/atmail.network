@@ -1,0 +1,26 @@
+{
+  "lexicon": 1,
+  "id": "network.atmail.adapter.retention",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "description": "Private import and deletion-suppression bookkeeping for one retained message. Keyed by the mail key. Written by the store owner in the same batch as the mail and state pair. Never leaves the store.",
+      "record": {
+        "type": "object",
+        "required": ["version", "sender", "messageId", "recipient", "status"],
+        "properties": {
+          "version": { "type": "integer", "const": 1 },
+          "sender": { "type": "string", "format": "did" },
+          "messageId": { "type": "ref", "ref": "network.atmail.defs#uuid" },
+          "recipient": { "type": "string", "format": "did" },
+          "status": {
+            "type": "string",
+            "enum": ["retained", "deleted"],
+            "description": "retained: the mail and state pair exists. deleted: the pair was permanently deleted and import of this key is suppressed."
+          }
+        }
+      }
+    }
+  }
+}

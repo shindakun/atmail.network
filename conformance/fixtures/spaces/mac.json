@@ -1,0 +1,1926 @@
+{
+  "format": {
+    "revision": "355b73380411a24c751b9896ee9e17f5b593bca7",
+    "bytes": "Keys, secrets, and digests are lowercase hex. Archives and LtHash states are padded base64.",
+    "expect": "Each expect is the upstream result: {ok: true, ...} or {ok: false, error, message}."
+  },
+  "requests": [
+    {
+      "profile": "atproto-space-commit",
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "header": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\""
+    },
+    {
+      "profile": "atproto-space-record",
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "header": "mac=(\"atproto-space-record\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-record\""
+    }
+  ],
+  "commit": [
+    {
+      "name": "valid",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMzA=:"
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid-other-label",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "m2=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "m2=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMzA=:"
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid-header-whitespace",
+      "note": "The MAC covers the re-serialized dictionary, so optional whitespace does not matter.",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1,   repo=\"did:example:alice\",   space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\",   rev=\"3mbcq3p7ad42b\",   data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMzA=:"
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid-alg-param",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\";alg=\"hmac-sha256\"",
+        "signature": "mac=:bK+SjPXMZGCt9KB+m3oaHND7b6dc94Y2yLaYXhDZlg0=:"
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid-created-param",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\";created=1795000000",
+        "signature": "mac=:US14l+vzbitZLdAyMmn5VQtu6XKhuvfJ2lhYrjBhGNc=:"
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "wrong-secret",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "5319a4d0164bc3b4a4bf6c9bec7233d111e067959a5de933a911ad9c38dc634c",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMzA=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "MAC does not match"
+      }
+    },
+    {
+      "name": "reordered-members",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "repo=\"did:example:alice\", ver=1, space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMzA=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "MAC does not match"
+      }
+    },
+    {
+      "name": "tampered-data",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:0SG+MQMAe0Ht+W+CYpJfjH1hiUr+mgQYQ7Yx9pRFvFc=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMzA=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "MAC does not match"
+      }
+    },
+    {
+      "name": "mac-over-other-rev",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42c\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:Fn03kV/xwVMbI4xByoa9gZ30DixdtFJceOmlZTVG9lA=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "commit does not match its MAC"
+      }
+    },
+    {
+      "name": "commit-for-other-repo",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:carol",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMzA=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceRepoVerificationError",
+        "message": "commit is for another repo: did:example:carol"
+      }
+    },
+    {
+      "name": "request-for-other-repo",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:carol"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMzA=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceRepoVerificationError",
+        "message": "commit is for another repo: did:example:alice"
+      }
+    },
+    {
+      "name": "request-for-other-space",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/other",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMzA=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceRepoVerificationError",
+        "message": "commit is for another space: at:space/did:example:bob/network.atmail.mailbox/incoming"
+      }
+    },
+    {
+      "name": "commit-version-2",
+      "commit": {
+        "ver": 2,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=2, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:VouPstYcyQXtU7MoKyiiXILqCdOxm0SnJNiispx675s=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceRepoVerificationError",
+        "message": "unsupported commit version: 2"
+      }
+    },
+    {
+      "name": "keyid-other-share",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaerVQCzpLxQTJtH3SCRL4nPH7DJKc1QPaZCuX1oSUwCRxk\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:1LA2Rane/4A/FIEcIJ4z0fw0aIHzNHZ/nAjRdg6ZCMU=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "signature keyid does not match the expected key"
+      }
+    },
+    {
+      "name": "alg-not-hmac",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\";alg=\"ecdsa-p256-sha256\"",
+        "signature": "mac=:Alq4xF977WysuQQ+++/gLoP/Udd4T1m5X23YaIFey0g=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "signature algorithm must be hmac-sha256"
+      }
+    },
+    {
+      "name": "extra-component",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf \"content-type\");keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:XjO6NGsMrhyJjsovdV++w4xiswjIZKnn3awYL5erl/4=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "signature must cover exactly (\"atproto-space-commit\";sf), in order"
+      }
+    },
+    {
+      "name": "component-without-sf",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\");keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:ZkhqQCCC1jcIpxCgAoGB+ck3qRcKJ5y/6QRrR1CkUBQ=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "signature must cover exactly (\"atproto-space-commit\";sf), in order"
+      }
+    },
+    {
+      "name": "duplicate-tag",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\", m2=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMzA=:, m2=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMzA=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "more than one signature with tag \"atproto-space-commit\""
+      }
+    },
+    {
+      "name": "missing-signature",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\""
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "missing or malformed signature headers"
+      }
+    },
+    {
+      "name": "missing-covered-header",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMzA=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "missing or malformed atproto-space-commit header"
+      }
+    },
+    {
+      "name": "signature-with-params",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMzA=:;x=1"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "missing or malformed signature with tag \"atproto-space-commit\""
+      }
+    },
+    {
+      "name": "signature-not-bytes",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=\"abc\""
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "missing or malformed signature with tag \"atproto-space-commit\""
+      }
+    },
+    {
+      "name": "covered-header-malformed",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"unterminated",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMzA=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "malformed atproto-space-commit header"
+      }
+    },
+    {
+      "name": "data-not-bytes",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=\"abc\"",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:c+IW71HfZXhAGo0j0TpYXDBxQicmnwxo6luxUQy5UQc=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "commit does not match its MAC"
+      }
+    },
+    {
+      "name": "data-unpadded",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:ciFw893ocnYhJvzJBy4rV4uk8TLOd2ZGaWfxJC+pX00=:"
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "data-overflow-bits",
+      "note": "The last character carries nonzero unused bits.",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zJ=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:6fLocfCLS+HVoBVfKe29x5RqfW6YGRz45XRWTMfJa58=:"
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "data-extra-padding",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI==:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:cwR3PlrqUOPY5eUgDUojvOwgW2yBpP4hXGCXn0BpAPw=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SyntaxError",
+        "message": "Found a character that cannot be part of a valid base64 string."
+      }
+    },
+    {
+      "name": "data-padding-in-middle",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:AAAA=AAA2oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:nIYHeQYBjxpvMrsE1b76VOmKZYF5iU71Oybf2mpgLgY=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SyntaxError",
+        "message": "Found a character that cannot be part of a valid base64 string."
+      }
+    },
+    {
+      "name": "data-dangling-char",
+      "note": "A final chunk of one character holds no whole byte.",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zIAA:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:C7OzN9LgU9pZ1kBc5OsnFDYFVMgeF83cSXQFurbCacY=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SyntaxError",
+        "message": "The base64 input terminates with a single character, excluding padding (=)."
+      }
+    },
+    {
+      "name": "data-31-bytes",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4w==:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:+q1NKLK3kc8ka/VvwQWzwU13eZSVMtB8dHrzF/Z9km4=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "commit does not match its MAC"
+      }
+    },
+    {
+      "name": "data-number",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=1",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:JI9YPw+dRciQK3+XTUD3a9ATpeIURyoyRwyTgr394tI=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "commit does not match its MAC"
+      }
+    },
+    {
+      "name": "ver-decimal",
+      "note": "ver=1.0 parses as the number 1.",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1.0, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMzA=:"
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "ver-string",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=\"1\", repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:px/+iDv82ITOxiOOef1r5b3b5pSa3BNbEBdXR+1UXac=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "commit does not match its MAC"
+      }
+    },
+    {
+      "name": "repo-token",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=did:example:alice, space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:xlrb2NOq2XWm/8JuyJAUQOf8qMldZ0gG7aRHnws2qlI=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "commit does not match its MAC"
+      }
+    },
+    {
+      "name": "member-inner-list",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=(1), repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:E/c5175MG7PD3LqDTwcF5mDrdw8EcpTTFYxL2tW7y50=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "commit does not match its MAC"
+      }
+    },
+    {
+      "name": "header-repeated",
+      "note": "Headers.get joins repeated fields with \", \".",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": [
+          "ver=1",
+          "repo=\"did:example:alice\"",
+          "space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\"",
+          "rev=\"3mbcq3p7ad42b\"",
+          "data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:"
+        ],
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMzA=:"
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "signature-unpadded",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMzA:"
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "signature-bad-base64",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMzA=A:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SyntaxError",
+        "message": "Found a character that cannot be part of a valid base64 string."
+      }
+    },
+    {
+      "name": "signature-truncated",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMw==:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "MAC does not match"
+      }
+    },
+    {
+      "name": "tag-as-token",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=atproto-space-commit",
+        "signature": "mac=:bqMqHTB/XiYKZZNkldFwhnyICL1Rfbl+VOJG5ZPWfA0=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "missing or malformed signature with tag \"atproto-space-commit\""
+      }
+    },
+    {
+      "name": "keyid-as-token",
+      "commit": {
+        "ver": 1,
+        "repo": "did:example:alice",
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "rev": "3mbcq3p7ad42b",
+        "data": "6f99ad3eea7ada83b5762629ad03a61d55ef00f18cf8b4a31fd49043ab66e332"
+      },
+      "request": {
+        "space": "at:space/did:example:bob/network.atmail.mailbox/incoming",
+        "repo": "did:example:alice"
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX;tag=\"atproto-space-commit\"",
+        "signature": "mac=:xOxxgrhXoB1dG3YZcwM0+HJiCS5a7Otw/HUYh2u98+I=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "signature keyid does not match the expected key"
+      }
+    }
+  ],
+  "record": [
+    {
+      "name": "valid",
+      "requestUri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+      "record": {
+        "uri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+        "cid": "bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy",
+        "value": {
+          "$type": "network.atmail.delivery",
+          "version": 1,
+          "envelope": {
+            "$type": "network.atmail.envelope",
+            "contents": {
+              "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+              "sender": "did:example:alice",
+              "to": [
+                "did:example:bob"
+              ],
+              "cc": [],
+              "subject": "Meeting notes",
+              "files": [
+                {
+                  "attachment": 0,
+                  "name": "notes.txt"
+                }
+              ],
+              "createdAt": "2026-11-28T18:00:00.000Z",
+              "body": {
+                "$type": "network.atmail.markdown",
+                "text": "Here are the **notes**."
+              }
+            },
+            "attachments": [
+              {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                },
+                "mimeType": "text/plain",
+                "size": 21
+              }
+            ]
+          },
+          "envelopeCid": {
+            "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+          },
+          "createdAt": "2026-11-28T18:00:00.000Z"
+        }
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-record": "uri=\"at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1\", cid=\"bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy\"",
+        "signature-input": "mac=(\"atproto-space-record\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-record\"",
+        "signature": "mac=:0PkkhyQ7eqVbrzPHyKKa5OuNoqHCnPkQBG1GMOYpUuY=:"
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid-header-no-space",
+      "requestUri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+      "record": {
+        "uri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+        "cid": "bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy",
+        "value": {
+          "$type": "network.atmail.delivery",
+          "version": 1,
+          "envelope": {
+            "$type": "network.atmail.envelope",
+            "contents": {
+              "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+              "sender": "did:example:alice",
+              "to": [
+                "did:example:bob"
+              ],
+              "cc": [],
+              "subject": "Meeting notes",
+              "files": [
+                {
+                  "attachment": 0,
+                  "name": "notes.txt"
+                }
+              ],
+              "createdAt": "2026-11-28T18:00:00.000Z",
+              "body": {
+                "$type": "network.atmail.markdown",
+                "text": "Here are the **notes**."
+              }
+            },
+            "attachments": [
+              {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                },
+                "mimeType": "text/plain",
+                "size": 21
+              }
+            ]
+          },
+          "envelopeCid": {
+            "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+          },
+          "createdAt": "2026-11-28T18:00:00.000Z"
+        }
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-record": "uri=\"at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1\",cid=\"bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy\"",
+        "signature-input": "mac=(\"atproto-space-record\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-record\"",
+        "signature": "mac=:0PkkhyQ7eqVbrzPHyKKa5OuNoqHCnPkQBG1GMOYpUuY=:"
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "wrong-secret",
+      "requestUri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+      "record": {
+        "uri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+        "cid": "bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy",
+        "value": {
+          "$type": "network.atmail.delivery",
+          "version": 1,
+          "envelope": {
+            "$type": "network.atmail.envelope",
+            "contents": {
+              "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+              "sender": "did:example:alice",
+              "to": [
+                "did:example:bob"
+              ],
+              "cc": [],
+              "subject": "Meeting notes",
+              "files": [
+                {
+                  "attachment": 0,
+                  "name": "notes.txt"
+                }
+              ],
+              "createdAt": "2026-11-28T18:00:00.000Z",
+              "body": {
+                "$type": "network.atmail.markdown",
+                "text": "Here are the **notes**."
+              }
+            },
+            "attachments": [
+              {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                },
+                "mimeType": "text/plain",
+                "size": 21
+              }
+            ]
+          },
+          "envelopeCid": {
+            "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+          },
+          "createdAt": "2026-11-28T18:00:00.000Z"
+        }
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "5319a4d0164bc3b4a4bf6c9bec7233d111e067959a5de933a911ad9c38dc634c",
+      "headers": {
+        "atproto-space-record": "uri=\"at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1\", cid=\"bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy\"",
+        "signature-input": "mac=(\"atproto-space-record\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-record\"",
+        "signature": "mac=:0PkkhyQ7eqVbrzPHyKKa5OuNoqHCnPkQBG1GMOYpUuY=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "MAC does not match"
+      }
+    },
+    {
+      "name": "request-for-other-uri",
+      "requestUri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/3mbcq3p7ad499",
+      "record": {
+        "uri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+        "cid": "bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy",
+        "value": {
+          "$type": "network.atmail.delivery",
+          "version": 1,
+          "envelope": {
+            "$type": "network.atmail.envelope",
+            "contents": {
+              "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+              "sender": "did:example:alice",
+              "to": [
+                "did:example:bob"
+              ],
+              "cc": [],
+              "subject": "Meeting notes",
+              "files": [
+                {
+                  "attachment": 0,
+                  "name": "notes.txt"
+                }
+              ],
+              "createdAt": "2026-11-28T18:00:00.000Z",
+              "body": {
+                "$type": "network.atmail.markdown",
+                "text": "Here are the **notes**."
+              }
+            },
+            "attachments": [
+              {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                },
+                "mimeType": "text/plain",
+                "size": 21
+              }
+            ]
+          },
+          "envelopeCid": {
+            "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+          },
+          "createdAt": "2026-11-28T18:00:00.000Z"
+        }
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-record": "uri=\"at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1\", cid=\"bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy\"",
+        "signature-input": "mac=(\"atproto-space-record\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-record\"",
+        "signature": "mac=:0PkkhyQ7eqVbrzPHyKKa5OuNoqHCnPkQBG1GMOYpUuY=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceRepoVerificationError",
+        "message": "record is not the one requested: at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1"
+      }
+    },
+    {
+      "name": "value-does-not-match-cid",
+      "requestUri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+      "record": {
+        "uri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+        "cid": "bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy",
+        "value": {
+          "$type": "network.atmail.delivery",
+          "version": 1,
+          "envelope": {
+            "$type": "network.atmail.envelope",
+            "contents": {
+              "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+              "sender": "did:example:alice",
+              "to": [
+                "did:example:bob"
+              ],
+              "cc": [],
+              "subject": "Changed",
+              "files": [
+                {
+                  "attachment": 0,
+                  "name": "notes.txt"
+                }
+              ],
+              "createdAt": "2026-11-28T18:00:00.000Z",
+              "body": {
+                "$type": "network.atmail.markdown",
+                "text": "Here are the **notes**."
+              }
+            },
+            "attachments": [
+              {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                },
+                "mimeType": "text/plain",
+                "size": 21
+              }
+            ]
+          },
+          "envelopeCid": {
+            "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+          },
+          "createdAt": "2026-11-28T18:00:00.000Z"
+        }
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-record": "uri=\"at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1\", cid=\"bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy\"",
+        "signature-input": "mac=(\"atproto-space-record\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-record\"",
+        "signature": "mac=:0PkkhyQ7eqVbrzPHyKKa5OuNoqHCnPkQBG1GMOYpUuY=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceRepoVerificationError",
+        "message": "record value does not match its cid"
+      }
+    },
+    {
+      "name": "malformed-cid",
+      "requestUri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+      "record": {
+        "uri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+        "cid": "nope",
+        "value": {
+          "$type": "network.atmail.delivery",
+          "version": 1,
+          "envelope": {
+            "$type": "network.atmail.envelope",
+            "contents": {
+              "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+              "sender": "did:example:alice",
+              "to": [
+                "did:example:bob"
+              ],
+              "cc": [],
+              "subject": "Meeting notes",
+              "files": [
+                {
+                  "attachment": 0,
+                  "name": "notes.txt"
+                }
+              ],
+              "createdAt": "2026-11-28T18:00:00.000Z",
+              "body": {
+                "$type": "network.atmail.markdown",
+                "text": "Here are the **notes**."
+              }
+            },
+            "attachments": [
+              {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                },
+                "mimeType": "text/plain",
+                "size": 21
+              }
+            ]
+          },
+          "envelopeCid": {
+            "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+          },
+          "createdAt": "2026-11-28T18:00:00.000Z"
+        }
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-record": "uri=\"at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1\", cid=\"bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy\"",
+        "signature-input": "mac=(\"atproto-space-record\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-record\"",
+        "signature": "mac=:0PkkhyQ7eqVbrzPHyKKa5OuNoqHCnPkQBG1GMOYpUuY=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceRepoVerificationError",
+        "message": "invalid record cid: nope"
+      }
+    },
+    {
+      "name": "raw-cid",
+      "requestUri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+      "record": {
+        "uri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+        "cid": "bafkreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy",
+        "value": {
+          "$type": "network.atmail.delivery",
+          "version": 1,
+          "envelope": {
+            "$type": "network.atmail.envelope",
+            "contents": {
+              "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+              "sender": "did:example:alice",
+              "to": [
+                "did:example:bob"
+              ],
+              "cc": [],
+              "subject": "Meeting notes",
+              "files": [
+                {
+                  "attachment": 0,
+                  "name": "notes.txt"
+                }
+              ],
+              "createdAt": "2026-11-28T18:00:00.000Z",
+              "body": {
+                "$type": "network.atmail.markdown",
+                "text": "Here are the **notes**."
+              }
+            },
+            "attachments": [
+              {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                },
+                "mimeType": "text/plain",
+                "size": 21
+              }
+            ]
+          },
+          "envelopeCid": {
+            "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+          },
+          "createdAt": "2026-11-28T18:00:00.000Z"
+        }
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-record": "uri=\"at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1\", cid=\"bafkreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy\"",
+        "signature-input": "mac=(\"atproto-space-record\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-record\"",
+        "signature": "mac=:b0SQxC1jT64fJUzP0OBsfWrLs6qFfHEaCG2WZq9EUo8=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceRepoVerificationError",
+        "message": "invalid record cid: bafkreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy"
+      }
+    },
+    {
+      "name": "mac-over-other-cid",
+      "requestUri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+      "record": {
+        "uri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+        "cid": "bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy",
+        "value": {
+          "$type": "network.atmail.delivery",
+          "version": 1,
+          "envelope": {
+            "$type": "network.atmail.envelope",
+            "contents": {
+              "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+              "sender": "did:example:alice",
+              "to": [
+                "did:example:bob"
+              ],
+              "cc": [],
+              "subject": "Meeting notes",
+              "files": [
+                {
+                  "attachment": 0,
+                  "name": "notes.txt"
+                }
+              ],
+              "createdAt": "2026-11-28T18:00:00.000Z",
+              "body": {
+                "$type": "network.atmail.markdown",
+                "text": "Here are the **notes**."
+              }
+            },
+            "attachments": [
+              {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                },
+                "mimeType": "text/plain",
+                "size": 21
+              }
+            ]
+          },
+          "envelopeCid": {
+            "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+          },
+          "createdAt": "2026-11-28T18:00:00.000Z"
+        }
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-record": "uri=\"at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1\", cid=\"bafyreibnb54vkqk6satdjco5zcwi4naghpuwmq4nq7ec2v5ay5e3o53kdy\"",
+        "signature-input": "mac=(\"atproto-space-record\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-record\"",
+        "signature": "mac=:8yh06MShO5tYBAWw7oof3fqjAFdTLoOUr5NwiJWfrEQ=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "record does not match its MAC"
+      }
+    },
+    {
+      "name": "mac-over-other-uri",
+      "requestUri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+      "record": {
+        "uri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+        "cid": "bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy",
+        "value": {
+          "$type": "network.atmail.delivery",
+          "version": 1,
+          "envelope": {
+            "$type": "network.atmail.envelope",
+            "contents": {
+              "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+              "sender": "did:example:alice",
+              "to": [
+                "did:example:bob"
+              ],
+              "cc": [],
+              "subject": "Meeting notes",
+              "files": [
+                {
+                  "attachment": 0,
+                  "name": "notes.txt"
+                }
+              ],
+              "createdAt": "2026-11-28T18:00:00.000Z",
+              "body": {
+                "$type": "network.atmail.markdown",
+                "text": "Here are the **notes**."
+              }
+            },
+            "attachments": [
+              {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                },
+                "mimeType": "text/plain",
+                "size": 21
+              }
+            ]
+          },
+          "envelopeCid": {
+            "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+          },
+          "createdAt": "2026-11-28T18:00:00.000Z"
+        }
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-record": "uri=\"at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/3mbcq3p7ad499\", cid=\"bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy\"",
+        "signature-input": "mac=(\"atproto-space-record\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-record\"",
+        "signature": "mac=:pKazkk1EWvRpyljVTwke7cN7ogEI1HHIBgGQ3XQgNqA=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "record does not match its MAC"
+      }
+    },
+    {
+      "name": "commit-profile-mac",
+      "requestUri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+      "record": {
+        "uri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+        "cid": "bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy",
+        "value": {
+          "$type": "network.atmail.delivery",
+          "version": 1,
+          "envelope": {
+            "$type": "network.atmail.envelope",
+            "contents": {
+              "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+              "sender": "did:example:alice",
+              "to": [
+                "did:example:bob"
+              ],
+              "cc": [],
+              "subject": "Meeting notes",
+              "files": [
+                {
+                  "attachment": 0,
+                  "name": "notes.txt"
+                }
+              ],
+              "createdAt": "2026-11-28T18:00:00.000Z",
+              "body": {
+                "$type": "network.atmail.markdown",
+                "text": "Here are the **notes**."
+              }
+            },
+            "attachments": [
+              {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                },
+                "mimeType": "text/plain",
+                "size": 21
+              }
+            ]
+          },
+          "envelopeCid": {
+            "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+          },
+          "createdAt": "2026-11-28T18:00:00.000Z"
+        }
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-commit": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:bob/network.atmail.mailbox/incoming\", rev=\"3mbcq3p7ad42b\", data=:b5mtPup62oO1diYprQOmHVXvAPGM+LSjH9SQQ6tm4zI=:",
+        "signature-input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-commit\"",
+        "signature": "mac=:QBcT/6mcV12Juc63JcwF/EwXlNCuSrHcB8BnoPADMzA=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "missing or malformed signature with tag \"atproto-space-record\""
+      }
+    },
+    {
+      "name": "cid-base58btc",
+      "requestUri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+      "record": {
+        "uri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+        "cid": "zdpuAxfNBefpooeDgbv8cEvczV2TcAQgmcJQQ7RGkphkFzGTP",
+        "value": {
+          "$type": "network.atmail.delivery",
+          "version": 1,
+          "envelope": {
+            "$type": "network.atmail.envelope",
+            "contents": {
+              "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+              "sender": "did:example:alice",
+              "to": [
+                "did:example:bob"
+              ],
+              "cc": [],
+              "subject": "Meeting notes",
+              "files": [
+                {
+                  "attachment": 0,
+                  "name": "notes.txt"
+                }
+              ],
+              "createdAt": "2026-11-28T18:00:00.000Z",
+              "body": {
+                "$type": "network.atmail.markdown",
+                "text": "Here are the **notes**."
+              }
+            },
+            "attachments": [
+              {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                },
+                "mimeType": "text/plain",
+                "size": 21
+              }
+            ]
+          },
+          "envelopeCid": {
+            "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+          },
+          "createdAt": "2026-11-28T18:00:00.000Z"
+        }
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-record": "uri=\"at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1\", cid=\"bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy\"",
+        "signature-input": "mac=(\"atproto-space-record\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-record\"",
+        "signature": "mac=:0PkkhyQ7eqVbrzPHyKKa5OuNoqHCnPkQBG1GMOYpUuY=:"
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "cid-base32-upper",
+      "requestUri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+      "record": {
+        "uri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+        "cid": "BAFYREIFV3WB5AQAGIR2GLXBYES44JZZ5O2WVGLKDETETRMKJ7G2IWYKPHY",
+        "value": {
+          "$type": "network.atmail.delivery",
+          "version": 1,
+          "envelope": {
+            "$type": "network.atmail.envelope",
+            "contents": {
+              "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+              "sender": "did:example:alice",
+              "to": [
+                "did:example:bob"
+              ],
+              "cc": [],
+              "subject": "Meeting notes",
+              "files": [
+                {
+                  "attachment": 0,
+                  "name": "notes.txt"
+                }
+              ],
+              "createdAt": "2026-11-28T18:00:00.000Z",
+              "body": {
+                "$type": "network.atmail.markdown",
+                "text": "Here are the **notes**."
+              }
+            },
+            "attachments": [
+              {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                },
+                "mimeType": "text/plain",
+                "size": 21
+              }
+            ]
+          },
+          "envelopeCid": {
+            "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+          },
+          "createdAt": "2026-11-28T18:00:00.000Z"
+        }
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-record": "uri=\"at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1\", cid=\"bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy\"",
+        "signature-input": "mac=(\"atproto-space-record\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-record\"",
+        "signature": "mac=:0PkkhyQ7eqVbrzPHyKKa5OuNoqHCnPkQBG1GMOYpUuY=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceRepoVerificationError",
+        "message": "invalid record cid: BAFYREIFV3WB5AQAGIR2GLXBYES44JZZ5O2WVGLKDETETRMKJ7G2IWYKPHY"
+      }
+    },
+    {
+      "name": "mac-over-base58btc-cid",
+      "requestUri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+      "record": {
+        "uri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+        "cid": "bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy",
+        "value": {
+          "$type": "network.atmail.delivery",
+          "version": 1,
+          "envelope": {
+            "$type": "network.atmail.envelope",
+            "contents": {
+              "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+              "sender": "did:example:alice",
+              "to": [
+                "did:example:bob"
+              ],
+              "cc": [],
+              "subject": "Meeting notes",
+              "files": [
+                {
+                  "attachment": 0,
+                  "name": "notes.txt"
+                }
+              ],
+              "createdAt": "2026-11-28T18:00:00.000Z",
+              "body": {
+                "$type": "network.atmail.markdown",
+                "text": "Here are the **notes**."
+              }
+            },
+            "attachments": [
+              {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                },
+                "mimeType": "text/plain",
+                "size": 21
+              }
+            ]
+          },
+          "envelopeCid": {
+            "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+          },
+          "createdAt": "2026-11-28T18:00:00.000Z"
+        }
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-record": "uri=\"at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1\", cid=\"zdpuAxfNBefpooeDgbv8cEvczV2TcAQgmcJQQ7RGkphkFzGTP\"",
+        "signature-input": "mac=(\"atproto-space-record\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-record\"",
+        "signature": "mac=:X85Nu1Tiy1zSStsOsGxNvhadpHuXqZWI0U/qUDioqoA=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "record does not match its MAC"
+      }
+    },
+    {
+      "name": "cid-header-token",
+      "requestUri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+      "record": {
+        "uri": "at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1",
+        "cid": "bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy",
+        "value": {
+          "$type": "network.atmail.delivery",
+          "version": 1,
+          "envelope": {
+            "$type": "network.atmail.envelope",
+            "contents": {
+              "messageId": "e44c7a2c-6395-4556-bbc6-a93ceb6eb35d",
+              "sender": "did:example:alice",
+              "to": [
+                "did:example:bob"
+              ],
+              "cc": [],
+              "subject": "Meeting notes",
+              "files": [
+                {
+                  "attachment": 0,
+                  "name": "notes.txt"
+                }
+              ],
+              "createdAt": "2026-11-28T18:00:00.000Z",
+              "body": {
+                "$type": "network.atmail.markdown",
+                "text": "Here are the **notes**."
+              }
+            },
+            "attachments": [
+              {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreifq3zlstga44k3fzyxv547qwtmcfxlccs3c5a7vv4pxa5chsbnyqm"
+                },
+                "mimeType": "text/plain",
+                "size": 21
+              }
+            ]
+          },
+          "envelopeCid": {
+            "$link": "bafyreig5rlfmhcyro2th2q52mmcbbim6xb4p75jtssxmmbnk3pv5gm3ixy"
+          },
+          "createdAt": "2026-11-28T18:00:00.000Z"
+        }
+      },
+      "keyShare": "did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX",
+      "sharedSecret": "a9c8bf1673cfdb29d84ad46df9873c85440968c100652d9611ff3690dcac5cf0",
+      "headers": {
+        "atproto-space-record": "uri=\"at:space/did:example:bob/network.atmail.mailbox/incoming/did:example:alice/network.atmail.delivery/210f69f28ca35e610f700e1d131a07d66596a3edb34b19ce93f69e4310433be1\", cid=bafyreifv3wb5aqagir2glxbyes44jzz5o2wvglkdetetrmkj7g2iwykphy",
+        "signature-input": "mac=(\"atproto-space-record\";sf);keyid=\"did:key:zDnaeuQmLtuic1phMuKDnpVRcUgfFBfRqWRf3eusmNwhE66WX\";tag=\"atproto-space-record\"",
+        "signature": "mac=:uBblqYEA+LNDw7YGMlFKPn6YeDRbgxdR2V83TgCg1qU=:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceMacError",
+        "message": "record does not match its MAC"
+      }
+    }
+  ]
+}

@@ -1,2 +1,10 @@
 node_modules/
 coverage/
+
+# Go binary. Named for the project, so update alongside Makefile BIN.
+/atmaild
+
+# Go build and test output.
+*.test
+/coverage.out
+/coverage.html
