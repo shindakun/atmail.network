@@ -135,6 +135,9 @@ func (id *Identity) PDS() (string, error) {
 	return s.URL, nil
 }
 
+// AlsoKnownAs returns the document's alsoKnownAs URIs.
+func (id *Identity) AlsoKnownAs() []string { return id.doc.AlsoKnownAs }
+
 // KEMKey returns the account's #atproto_kem key as a P-256 did:key. indigo
 // has already dropped keys whose controller is not the DID.
 func (id *Identity) KEMKey() (string, error) {

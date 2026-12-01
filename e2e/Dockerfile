@@ -9,9 +9,11 @@ COPY atmail atmail
 COPY internal internal
 COPY lexicons lexicons
 RUN CGO_ENABLED=0 go build -trimpath -o /out/atmail-e2eread ./atmail/internal/tools/e2eread
+RUN CGO_ENABLED=0 go build -trimpath -o /out/atmail-e2email ./atmail/internal/tools/e2email
 
 FROM ${SPACES_IMAGE}
 COPY --from=go-tools /out/atmail-e2eread /usr/local/bin/atmail-e2eread
+COPY --from=go-tools /out/atmail-e2email /usr/local/bin/atmail-e2email
 WORKDIR /harness
 COPY sdks/ts/package*.json sdks/ts/
 RUN npm ci --prefix sdks/ts --ignore-scripts --legacy-peer-deps

@@ -80,7 +80,7 @@ repo root. The `go` directive is 1.27, the minimum indigo requires.
 
 | Path | Visibility | Contents |
 | --- | --- | --- |
-| `atmail` | Public | `Client`, `Session`, send, reply, resume, sync, watch, list, get, drafts, labels, errors. |
+| `atmail` | Public | `Client`, `Session`, send, reply, resume, sync, watch, list, get, drafts, labels, errors. M2 built send, resume, and receive. |
 | `atmail/lexicon` | Public | Embedded Lexicons. Record types for every `network.atmail` document. Lexicon validation. |
 | `atmail/encoding` | Public | DRISL-CBOR encode, record CID, blob CID, mail key, encoded size. |
 | `atmail/validate` | Public | Atmail rules from spec §5. Diagnostic codes match `conformance/lib/protocol.mjs`. |
@@ -88,7 +88,8 @@ repo root. The `go` directive is 1.27, the minimum indigo requires.
 | `atmail/internal/spaces` | Private | The read client: XRPC calls, grants, limits, `listRepoOps` sync. Subpackages `kem`, `mac`, `sig`, `httpsig`, `token`, `lthash`, `repo`, `star`, `lexcbor`, `verify` port `@atproto/space`. |
 | `atmail/internal/sf` | Private | RFC 9651 structured fields, as the `structured-headers` npm package parses and serializes them. |
 | `atmail/internal/safehttp` | Private | The HTTP client for destinations other parties choose: private addresses refused after DNS, no redirects, no proxy. |
-| `atmail/internal/tools` | Private | Test tools. `e2eread` reads a record for the e2e suite. |
+| `atmail/internal/pwsession` | Private | A password `Session` for tests and the e2e tools. |
+| `atmail/internal/tools` | Private | e2e tools: `e2eread` reads a record; `e2email` sends and receives. |
 | `atmail/internal/store` | Private | Store plans, retention markers, publication records, listings. |
 | `cmd/atmaild` | Binary | Flags, config, HTTP listener, signal handling. |
 | `internal/server` | Private | HTTP handlers, JSON types, host and origin checks, job table. |
@@ -408,7 +409,7 @@ a bug in one of them or in the spec.
 | M5 | Drafts, labels, and attachments in the API and UI. | Create and list through the UI. |
 | M6 | CAS-gated actions and the transaction harness. | `transactions.json` and `lifecycles.json` pass. Blocked on upstream. |
 
-M0 is built ([0002](0002-m0-plan.md)). M1 is built ([0003](0003-m1-plan.md)).
+M0 is built ([0002](0002-m0-plan.md)). M1 is built ([0003](0003-m1-plan.md)). M2 is built ([0004](0004-m2-plan.md)).
 
 ## 15 Gaps
 
