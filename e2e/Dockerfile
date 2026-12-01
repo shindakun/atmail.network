@@ -1,5 +1,17 @@
 ARG SPACES_IMAGE=atmail-spaces-build:355b73380411
+
+# The Go read client's e2e tool (docs/0003-m1-plan.md §6.4).
+FROM docker.io/library/golang:1.27-alpine AS go-tools
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY atmail atmail
+COPY internal internal
+COPY lexicons lexicons
+RUN CGO_ENABLED=0 go build -trimpath -o /out/atmail-e2eread ./atmail/internal/tools/e2eread
+
 FROM ${SPACES_IMAGE}
+COPY --from=go-tools /out/atmail-e2eread /usr/local/bin/atmail-e2eread
 WORKDIR /harness
 COPY sdks/ts/package*.json sdks/ts/
 RUN npm ci --prefix sdks/ts --ignore-scripts --legacy-peer-deps

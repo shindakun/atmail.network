@@ -223,8 +223,15 @@ export class Actor {
     return result.space
   }
 
-  async authorize(space: SpaceRefString, notify?: string) {
-    const key = await P256Keypair.create()
+  async authorize(
+    space: SpaceRefString,
+    notify?: string,
+    options: { exportable?: boolean } = {},
+  ) {
+    // An exportable key lets the Go reader sign with the same credential.
+    const key = await P256Keypair.create({
+      exportable: options.exportable ?? false,
+    })
     const delegation = await this.call<{ token: string }>(
       'com.atproto.space.getDelegationToken',
       { space },
