@@ -4,6 +4,7 @@ package auth
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -70,5 +71,21 @@ func (s *Session) Do(req *http.Request) (*http.Response, error) {
 			out.Header[k] = v
 		}
 	}
-	return s.s.DoWithAuth(s.http, out, nsid)
+	resp, err := s.s.DoWithAuth(s.http, out, nsid)
+	if err != nil {
+		// indigo reports a refused refresh only in the error text.
+		if strings.Contains(err.Error(), "invalid_grant") {
+			return nil, fmt.Errorf("%w: %w", ErrSignedOut, err)
+		}
+		return nil, err
+	}
+	if resp.StatusCode == http.StatusUnauthorized {
+		_ = resp.Body.Close()
+		return nil, fmt.Errorf("%w: %s returned 401", ErrSignedOut, nsid)
+	}
+	return resp, nil
 }
+
+// ErrSignedOut reports a session the PDS no longer accepts. The user must
+// sign in again.
+var ErrSignedOut = errors.New("auth: signed out")

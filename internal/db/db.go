@@ -51,17 +51,75 @@ func (d *DB) Close() error { return d.sql.Close() }
 type Account struct {
 	ID      string
 	DID     syntax.DID
-	Mailbox syntax.SpaceRef
-	Store   syntax.SpaceRef
+	Mailbox syntax.SpaceRef // empty until an OAuth account finishes setup
+	Store   syntax.SpaceRef // empty until an OAuth account finishes setup
+	Handle  string
+	Mode    string // AccountDev or AccountOAuth; PutAccount writes AccountDev when empty
+	Status  string // AccountActive, AccountSignedOut, or AccountMailboxDeleted
 }
 
-// PutAccount records an account, or updates its spaces.
+// Account modes and statuses.
+const (
+	AccountDev            = "dev"
+	AccountOAuth          = "oauth"
+	AccountActive         = "active"
+	AccountSignedOut      = "signed_out"
+	AccountMailboxDeleted = "mailbox_deleted"
+)
+
+// PutAccount records an account, or updates it by ID.
 func (d *DB) PutAccount(ctx context.Context, a Account) error {
+	if a.Mode == "" {
+		a.Mode = AccountDev
+	}
+	if a.Status == "" {
+		a.Status = AccountActive
+	}
 	_, err := d.sql.ExecContext(ctx, `
-		INSERT INTO accounts (id, did, mailbox, store, created_at) VALUES (?, ?, ?, ?, ?)
-		ON CONFLICT (id) DO UPDATE SET did = excluded.did, mailbox = excluded.mailbox, store = excluded.store`,
-		a.ID, a.DID.String(), a.Mailbox.String(), a.Store.String(), d.now().Unix())
+		INSERT INTO accounts (id, did, mailbox, store, handle, mode, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+		ON CONFLICT (id) DO UPDATE SET did = excluded.did, mailbox = excluded.mailbox, store = excluded.store,
+			handle = excluded.handle, mode = excluded.mode, status = excluded.status`,
+		a.ID, a.DID.String(), a.Mailbox.String(), a.Store.String(), a.Handle, a.Mode, a.Status, d.now().Unix())
 	return err
+}
+
+const accountColumns = `id, did, mailbox, store, handle, mode, status`
+
+func scanAccount(row interface{ Scan(...any) error }) (*Account, error) {
+	var a Account
+	var did, mailbox, store string
+	if err := row.Scan(&a.ID, &did, &mailbox, &store, &a.Handle, &a.Mode, &a.Status); err != nil {
+		return nil, err
+	}
+	a.DID, a.Mailbox, a.Store = syntax.DID(did), syntax.SpaceRef(mailbox), syntax.SpaceRef(store)
+	return &a, nil
+}
+
+// AccountByDID returns the account for did, or nil.
+func (d *DB) AccountByDID(ctx context.Context, did syntax.DID) (*Account, error) {
+	a, err := scanAccount(d.sql.QueryRowContext(ctx, `SELECT `+accountColumns+` FROM accounts WHERE did = ?`, did.String()))
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, nil
+	}
+	return a, err
+}
+
+// Accounts returns the accounts in mode with status, ordered by ID.
+func (d *DB) Accounts(ctx context.Context, mode, status string) ([]Account, error) {
+	rows, err := d.sql.QueryContext(ctx, `SELECT `+accountColumns+` FROM accounts WHERE mode = ? AND status = ? ORDER BY id`, mode, status)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = rows.Close() }()
+	var out []Account
+	for rows.Next() {
+		a, err := scanAccount(rows)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, *a)
+	}
+	return out, rows.Err()
 }
 
 // ---- Senders ----

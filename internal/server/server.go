@@ -6,6 +6,7 @@ package server
 import (
 	"context"
 	"database/sql"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -44,6 +45,30 @@ type Account struct {
 	Name string `json:"name"`
 	DID  string `json:"did"`
 	PDS  string `json:"pds"`
+	// Handle and Setup appear in OAuth mode. Setup is true until the
+	// account has a mailbox, a store, and a declaration.
+	Handle string `json:"handle,omitempty"`
+	Setup  bool   `json:"setup,omitempty"`
+}
+
+// Authenticator signs users in. Config.Auth set means OAuth mode
+// (docs/0008-m4-plan.md §4.4). Secrets are browser session cookies.
+type Authenticator interface {
+	// Start returns the authorization URL for a handle, DID, or PDS URL.
+	Start(ctx context.Context, identifier string) (string, error)
+	// Finish completes a callback and returns a new browser session.
+	Finish(ctx context.Context, query url.Values) (secret []byte, err error)
+	// Profile returns the profile of a browser session, or nil.
+	Profile(ctx context.Context, secret []byte) (*Profile, error)
+	// Logout ends the browser session and its OAuth session.
+	Logout(ctx context.Context, secret []byte) error
+	// Setup creates what p's account is missing and returns the new profile.
+	Setup(ctx context.Context, p *Profile) (*Profile, error)
+	// Resolve turns a handle or DID into a verified DID.
+	Resolve(ctx context.Context, identifier string) (syntax.DID, error)
+	// ClientMetadata and JWKS return nil for a loopback client.
+	ClientMetadata() any
+	JWKS() any
 }
 
 // Profile is one operated account.
@@ -70,6 +95,8 @@ type Config struct {
 	DB *db.DB
 	// Logger receives operational logs. They carry no mail content.
 	Logger *slog.Logger
+	// Auth, when set, runs OAuth mode.
+	Auth Authenticator
 	// LogErrors adds error text to logs. Error text can name Bcc
 	// recipients, so only test networks set it (design §9.3).
 	LogErrors bool
@@ -107,11 +134,14 @@ func New(cfg Config, instance string) *Server {
 	if cfg.Logger == nil {
 		cfg.Logger = slog.New(slog.NewTextHandler(io.Discard, nil))
 	}
-	port := cfg.Origin.Port()
-	hosts := map[string]bool{"127.0.0.1:" + port: true, "localhost:" + port: true}
+	hosts := map[string]bool{cfg.Origin.Host: true}
+	if cfg.Origin.Scheme == "http" {
+		port := cfg.Origin.Port()
+		hosts = map[string]bool{"127.0.0.1:" + port: true, "localhost:" + port: true}
+	}
 	origins := map[string]bool{}
 	for h := range hosts {
-		origins["http://"+h] = true
+		origins[cfg.Origin.Scheme+"://"+h] = true
 	}
 	return &Server{cfg: cfg, instance: instance, allowedHosts: hosts, allowedOrigins: origins}
 }
@@ -143,7 +173,7 @@ func (e *httpError) Error() string { return e.msg }
 
 func fail(status int, msg string) error { return &httpError{status: status, msg: msg} }
 
-var routeRE = regexp.MustCompile(`^/api/accounts/([a-z0-9-]+)/(mail|sync|send|sends)(?:/([0-9a-f-]{36})(/resume)?)?$`)
+var routeRE = regexp.MustCompile(`^/api/accounts/([a-z0-9-]+)/(mail|sync|send|sends|setup)(?:/([0-9a-f-]{36})(/resume)?)?$`)
 
 var assets = map[string][2]string{
 	"/":           {"index.html", "text/html; charset=utf-8"},
@@ -215,14 +245,29 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) error {
 		_, _ = w.Write(body)
 		return nil
 	}
+	if s.cfg.Auth != nil {
+		if done, err := s.authRoute(w, r); done || err != nil {
+			return err
+		}
+	}
 	if r.Method == http.MethodGet && r.URL.Path == "/api/bootstrap" {
 		accounts := []Account{}
-		if ready {
+		if ready && s.cfg.Auth == nil {
 			for _, p := range profiles {
 				accounts = append(accounts, p.Account)
 			}
 		}
-		out := map[string]any{"instance": s.instance, "ready": ready, "accounts": accounts}
+		out := map[string]any{"instance": s.instance, "ready": ready, "accounts": accounts, "auth": "dev"}
+		if s.cfg.Auth != nil {
+			out["auth"] = "oauth"
+			p, err := s.sessionProfile(r)
+			if err != nil {
+				return err
+			}
+			if p != nil {
+				out["accounts"] = []Account{p.Account}
+			}
+		}
 		if failure != "" {
 			out["error"] = failure
 		}
@@ -240,11 +285,29 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) error {
 		return fail(http.StatusNotFound, "Not found")
 	}
 	account, action, jobID, resume := m[1], m[2], m[3], m[4] != ""
-	p := s.profile(account)
-	if p == nil {
-		return fail(http.StatusNotFound, "Account not found")
+	p, err := s.accountProfile(r, account)
+	if err != nil {
+		return err
 	}
 	ctx := r.Context()
+	if action == "setup" {
+		if r.Method != http.MethodPost || jobID != "" || s.cfg.Auth == nil {
+			return fail(http.StatusMethodNotAllowed, "Method not allowed")
+		}
+		if _, err := readBody(r); err != nil {
+			return err
+		}
+		if p.Account.Setup {
+			if p, err = s.cfg.Auth.Setup(ctx, p); err != nil {
+				return err
+			}
+		}
+		writeJSON(w, http.StatusOK, p.Account)
+		return nil
+	}
+	if p.Account.Setup {
+		return fail(http.StatusConflict, "Finish setting up your mailbox first")
+	}
 	switch {
 	case action == "mail" && r.Method == http.MethodGet && jobID == "":
 		view := r.URL.Query().Get("view")
@@ -574,9 +637,26 @@ func (s *Server) send(ctx context.Context, p *Profile, body []byte) (sendJob, er
 	if err != nil {
 		return sendJob{}, err
 	}
-	for _, id := range in.To {
-		if id == p.Account.ID || s.profile(id) == nil {
-			return sendJob{}, fail(http.StatusBadRequest, "Choose Bob, Carol, or Alice from another account")
+	if s.cfg.Auth != nil {
+		// Fingerprint the DIDs, so a retry with the same handles is the same job.
+		for i, id := range in.To {
+			did, err := s.cfg.Auth.Resolve(ctx, id)
+			if err != nil {
+				return sendJob{}, fail(http.StatusBadRequest, "Could not find "+id)
+			}
+			if did.String() == p.Account.DID {
+				return sendJob{}, fail(http.StatusBadRequest, "Choose a recipient other than yourself")
+			}
+			in.To[i] = did.String()
+		}
+		if len(in.To) == 2 && in.To[0] == in.To[1] {
+			return sendJob{}, fail(http.StatusBadRequest, msgBadSend)
+		}
+	} else {
+		for _, id := range in.To {
+			if id == p.Account.ID || s.profile(id) == nil {
+				return sendJob{}, fail(http.StatusBadRequest, "Choose Bob, Carol, or Alice from another account")
+			}
 		}
 	}
 	fp := fingerprint(in)
@@ -696,7 +776,11 @@ func (s *Server) run(p *Profile, req *db.SendRequest, in *sendInput) {
 		default:
 			to := make([]string, len(in.To))
 			for i, id := range in.To {
-				to[i] = s.profile(id).Account.DID
+				if s.cfg.Auth != nil {
+					to[i] = id
+				} else {
+					to[i] = s.profile(id).Account.DID
+				}
 			}
 			compose := atmail.ComposeInput{To: to, Subject: in.Subject, Text: in.Text}
 			if in.ReplyTo != "" {
@@ -719,4 +803,126 @@ func (s *Server) run(p *Profile, req *db.SendRequest, in *sendInput) {
 			s.cfg.Logger.Error("save send", "account", p.Account.ID, "send", req.ID, "err", fmt.Sprint(err))
 		}
 	}()
+}
+
+// ---- OAuth mode ----
+
+// SessionLifetime is the browser session lifetime (docs/0008-m4-plan.md D6).
+const SessionLifetime = 30 * 24 * time.Hour
+
+func (s *Server) cookieName() string {
+	if s.cfg.Origin.Scheme == "https" {
+		return "__Host-atmaild"
+	}
+	return "atmaild"
+}
+
+func (s *Server) setCookie(w http.ResponseWriter, value string, maxAge int) {
+	http.SetCookie(w, &http.Cookie{
+		Name: s.cookieName(), Value: value, Path: "/", MaxAge: maxAge,
+		HttpOnly: true, Secure: s.cfg.Origin.Scheme == "https", SameSite: http.SameSiteLaxMode,
+	})
+}
+
+// sessionSecret returns the browser session secret, or nil.
+func (s *Server) sessionSecret(r *http.Request) []byte {
+	c, err := r.Cookie(s.cookieName())
+	if err != nil {
+		return nil
+	}
+	secret, err := base64.RawURLEncoding.DecodeString(c.Value)
+	if err != nil || len(secret) != 32 {
+		return nil
+	}
+	return secret
+}
+
+// sessionProfile returns the signed-in user's profile, or nil.
+func (s *Server) sessionProfile(r *http.Request) (*Profile, error) {
+	secret := s.sessionSecret(r)
+	if secret == nil {
+		return nil, nil
+	}
+	return s.cfg.Auth.Profile(r.Context(), secret)
+}
+
+// accountProfile returns the profile an API path names, for this request.
+func (s *Server) accountProfile(r *http.Request, account string) (*Profile, error) {
+	if s.cfg.Auth == nil {
+		if p := s.profile(account); p != nil {
+			return p, nil
+		}
+		return nil, fail(http.StatusNotFound, "Account not found")
+	}
+	p, err := s.sessionProfile(r)
+	if err != nil {
+		return nil, err
+	}
+	if p == nil {
+		return nil, fail(http.StatusUnauthorized, "Sign in to continue")
+	}
+	if p.Account.ID != account {
+		return nil, fail(http.StatusNotFound, "Account not found")
+	}
+	return p, nil
+}
+
+// authRoute serves the sign-in routes. done reports a handled request.
+func (s *Server) authRoute(w http.ResponseWriter, r *http.Request) (done bool, err error) {
+	ctx := r.Context()
+	switch {
+	case r.Method == http.MethodGet && r.URL.Path == "/oauth/client-metadata.json":
+		if m := s.cfg.Auth.ClientMetadata(); m != nil {
+			writeJSON(w, http.StatusOK, m)
+			return true, nil
+		}
+		return true, fail(http.StatusNotFound, "Not found")
+	case r.Method == http.MethodGet && r.URL.Path == "/oauth/jwks.json":
+		if k := s.cfg.Auth.JWKS(); k != nil {
+			writeJSON(w, http.StatusOK, k)
+			return true, nil
+		}
+		return true, fail(http.StatusNotFound, "Not found")
+	case r.Method == http.MethodPost && r.URL.Path == "/auth/login":
+		body, err := readBody(r)
+		if err != nil {
+			return true, err
+		}
+		var in struct {
+			Identifier string `json:"identifier"`
+		}
+		if json.Unmarshal(body, &in) != nil || strings.TrimSpace(in.Identifier) == "" || len(in.Identifier) > 2048 {
+			return true, fail(http.StatusBadRequest, "Enter your handle")
+		}
+		u, err := s.cfg.Auth.Start(ctx, in.Identifier)
+		if err != nil {
+			s.cfg.Logger.Warn("sign-in start failed", s.errAttrs(err)...)
+			return true, fail(http.StatusBadRequest, "Could not start sign-in for that account")
+		}
+		writeJSON(w, http.StatusOK, map[string]string{"url": u})
+		return true, nil
+	case r.Method == http.MethodGet && r.URL.Path == "/auth/callback":
+		secret, err := s.cfg.Auth.Finish(ctx, r.URL.Query())
+		if err != nil {
+			s.cfg.Logger.Warn("sign-in callback failed", s.errAttrs(err)...)
+			http.Redirect(w, r, "/?signin=failed", http.StatusSeeOther)
+			return true, nil
+		}
+		s.setCookie(w, base64.RawURLEncoding.EncodeToString(secret), int(SessionLifetime/time.Second))
+		http.Redirect(w, r, "/", http.StatusSeeOther)
+		return true, nil
+	case r.Method == http.MethodPost && r.URL.Path == "/auth/logout":
+		if _, err := readBody(r); err != nil {
+			return true, err
+		}
+		if secret := s.sessionSecret(r); secret != nil {
+			if err := s.cfg.Auth.Logout(ctx, secret); err != nil {
+				s.cfg.Logger.Warn("logout", s.errAttrs(err)...)
+			}
+		}
+		s.setCookie(w, "", -1)
+		writeJSON(w, http.StatusOK, map[string]any{})
+		return true, nil
+	}
+	return false, nil
 }

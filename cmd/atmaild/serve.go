@@ -15,6 +15,10 @@ import (
 	"sync"
 	"time"
 
+	"github.com/bluesky-social/indigo/atproto/identity"
+
+	"github.com/shindakun/atmail.network/internal/auth"
+
 	"github.com/bluesky-social/indigo/atproto/syntax"
 
 	"github.com/shindakun/atmail.network/atmail"
@@ -51,15 +55,17 @@ func serve(ctx context.Context, args []string) error {
 	allowPrivate := fs.Bool("allow-private", false, "allow private network addresses (test networks only)")
 	poll := fs.Duration("poll", 30*time.Second, "mailbox poll interval; 0 disables polling")
 	logErrors := fs.Bool("log-errors", false, "log error text, which can name Bcc recipients (test networks only)")
+	keyFile := fs.String("key-file", "", "session key file for OAuth mode (atmaild keygen)")
+	clientKey := fs.String("client-key", "", "OAuth client key file, for an https origin (atmaild keygen)")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
-	if *devAccounts == "" {
-		return errors.New("serve needs -dev-accounts until login arrives (M4)")
-	}
 	originURL, err := url.Parse(*origin)
-	if err != nil || originURL.Port() == "" {
-		return fmt.Errorf("-origin must be a URL with a port: %q", *origin)
+	if err != nil || (originURL.Scheme == "http" && originURL.Port() == "") || (originURL.Scheme != "http" && originURL.Scheme != "https") {
+		return fmt.Errorf("-origin must be https://host or http://127.0.0.1:port: %q", *origin)
+	}
+	if *devAccounts == "" && *keyFile == "" {
+		return errors.New("serve needs -dev-accounts, or -key-file for OAuth mode")
 	}
 	log := slog.New(slog.NewTextHandler(os.Stderr, nil))
 
@@ -67,21 +73,30 @@ func serve(ctx context.Context, args []string) error {
 	if err != nil {
 		return err
 	}
-	raw, err := os.ReadFile(*devAccounts)
-	if err != nil {
-		return err
-	}
-	var accounts []devAccount
-	if err := json.Unmarshal(raw, &accounts); err != nil {
-		return fmt.Errorf("%s: %w", *devAccounts, err)
-	}
 	database, err := db.Open(ctx, *dbPath)
 	if err != nil {
 		return err
 	}
 	defer func() { _ = database.Close() }()
 
-	srv := server.New(server.Config{Origin: originURL, UI: *ui, DB: database, Logger: log, LogErrors: *logErrors}, instanceID())
+	cfg := server.Config{Origin: originURL, UI: *ui, DB: database, Logger: log, LogErrors: *logErrors}
+	var accounts []devAccount
+	var oauthMode *oauthAuth
+	if *devAccounts != "" {
+		raw, err := os.ReadFile(*devAccounts)
+		if err != nil {
+			return err
+		}
+		if err := json.Unmarshal(raw, &accounts); err != nil {
+			return fmt.Errorf("%s: %w", *devAccounts, err)
+		}
+	} else {
+		if oauthMode, err = newOAuthMode(originURL, *keyFile, *clientKey, database, net, log); err != nil {
+			return err
+		}
+		cfg.Auth = oauthMode
+	}
+	srv := server.New(cfg, instanceID())
 	httpServer := &http.Server{
 		Addr: *addr, Handler: srv,
 		ReadHeaderTimeout: 10 * time.Second, ReadTimeout: 30 * time.Second, WriteTimeout: 60 * time.Second,
@@ -90,8 +105,14 @@ func serve(ctx context.Context, args []string) error {
 	go func() { serveErr <- httpServer.ListenAndServe() }()
 	log.Info("listening", "addr", *addr, "origin", originURL.String())
 
-	profiles, err := start(ctx, accounts, net, database, log)
-	if err != nil {
+	if oauthMode != nil {
+		srv.SetReady(nil)
+		log.Info("ready", "mode", "oauth")
+		go expire(ctx, database, log)
+		if *poll > 0 {
+			go pollAll(ctx, srv, oauthMode.Active, *poll, log)
+		}
+	} else if profiles, err := start(ctx, accounts, net, database, log); err != nil {
 		srv.SetFailed("The temporary workspace could not start. Check the atmaild logs.")
 		log.Error("startup failed", "err", err)
 	} else {
@@ -99,7 +120,7 @@ func serve(ctx context.Context, args []string) error {
 		log.Info("ready", "accounts", len(profiles))
 		go expire(ctx, database, log)
 		if *poll > 0 {
-			go pollAll(ctx, srv, profiles, *poll, log)
+			go pollAll(ctx, srv, func(context.Context) []*server.Profile { return profiles }, *poll, log)
 		}
 	}
 
@@ -206,14 +227,18 @@ func (k knownOnSend) Reply(ctx context.Context, key string, in atmail.ComposeInp
 
 // pollAll syncs every mailbox on an interval. The UI's sync requests share a
 // pass in progress.
-func pollAll(ctx context.Context, srv *server.Server, profiles []*server.Profile, every time.Duration, log *slog.Logger) {
+func pollAll(ctx context.Context, srv *server.Server, profiles func(context.Context) []*server.Profile, every time.Duration, log *slog.Logger) {
 	t := time.NewTicker(every)
 	defer t.Stop()
+	// At most pollConcurrency accounts sync at a time (D6).
+	slots := make(chan struct{}, pollConcurrency)
 	for {
 		var wg sync.WaitGroup
-		for _, p := range profiles {
+		for _, p := range profiles(ctx) {
 			wg.Add(1)
+			slots <- struct{}{}
 			go func() {
+				defer func() { <-slots }()
 				defer wg.Done()
 				if err := srv.Sync(ctx, p); err != nil && ctx.Err() == nil {
 					log.Warn("poll", srv.LogAttrs(err, "account", p.Account.ID)...)
@@ -271,4 +296,28 @@ func networkConfig(caFile string, allowPrivate bool) (atmail.NetworkConfig, erro
 		return net, fmt.Errorf("%s holds no certificates", caFile)
 	}
 	return net, nil
+}
+
+// pollConcurrency is how many accounts sync at a time (docs/0008-m4-plan.md D6).
+const pollConcurrency = 8
+
+// newOAuthMode loads the keys and builds the OAuth authenticator.
+func newOAuthMode(origin *url.URL, keyFile, clientKeyFile string, database *db.DB, net atmail.NetworkConfig, log *slog.Logger) (*oauthAuth, error) {
+	seal, err := auth.LoadKey(keyFile)
+	if err != nil {
+		return nil, err
+	}
+	httpClient := safehttp.NewClient(safehttp.Config{AllowPrivate: net.AllowPrivate, RootCAs: net.RootCAs})
+	dir := &identity.BaseDirectory{HTTPClient: *httpClient, PLCURL: identity.DefaultPLCURL}
+	cfg := auth.LoginConfig{Origin: origin, Store: auth.NewStore(database, seal), HTTP: httpClient, Directory: dir}
+	if clientKeyFile != "" {
+		if cfg.ClientKey, err = auth.LoadClientKey(clientKeyFile); err != nil {
+			return nil, err
+		}
+	}
+	login, err := auth.NewLogin(cfg)
+	if err != nil {
+		return nil, err
+	}
+	return newOAuthAuth(login, database, dir, net, log), nil
 }

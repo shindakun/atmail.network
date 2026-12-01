@@ -8,6 +8,9 @@
 //
 // It prints {"scopes", "steps": [{"step", "ok", "error"}], "deliveries"}
 // and exits 0 when every step passes, else 1.
+//
+// With "authorizeURL" set, it only signs in and consents on that page, and
+// prints {"query": "<callback query>"}, for atmaild's own sign-in.
 package main
 
 import (
@@ -40,6 +43,7 @@ type request struct {
 	AllowPrivate bool     `json:"allowPrivate"`
 	To           string   `json:"to"`
 	Scopes       []string `json:"scopes"`
+	AuthorizeURL string   `json:"authorizeURL"`
 }
 
 type step struct {
@@ -86,6 +90,14 @@ func run(in io.Reader) (map[string]any, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 	defer cancel()
 	client := safehttp.NewClient(safehttp.Config{AllowPrivate: net.AllowPrivate, RootCAs: net.RootCAs})
+	if req.AuthorizeURL != "" {
+		q, err := oauthtest.Approve(ctx, client, req.AuthorizeURL, req.Identifier, req.Password)
+		if err != nil {
+			return res, err
+		}
+		res["query"] = q.Encode()
+		return res, nil
+	}
 
 	scopes := req.Scopes
 	if len(scopes) == 0 {

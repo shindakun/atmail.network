@@ -44,6 +44,8 @@ func run() error {
 		return serve(ctx, args[1:])
 	case "lexicons":
 		return lexiconsCmd(ctx, args[1:])
+	case "keygen":
+		return keygen(args[1:])
 	default:
 		usage()
 		return fmt.Errorf("unknown command %q", cmd)
@@ -57,6 +59,7 @@ Usage:
   atmaild <command> [flags]
 
 Commands:
+  keygen   Create the session key and OAuth client key files (atmaild keygen -h)
   lexicons Publish or check the Atmail Lexicons (atmaild lexicons)
   serve    Serve the API and UI, and poll mailboxes (atmaild serve -h)
   version  Print the version and exit
