@@ -42,6 +42,10 @@
     "MD060": false
   },
 
+  // Skip git-ignored files, such as the upstream checkout the e2e suite caches
+  // under e2e/.cache. They are not project docs.
+  "gitignore": true,
+
   "ignores": [
     "**/node_modules/**"
   ]

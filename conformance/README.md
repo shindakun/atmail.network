@@ -22,6 +22,7 @@ the provider/client transaction and lifecycle workflows.
 | `fixtures/discovery.json` | Version selection and effective advertised limits. |
 | `fixtures/transactions.json` | Atomicity, conflict, replay, editing, and deletion vectors for a Spaces-backed harness. |
 | `fixtures/lifecycles.json` | Client/provider workflows for retention, migration, duplicate suppression, and notification recovery. |
+| `fixtures/spaces/*.json` | Spaces read-path vectors generated from `@atproto/space`: KEM, MACs, credential signatures, credentials, STAR archives, and LtHash ops. See [Spaces vectors](#spaces-vectors). |
 
 Fixture DIDs are schematic `did:example` identities. They are not resolved over
 the network. Record fixtures validate metadata; attachment-size boundary recipes
@@ -196,3 +197,21 @@ The command bundles the upstream validator sources into an ignored temporary
 cache, reads the Atmail schemas and fixtures, and removes its generated bundle.
 It changes neither source checkout. It validates draft schema compatibility;
 it does not establish availability of the future Spaces CAS API.
+
+## Spaces vectors
+
+`fixtures/spaces/` holds vectors for an implementation of the Spaces read path.
+`scripts/space-vectors.mjs` generates them from a checkout at the same pinned
+revision, with `@atproto/space` built:
+
+```sh
+npm run vectors:spaces -- /path/to/atproto            # write the files
+npm run vectors:spaces -- /path/to/atproto --check    # fail if they are stale
+npm run vectors:spaces -- /path/to/atproto --verify values.json
+```
+
+Every `expect` is the result of the upstream code: `{ok: true, ...}` or
+`{ok: false, error, message}`. Keys come from fixed labels, and P-256 signing is
+deterministic, so the files are byte-stable. `--verify` checks values from
+another implementation: credential signature headers, KEM shared secrets, and
+MAC request headers.

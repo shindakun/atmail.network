@@ -1,0 +1,89 @@
+{
+  "format": {
+    "revision": "355b73380411a24c751b9896ee9e17f5b593bca7",
+    "bytes": "Keys, secrets, and digests are lowercase hex. Archives and LtHash states are padded base64.",
+    "expect": "Each expect is the upstream result: {ok: true, ...} or {ok: false, error, message}."
+  },
+  "cases": [
+    {
+      "name": "upstream-hpke-kat",
+      "recipientPrivateKey": "62c3868357a464f8461d03aa0182c7cebcde841036aea7230ddc7339f1088346",
+      "recipientKey": "did:key:zDnaepxWioy4TQi6a94tSHKU4aqQkz6rksDiBfnuiGbwf4i5N",
+      "keyShare": "did:key:zDnaexCXCyeFWXGnCUesVu6KucACKmUDm6i3M5fghGuy1jnch",
+      "enc": "04d804370b7e24b94749eb1dc8df6d4d4a5d75f9effad01739ebcad5c54a40d57aaa8b4190fc124dbde2e4f1e1d1b012a3bc4038157dc29b55533a932306d8d38d",
+      "expect": {
+        "ok": true,
+        "sharedSecret": "2060e0558d1b34c10086bc137f849bb79ba59fcdc30544418e35c9cd301f0d0d"
+      }
+    },
+    {
+      "name": "fixed-pair-1",
+      "recipientPrivateKey": "80edc16c3c77c4a32313c129f14bc1d01c2819c7de5a8ae95e243ba39dcde14e",
+      "recipientKey": "did:key:zDnaeXj8qp6n6PYz4MGGwGvG8Ph7CYVKZyksdrEv55D8HEDzj",
+      "ephemeralPrivateKey": "c7128ed97f4110132676cfa420040a454dcfd5d8304f6a44c04b90d7732a854f",
+      "keyShare": "did:key:zDnaeftda74Nzsd5uByB7CMkz4WsFv2kJPAkAAVNPNwB6tEKQ",
+      "enc": "04e5b3f73acf15cc777d61080c506fca8f8f73dff697f3c888853ef6e4a31bec8770e3fd980c97a73e967be043dded1c75e5956c96c3ccb416136392853e8e8ce6",
+      "expect": {
+        "ok": true,
+        "sharedSecret": "b15e5dcf7a7edc76b1f0c28653fdfb48d6100d7ce9f87b72555e05356d65126c"
+      }
+    },
+    {
+      "name": "fixed-pair-2",
+      "recipientPrivateKey": "5c57fce0bb6fed7dcf28ea86823bb841458ecde94071d78f8c5e9f699b3a4672",
+      "recipientKey": "did:key:zDnaejvF3iRJLSBumdU1mBTJ57oi82G1Zm66Yziip8tTvvfLH",
+      "ephemeralPrivateKey": "dc215f531abaea535ebd64ef59a0ebb88814bf884fa5d6add1051aa7a281155c",
+      "keyShare": "did:key:zDnaec3TADfZKc2TzXLtRSVzBDzMq9foG63d1XWx5ABkBTr76",
+      "enc": "04ac87ac311f3b5a318b20d3b184b5626b8976a087c5ca480d7ccfd6c510b7acd544c81ecaa9293614cda7417a8a7c90aac03c88e8d202ecb88651935f99d69372",
+      "expect": {
+        "ok": true,
+        "sharedSecret": "90154b9cdfffff141ed743b15b5f3eb5015324666292e43ff3a95beda26cfdad"
+      }
+    },
+    {
+      "name": "fixed-pair-3",
+      "recipientPrivateKey": "6db953ba0b22e00ed6b3a7e392496385fc5223c01f078fa114c77e8f38666964",
+      "recipientKey": "did:key:zDnaeSZX7NGmxAWnFTL9NKGnLKXHtf871oHNQYz75Cp8iuR5g",
+      "ephemeralPrivateKey": "81ef25da5c0047b6552272d4f1f55ba72d74053448d0ba86adf67319b5bc05a4",
+      "keyShare": "did:key:zDnaexdGLhNt4zQrv8PcrN7K7xu3HL65W3nCyf1tqHoxQvHXw",
+      "enc": "04de5aecd8dcf334a8df518977df837c14ff575b92d1e687bdf775d34990af4adabcdba30ab95e6d966830d8b2f0b9fead8c11659fbed8a5d812ce9250363f0b23",
+      "expect": {
+        "ok": true,
+        "sharedSecret": "3684ebb6ae4b1176afe05d30d68014eb11b2d43456ee38a9ddb99dfe360e7f97"
+      }
+    },
+    {
+      "name": "key-share-secp256k1",
+      "recipientPrivateKey": "80edc16c3c77c4a32313c129f14bc1d01c2819c7de5a8ae95e243ba39dcde14e",
+      "recipientKey": "did:key:zDnaeXj8qp6n6PYz4MGGwGvG8Ph7CYVKZyksdrEv55D8HEDzj",
+      "keyShare": "did:key:zQ3shT6cnd5aCrwZEvo1j2qSczwxbJS51X54KQeXFxKZMz3vC",
+      "expect": {
+        "ok": false,
+        "error": "SpaceKemError",
+        "message": "KEM key must be a P-256 did:key"
+      }
+    },
+    {
+      "name": "key-share-not-did-key",
+      "recipientPrivateKey": "80edc16c3c77c4a32313c129f14bc1d01c2819c7de5a8ae95e243ba39dcde14e",
+      "recipientKey": "did:key:zDnaeXj8qp6n6PYz4MGGwGvG8Ph7CYVKZyksdrEv55D8HEDzj",
+      "keyShare": "did:key:nope",
+      "expect": {
+        "ok": false,
+        "error": "SpaceKemError",
+        "message": "invalid KEM key"
+      }
+    },
+    {
+      "name": "key-share-did-web",
+      "recipientPrivateKey": "80edc16c3c77c4a32313c129f14bc1d01c2819c7de5a8ae95e243ba39dcde14e",
+      "recipientKey": "did:key:zDnaeXj8qp6n6PYz4MGGwGvG8Ph7CYVKZyksdrEv55D8HEDzj",
+      "keyShare": "did:web:example.com",
+      "expect": {
+        "ok": false,
+        "error": "SpaceKemError",
+        "message": "invalid KEM key"
+      }
+    }
+  ]
+}

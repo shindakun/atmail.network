@@ -1,0 +1,286 @@
+{
+  "format": {
+    "revision": "355b73380411a24c751b9896ee9e17f5b593bca7",
+    "bytes": "Keys, secrets, and digests are lowercase hex. Archives and LtHash states are padded base64.",
+    "expect": "Each expect is the upstream result: {ok: true, ...} or {ok: false, error, message}."
+  },
+  "credentialPrivateKey": "b76c3eb5e8eca8c965d49db09e4761e91bf15bf266b75540873d343918f8992b",
+  "credentialKey": "did:key:zDnaebYovoLXbZcjPfPQpLpmss8iwNR7wwog7bkQtGS53mrtW",
+  "authorization": "Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07A",
+  "audience": "did:example:bob#atproto_pds",
+  "signatureInput": "(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\"",
+  "signatureBase": "\"authorization\": Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07A\n\"atproto-space-audience\": did:example:bob#atproto_pds\n\"@signature-params\": (\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\"",
+  "cases": [
+    {
+      "name": "valid",
+      "keyId": "did:key:zDnaebYovoLXbZcjPfPQpLpmss8iwNR7wwog7bkQtGS53mrtW",
+      "headers": {
+        "authorization": "Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07A",
+        "atproto-space-audience": "did:example:bob#atproto_pds",
+        "signature-input": "sig=(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\"",
+        "signature": "sig=:bhy5I9JFLTGihbcSxbT5qEZIaFczpgC1gvIKSrigg2dzfSytVLs6XR1wUaJc3HVkyjnvtdXADVw6yLwpe8R/0A==:"
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid-other-label",
+      "keyId": "did:key:zDnaebYovoLXbZcjPfPQpLpmss8iwNR7wwog7bkQtGS53mrtW",
+      "headers": {
+        "authorization": "Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07A",
+        "atproto-space-audience": "did:example:bob#atproto_pds",
+        "signature-input": "s1=(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\"",
+        "signature": "s1=:bhy5I9JFLTGihbcSxbT5qEZIaFczpgC1gvIKSrigg2dzfSytVLs6XR1wUaJc3HVkyjnvtdXADVw6yLwpe8R/0A==:"
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid-high-s",
+      "note": "Upstream verifies with allowMalleableSig.",
+      "keyId": "did:key:zDnaebYovoLXbZcjPfPQpLpmss8iwNR7wwog7bkQtGS53mrtW",
+      "headers": {
+        "authorization": "Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07A",
+        "atproto-space-audience": "did:example:bob#atproto_pds",
+        "signature-input": "sig=(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\"",
+        "signature": "sig=:bhy5I9JFLTGihbcSxbT5qEZIaFczpgC1gvIKSrigg2eMgtNRq0TFo+KPrl2jI4qa8q0K99FXkSi48Q6ZgJ6lgQ==:"
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid-alg-param",
+      "keyId": "did:key:zDnaebYovoLXbZcjPfPQpLpmss8iwNR7wwog7bkQtGS53mrtW",
+      "headers": {
+        "authorization": "Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07A",
+        "atproto-space-audience": "did:example:bob#atproto_pds",
+        "signature-input": "sig=(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\";alg=\"ecdsa-p256-sha256\"",
+        "signature": "sig=:26LpHSXsB8OKUF9CajdSvrwSesw++hJBRvGx6RSZF/oGBzm5XgugQooZGa+NKyRNtBBOuZpK6cntN27T5g7IOg==:"
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid-keyid-param",
+      "keyId": "did:key:zDnaebYovoLXbZcjPfPQpLpmss8iwNR7wwog7bkQtGS53mrtW",
+      "headers": {
+        "authorization": "Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07A",
+        "atproto-space-audience": "did:example:bob#atproto_pds",
+        "signature-input": "sig=(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\";keyid=\"did:key:zDnaebYovoLXbZcjPfPQpLpmss8iwNR7wwog7bkQtGS53mrtW\"",
+        "signature": "sig=:PymjDvFDtLANNAmRkMmnf0Pcuqq324kDQiDoBxZLnkUsEBKeG29LU7c+OFp8YlzTJWbZ8kgF3+3GuUUHT3HYIw==:"
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid-created-param",
+      "keyId": "did:key:zDnaebYovoLXbZcjPfPQpLpmss8iwNR7wwog7bkQtGS53mrtW",
+      "headers": {
+        "authorization": "Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07A",
+        "atproto-space-audience": "did:example:bob#atproto_pds",
+        "signature-input": "sig=(\"authorization\" \"atproto-space-audience\");created=1795000000;tag=\"atproto-space-credential\"",
+        "signature": "sig=:evxEX4b2j/oqLqU83ODM+rJAP/RN+tsdhgsfCCoiBRdtOenHYM+/bMCU/7K6t5luCrHz0DlXzMzW/U0vNpOVBQ==:"
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "other-key",
+      "keyId": "did:key:zDnaen71FBiNVeXx1mhJCTneQqCY7T7yMwzPMEJq6Nj4PSm6V",
+      "headers": {
+        "authorization": "Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07A",
+        "atproto-space-audience": "did:example:bob#atproto_pds",
+        "signature-input": "sig=(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\"",
+        "signature": "sig=:bhy5I9JFLTGihbcSxbT5qEZIaFczpgC1gvIKSrigg2dzfSytVLs6XR1wUaJc3HVkyjnvtdXADVw6yLwpe8R/0A==:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceSignatureError",
+        "message": "invalid HTTP message signature"
+      }
+    },
+    {
+      "name": "secp256k1-key",
+      "keyId": "did:key:zQ3shsEwWitrMh4xWw2mSoUdgHje9kssHwHMVcSZD5Tv1zpny",
+      "headers": {
+        "authorization": "Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07A",
+        "atproto-space-audience": "did:example:bob#atproto_pds",
+        "signature-input": "sig=(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\"",
+        "signature": "sig=:bhy5I9JFLTGihbcSxbT5qEZIaFczpgC1gvIKSrigg2dzfSytVLs6XR1wUaJc3HVkyjnvtdXADVw6yLwpe8R/0A==:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceSignatureError",
+        "message": "signature key must be a P-256 did:key"
+      }
+    },
+    {
+      "name": "signed-by-other-key",
+      "keyId": "did:key:zDnaebYovoLXbZcjPfPQpLpmss8iwNR7wwog7bkQtGS53mrtW",
+      "headers": {
+        "authorization": "Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07A",
+        "atproto-space-audience": "did:example:bob#atproto_pds",
+        "signature-input": "sig=(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\"",
+        "signature": "sig=:qAWjqpHn1jREwGFrOW89BS4q8Jsyd9AcQrpac4TLqRc8PaWe4VstqCBkt7lYkOf3R5IpU1XVFMKbfOHVkAAg6g==:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceSignatureError",
+        "message": "invalid HTTP message signature"
+      }
+    },
+    {
+      "name": "tampered-audience",
+      "keyId": "did:key:zDnaebYovoLXbZcjPfPQpLpmss8iwNR7wwog7bkQtGS53mrtW",
+      "headers": {
+        "authorization": "Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07A",
+        "atproto-space-audience": "did:example:carol#atproto_pds",
+        "signature-input": "sig=(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\"",
+        "signature": "sig=:bhy5I9JFLTGihbcSxbT5qEZIaFczpgC1gvIKSrigg2dzfSytVLs6XR1wUaJc3HVkyjnvtdXADVw6yLwpe8R/0A==:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceSignatureError",
+        "message": "invalid HTTP message signature"
+      }
+    },
+    {
+      "name": "tampered-authorization",
+      "keyId": "did:key:zDnaebYovoLXbZcjPfPQpLpmss8iwNR7wwog7bkQtGS53mrtW",
+      "headers": {
+        "authorization": "Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07Ax",
+        "atproto-space-audience": "did:example:bob#atproto_pds",
+        "signature-input": "sig=(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\"",
+        "signature": "sig=:bhy5I9JFLTGihbcSxbT5qEZIaFczpgC1gvIKSrigg2dzfSytVLs6XR1wUaJc3HVkyjnvtdXADVw6yLwpe8R/0A==:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceSignatureError",
+        "message": "invalid HTTP message signature"
+      }
+    },
+    {
+      "name": "missing-audience",
+      "keyId": "did:key:zDnaebYovoLXbZcjPfPQpLpmss8iwNR7wwog7bkQtGS53mrtW",
+      "headers": {
+        "authorization": "Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07A",
+        "signature-input": "sig=(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\"",
+        "signature": "sig=:bhy5I9JFLTGihbcSxbT5qEZIaFczpgC1gvIKSrigg2dzfSytVLs6XR1wUaJc3HVkyjnvtdXADVw6yLwpe8R/0A==:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceSignatureError",
+        "message": "missing or malformed \"atproto-space-audience\" field"
+      }
+    },
+    {
+      "name": "missing-authorization",
+      "keyId": "did:key:zDnaebYovoLXbZcjPfPQpLpmss8iwNR7wwog7bkQtGS53mrtW",
+      "headers": {
+        "atproto-space-audience": "did:example:bob#atproto_pds",
+        "signature-input": "sig=(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\"",
+        "signature": "sig=:bhy5I9JFLTGihbcSxbT5qEZIaFczpgC1gvIKSrigg2dzfSytVLs6XR1wUaJc3HVkyjnvtdXADVw6yLwpe8R/0A==:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceSignatureError",
+        "message": "missing or malformed \"authorization\" field"
+      }
+    },
+    {
+      "name": "missing-signature",
+      "keyId": "did:key:zDnaebYovoLXbZcjPfPQpLpmss8iwNR7wwog7bkQtGS53mrtW",
+      "headers": {
+        "authorization": "Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07A",
+        "atproto-space-audience": "did:example:bob#atproto_pds",
+        "signature-input": "sig=(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\""
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceSignatureError",
+        "message": "missing or malformed signature headers"
+      }
+    },
+    {
+      "name": "short-signature",
+      "keyId": "did:key:zDnaebYovoLXbZcjPfPQpLpmss8iwNR7wwog7bkQtGS53mrtW",
+      "headers": {
+        "authorization": "Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07A",
+        "atproto-space-audience": "did:example:bob#atproto_pds",
+        "signature-input": "sig=(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\"",
+        "signature": "sig=:bhy5I9JFLTGihbcSxbT5qEZIaFczpgC1gvIKSrigg2dzfSytVLs6XR1wUaJc3HVkyjnvtdXADVw6yLwpe8R/:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceSignatureError",
+        "message": "invalid HTTP message signature"
+      }
+    },
+    {
+      "name": "alg-hmac",
+      "keyId": "did:key:zDnaebYovoLXbZcjPfPQpLpmss8iwNR7wwog7bkQtGS53mrtW",
+      "headers": {
+        "authorization": "Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07A",
+        "atproto-space-audience": "did:example:bob#atproto_pds",
+        "signature-input": "sig=(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\";alg=\"hmac-sha256\"",
+        "signature": "sig=:nGpVdKVjIXAaj1ylUpuhtuw4J03FwpF7++zWty7qEcZyGZBfcaj/1bfVua5nGyaNAZlkngh9Gfv7J3NIoDcPbA==:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceSignatureError",
+        "message": "signature algorithm must be ecdsa-p256-sha256"
+      }
+    },
+    {
+      "name": "keyid-other-key",
+      "keyId": "did:key:zDnaebYovoLXbZcjPfPQpLpmss8iwNR7wwog7bkQtGS53mrtW",
+      "headers": {
+        "authorization": "Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07A",
+        "atproto-space-audience": "did:example:bob#atproto_pds",
+        "signature-input": "sig=(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\";keyid=\"did:key:zDnaen71FBiNVeXx1mhJCTneQqCY7T7yMwzPMEJq6Nj4PSm6V\"",
+        "signature": "sig=:Czn7zL4hIeosQ69q2n9TOtithPlHcFDmqaE/dmH5Vtd8P9AIe4hfaddDPN0ez52+U5y+1IGrtJTWV6vnKy8qPw==:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceSignatureError",
+        "message": "signature keyid does not match the expected key"
+      }
+    },
+    {
+      "name": "components-reordered",
+      "keyId": "did:key:zDnaebYovoLXbZcjPfPQpLpmss8iwNR7wwog7bkQtGS53mrtW",
+      "headers": {
+        "authorization": "Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07A",
+        "atproto-space-audience": "did:example:bob#atproto_pds",
+        "signature-input": "sig=(\"atproto-space-audience\" \"authorization\");tag=\"atproto-space-credential\"",
+        "signature": "sig=:DR51p44mVQYjrEsMv0cAeURCKwllRU0BX1wTpUShmTFtlMVd6U+oO50ZQNZJeC+B6CURuQjammc3w7lx0Mf1pg==:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceSignatureError",
+        "message": "signature must cover exactly (\"authorization\" \"atproto-space-audience\"), in order"
+      }
+    },
+    {
+      "name": "wrong-tag",
+      "keyId": "did:key:zDnaebYovoLXbZcjPfPQpLpmss8iwNR7wwog7bkQtGS53mrtW",
+      "headers": {
+        "authorization": "Atproto-Space-Credential eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0cHJvdG8tc3BhY2UtY3JlZGVudGlhbCtqd3QiLCJraWQiOiIjYXRwcm90byJ9.eyJpc3MiOiJkaWQ6ZXhhbXBsZTpib2IiLCJzdWIiOiJhdDpzcGFjZS9kaWQ6ZXhhbXBsZTpib2IvbmV0d29yay5hdG1haWwubWFpbGJveC9pbmNvbWluZyIsImNuZiI6eyJraWQiOiJkaWQ6a2V5OnpEbmFlYllvdm9MWGJaY2pQZlBRcExwbXNzOGl3TlI3d3dvZzdia1F0R1M1M21ydFcifSwiaWF0IjoxNzk1MDAwMDAwLCJleHAiOjE3OTUwMDA2MDAsImp0aSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIn0.6NafgJuFTHkyiglltOpFlfeJZz3SJ9hlhpKIeHpCb8Q88LLRVyn5mYgA_5hB88qxFXHqTmjAJLkaC9yupOq07A",
+        "atproto-space-audience": "did:example:bob#atproto_pds",
+        "signature-input": "sig=(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-other\"",
+        "signature": "sig=:AWfPrzcMQuf7Ti/nxuSCDJQ3/3EXPYQe08XH2SagMsdJR+VEV9Bv7PPZe1Vd3H8a41NQ7OO6dAHnxrL9ksknzw==:"
+      },
+      "expect": {
+        "ok": false,
+        "error": "SpaceSignatureError",
+        "message": "missing or malformed signature with tag \"atproto-space-credential\""
+      }
+    }
+  ]
+}
