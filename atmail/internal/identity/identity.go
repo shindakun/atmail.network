@@ -30,6 +30,8 @@ import (
 const (
 	DefaultPLCURL   = "https://plc.directory"
 	DefaultCacheTTL = 5 * time.Minute
+	// DefaultCacheSize bounds each cache.
+	DefaultCacheSize = 10_000
 	// maxResponse bounds a JSON response (design §11).
 	maxResponse = 8 << 20
 )
@@ -64,6 +66,8 @@ type Config struct {
 	PLCURL string
 	// CacheTTL is the cache lifetime. Zero means DefaultCacheTTL.
 	CacheTTL time.Duration
+	// CacheSize bounds each cache. Zero means DefaultCacheSize.
+	CacheSize int
 	// UserAgent is sent on every request when set.
 	UserAgent string
 	// Now replaces time.Now, for tests.
@@ -77,8 +81,8 @@ type Resolver struct {
 	http *http.Client
 
 	mu           sync.Mutex
-	identities   map[syntax.DID]cached[*Identity]
-	declarations map[syntax.DID]cached[*Declaration]
+	identities   *lru[syntax.DID, cached[*Identity]]
+	declarations *lru[syntax.DID, cached[*Declaration]]
 }
 
 type cached[T any] struct {
@@ -101,6 +105,9 @@ func New(cfg Config) (*Resolver, error) {
 	if cfg.Now == nil {
 		cfg.Now = time.Now
 	}
+	if cfg.CacheSize <= 0 {
+		cfg.CacheSize = DefaultCacheSize
+	}
 	return &Resolver{
 		cfg:  cfg,
 		http: cfg.HTTP,
@@ -110,8 +117,8 @@ func New(cfg Config) (*Resolver, error) {
 			SkipHandleVerification: true,
 			UserAgent:              cfg.UserAgent,
 		},
-		identities:   map[syntax.DID]cached[*Identity]{},
-		declarations: map[syntax.DID]cached[*Declaration]{},
+		identities:   newLRU[syntax.DID, cached[*Identity]](cfg.CacheSize),
+		declarations: newLRU[syntax.DID, cached[*Declaration]](cfg.CacheSize),
 	}, nil
 }
 
@@ -161,7 +168,7 @@ func (r *Resolver) Lookup(ctx context.Context, did syntax.DID) (*Identity, error
 		return nil, fmt.Errorf("identity: resolve %s: %w", did, err)
 	}
 	id := &Identity{DID: did, doc: doc}
-	r.store(func() { r.identities[did] = cached[*Identity]{value: id, at: r.cfg.Now()} })
+	r.store(func() { r.identities.put(did, cached[*Identity]{value: id, at: r.cfg.Now()}) })
 	return id, nil
 }
 
@@ -188,7 +195,7 @@ func (r *Resolver) Declaration(ctx context.Context, did syntax.DID) (*Declaratio
 	}
 	d, err := r.fetchDeclaration(ctx, did)
 	if err == nil || errors.Is(err, ErrNoDeclaration) {
-		r.store(func() { r.declarations[did] = cached[*Declaration]{value: d, err: err, at: r.cfg.Now()} })
+		r.store(func() { r.declarations.put(did, cached[*Declaration]{value: d, err: err, at: r.cfg.Now()}) })
 	}
 	return d, err
 }
@@ -198,8 +205,8 @@ func (r *Resolver) Declaration(ctx context.Context, did syntax.DID) (*Declaratio
 // failures.
 func (r *Resolver) Invalidate(did syntax.DID) {
 	r.store(func() {
-		delete(r.identities, did)
-		delete(r.declarations, did)
+		r.identities.remove(did)
+		r.declarations.remove(did)
 	})
 }
 
@@ -209,10 +216,10 @@ func (r *Resolver) store(fn func()) {
 	fn()
 }
 
-func fresh[T any](r *Resolver, m map[syntax.DID]cached[T], did syntax.DID) (cached[T], bool) {
+func fresh[T any](r *Resolver, m *lru[syntax.DID, cached[T]], did syntax.DID) (cached[T], bool) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	c, ok := m[did]
+	c, ok := m.get(did)
 	if !ok || r.cfg.Now().Sub(c.at) >= r.cfg.CacheTTL {
 		return cached[T]{}, false
 	}

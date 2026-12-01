@@ -11,6 +11,7 @@ import (
 	"github.com/bluesky-social/indigo/atproto/syntax"
 
 	"github.com/shindakun/atmail.network/atmail/internal/spaces"
+	"github.com/shindakun/atmail.network/atmail/internal/spaces/repo"
 )
 
 // writerHistory is how long a writer-set cursor stays trusted. After it, a
@@ -47,11 +48,40 @@ type MailboxProgressStore interface {
 	SaveProgress(ctx context.Context, p *MailboxProgress) error
 }
 
+// Mirror is the verified record set of one writer's repo at a revision.
+type Mirror struct {
+	Rev     syntax.TID     `json:"rev"`
+	Records []MirrorRecord `json:"records"`
+}
+
+// MirrorRecord is one record of a mirror.
+type MirrorRecord struct {
+	Collection syntax.NSID      `json:"collection"`
+	RKey       syntax.RecordKey `json:"rkey"`
+	CID        syntax.CID       `json:"cid"`
+}
+
+func mirrorOf(b spaces.Baseline) *Mirror {
+	m := &Mirror{Rev: b.Rev, Records: make([]MirrorRecord, len(b.Records))}
+	for i, r := range b.Records {
+		m.Records[i] = MirrorRecord(r)
+	}
+	return m
+}
+
+func (m *Mirror) baseline() spaces.Baseline {
+	b := spaces.Baseline{Rev: m.Rev, Records: make([]repo.Record, len(m.Records))}
+	for i, r := range m.Records {
+		b.Records[i] = repo.Record(r)
+	}
+	return b
+}
+
 // MirrorStore persists the verified records of each writer's repo, so a
 // restart can sync by ops instead of a full snapshot (gap G8).
 type MirrorStore interface {
-	LoadMirror(ctx context.Context, mailbox syntax.SpaceRef, writer syntax.DID) (*spaces.Baseline, error)
-	SaveMirror(ctx context.Context, mailbox syntax.SpaceRef, writer syntax.DID, b *spaces.Baseline) error
+	LoadMirror(ctx context.Context, mailbox syntax.SpaceRef, writer syntax.DID) (*Mirror, error)
+	SaveMirror(ctx context.Context, mailbox syntax.SpaceRef, writer syntax.DID, m *Mirror) error
 }
 
 // Admission decides which writers sync, before any request to their repos
@@ -94,11 +124,11 @@ type SyncResult struct {
 type memoryProgress struct {
 	mu       sync.Mutex
 	progress map[syntax.SpaceRef]*MailboxProgress
-	mirrors  map[string]*spaces.Baseline
+	mirrors  map[string]*Mirror
 }
 
 func newMemoryProgress() *memoryProgress {
-	return &memoryProgress{progress: map[syntax.SpaceRef]*MailboxProgress{}, mirrors: map[string]*spaces.Baseline{}}
+	return &memoryProgress{progress: map[syntax.SpaceRef]*MailboxProgress{}, mirrors: map[string]*Mirror{}}
 }
 
 func (m *memoryProgress) LoadProgress(_ context.Context, mailbox syntax.SpaceRef) (*MailboxProgress, error) {
@@ -114,13 +144,13 @@ func (m *memoryProgress) SaveProgress(_ context.Context, p *MailboxProgress) err
 	return nil
 }
 
-func (m *memoryProgress) LoadMirror(_ context.Context, mailbox syntax.SpaceRef, writer syntax.DID) (*spaces.Baseline, error) {
+func (m *memoryProgress) LoadMirror(_ context.Context, mailbox syntax.SpaceRef, writer syntax.DID) (*Mirror, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	return m.mirrors[mailbox.String()+"/"+writer.String()], nil
 }
 
-func (m *memoryProgress) SaveMirror(_ context.Context, mailbox syntax.SpaceRef, writer syntax.DID, b *spaces.Baseline) error {
+func (m *memoryProgress) SaveMirror(_ context.Context, mailbox syntax.SpaceRef, writer syntax.DID, b *Mirror) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	m.mirrors[mailbox.String()+"/"+writer.String()] = b
@@ -284,7 +314,7 @@ func (c *Client) syncRepo(ctx context.Context, w spaces.Writer, since syntax.TID
 			return "", err
 		}
 		if base != nil && base.Rev == since {
-			delta, err := c.ad.repoDelta(ctx, box, w.Repo, *base)
+			delta, err := c.ad.repoDelta(ctx, box, w.Repo, base.baseline())
 			switch {
 			case err == nil:
 				for _, ch := range delta.Changes {
@@ -295,7 +325,7 @@ func (c *Client) syncRepo(ctx context.Context, w spaces.Writer, since syntax.TID
 				if delta.Commit.Rev < w.RepoRev {
 					return "", &Error{Code: CodeRepoBehindAnnouncement}
 				}
-				if err := c.cfg.Mirrors.SaveMirror(ctx, box, w.Repo, &delta.Baseline); err != nil {
+				if err := c.cfg.Mirrors.SaveMirror(ctx, box, w.Repo, mirrorOf(delta.Baseline)); err != nil {
 					return "", err
 				}
 				return delta.Commit.Rev, nil
@@ -328,8 +358,7 @@ func (c *Client) syncRepo(ctx context.Context, w spaces.Writer, since syntax.TID
 			return "", err
 		}
 	}
-	base := snap.Baseline()
-	if err := c.cfg.Mirrors.SaveMirror(ctx, box, w.Repo, &base); err != nil {
+	if err := c.cfg.Mirrors.SaveMirror(ctx, box, w.Repo, mirrorOf(snap.Baseline())); err != nil {
 		return "", err
 	}
 	return snap.Commit.Rev, nil

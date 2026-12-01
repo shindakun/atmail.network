@@ -439,7 +439,7 @@ M0 is built ([0002](0002-m0-plan.md)). M1 is built ([0003](0003-m1-plan.md)). M2
 | G21 | indigo `dasl/star` does not reject non-minimal varints or non-canonical meta. Upstream STAR does. | indigo `dasl/star` | Closed in M1. `atmail/internal/spaces/star`. See [0003](0003-m1-plan.md). |
 | G22 | indigo `atdata.UnmarshalCBOR` rejects record values that upstream accepts: floats, and other forms strict `cborg` allows. A repo host hashes raw bytes, so a reader built on it would refuse valid repos. | indigo `atproto/atdata` | Closed in M1. `atmail/internal/spaces/lexcbor` checks values by upstream's rules; `star.json` holds 26 cases. |
 | G23 | indigo `Identity.PDSEndpoint` checks neither the service type nor the URL scheme. The SDK requires `AtprotoPersonalDataServer` and `https`. | indigo `atproto/identity` | Closed in M1. `identity.Identity.PDS` checks both. |
-| G24 | The identity and declaration caches never evict. Many sender DIDs grow memory without bound. | `atmail/internal/identity` | Bounded LRU caches in M3. [0007](0007-spam-audit.md) S9. |
+| G24 | The identity and declaration caches never evict. Many sender DIDs grow memory without bound. | `atmail/internal/identity` | Closed in M3. LRU caches bounded at 10,000 entries each. [0007](0007-spam-audit.md) S9. |
 | G25 | Sync imports every valid delivery from every writer, with blob fetches. Spam costs each recipient storage and bandwidth. | TS SDK `mailbox-sync.ts`, Go plan | Screen before import in M3. [0007](0007-spam-audit.md) S2, S7. |
 
 ## 16 Decisions

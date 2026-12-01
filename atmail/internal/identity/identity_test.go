@@ -373,3 +373,43 @@ func TestNewRequiresClient(t *testing.T) {
 		t.Fatal("New accepted no HTTP client")
 	}
 }
+
+func TestLRU(t *testing.T) {
+	c := newLRU[string, int](2)
+	c.put("a", 1)
+	c.put("b", 2)
+	if v, ok := c.get("a"); !ok || v != 1 {
+		t.Fatal("a missing")
+	}
+	c.put("c", 3) // Evicts b, the least recently used.
+	if _, ok := c.get("b"); ok {
+		t.Fatal("b not evicted")
+	}
+	if _, ok := c.get("a"); !ok {
+		t.Fatal("a evicted although recently used")
+	}
+	c.put("a", 10)
+	if v, _ := c.get("a"); v != 10 || c.len() != 2 {
+		t.Fatalf("update: %d, len %d", v, c.len())
+	}
+	c.remove("a")
+	c.remove("missing")
+	if c.len() != 1 {
+		t.Fatalf("len %d", c.len())
+	}
+}
+
+// A flood of lookups for distinct DIDs keeps the cache at its bound.
+func TestCacheBounded(t *testing.T) {
+	e := setup(t, true)
+	e.r.cfg.CacheSize = 1
+	e.r.identities, e.r.declarations = newLRU[syntax.DID, cached[*Identity]](1), newLRU[syntax.DID, cached[*Declaration]](1)
+	for _, did := range []syntax.DID{webDID, plcDID, webDID} {
+		if _, err := e.r.Lookup(context.Background(), did); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if n := e.r.identities.len(); n != 1 {
+		t.Fatalf("cache holds %d", n)
+	}
+}
