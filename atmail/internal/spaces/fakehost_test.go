@@ -22,13 +22,13 @@ import (
 
 	"github.com/shindakun/atmail.network/atmail/encoding"
 	"github.com/shindakun/atmail.network/atmail/internal/identity"
-	"github.com/shindakun/atmail.network/atmail/internal/safehttp"
 	"github.com/shindakun/atmail.network/atmail/internal/spaces/httpsig"
 	"github.com/shindakun/atmail.network/atmail/internal/spaces/kem"
 	"github.com/shindakun/atmail.network/atmail/internal/spaces/mac"
 	"github.com/shindakun/atmail.network/atmail/internal/spaces/repo"
 	"github.com/shindakun/atmail.network/atmail/internal/spaces/token"
 	"github.com/shindakun/atmail.network/internal/conformance"
+	"github.com/shindakun/atmail.network/internal/safehttp"
 	"github.com/shindakun/atmail.network/internal/testpki"
 )
 

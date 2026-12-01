@@ -15,7 +15,7 @@ import (
 	"github.com/bluesky-social/indigo/atproto/syntax"
 
 	"github.com/shindakun/atmail.network/atmail/encoding"
-	"github.com/shindakun/atmail.network/atmail/internal/safehttp"
+	"github.com/shindakun/atmail.network/internal/safehttp"
 	"github.com/shindakun/atmail.network/internal/testpki"
 )
 

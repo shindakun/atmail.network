@@ -26,8 +26,8 @@ import (
 	"github.com/bluesky-social/indigo/atproto/syntax"
 
 	"github.com/shindakun/atmail.network/atmail"
-	"github.com/shindakun/atmail.network/atmail/internal/pwsession"
-	"github.com/shindakun/atmail.network/atmail/internal/safehttp"
+	"github.com/shindakun/atmail.network/internal/pwsession"
+	"github.com/shindakun/atmail.network/internal/safehttp"
 )
 
 type request struct {

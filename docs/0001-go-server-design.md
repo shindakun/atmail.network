@@ -87,8 +87,8 @@ repo root. The `go` directive is 1.27, the minimum indigo requires.
 | `atmail/internal/identity` | Private | Handle and DID resolution, reverse handle check, PDS endpoint, KEM key, declaration fetch and cache. |
 | `atmail/internal/spaces` | Private | The read client: XRPC calls, grants, limits, `listRepoOps` sync. Subpackages `kem`, `mac`, `sig`, `httpsig`, `token`, `lthash`, `repo`, `star`, `lexcbor`, `verify` port `@atproto/space`. |
 | `atmail/internal/sf` | Private | RFC 9651 structured fields, as the `structured-headers` npm package parses and serializes them. |
-| `atmail/internal/safehttp` | Private | The HTTP client for destinations other parties choose: private addresses refused after DNS, no redirects, no proxy. |
-| `atmail/internal/pwsession` | Private | A password `Session` for tests and the e2e tools. |
+| `internal/safehttp` | Private | The HTTP client for destinations other parties choose: private addresses refused after DNS, no redirects, no proxy. |
+| `internal/pwsession` | Private | A password `Session` for tests and the e2e tools. |
 | `atmail/internal/tools` | Private | e2e tools: `e2eread` reads a record; `e2email` sends and receives. |
 | `atmail/internal/store` | Private | Store plans, retention markers, publication records, listings. |
 | `cmd/atmaild` | Binary | Flags, config, HTTP listener, signal handling. |
@@ -403,7 +403,7 @@ a bug in one of them or in the spec.
 | Milestone | Content | Exit check |
 | --- | --- | --- |
 | M0 | `atmail/encoding`, `atmail/lexicon`, `atmail/validate`. Adapter Lexicons and spec section. | All value fixtures pass in Go and Node. |
-| M1 | `atmail/internal/spaces`, `atmail/internal/identity`, `atmail/internal/safehttp`. | Upstream vectors pass. Read a delivery from the e2e PDSes. |
+| M1 | `atmail/internal/spaces`, `atmail/internal/identity`, `internal/safehttp`. | Upstream vectors pass. Read a delivery from the e2e PDSes. |
 | M2 | Send and import in `atmail`. | Go sends A to B and B imports, across split PDSes. TS and Go interop. |
 | M3 | Sync, listings, history. `atmaild` with SQLite and API v0. Polling. | `demo.test.ts` passes against `atmaild`. |
 | M4 | OAuth login, many users, session encryption, notification receiver. | Login against a non-test PDS. A notification triggers sync. |

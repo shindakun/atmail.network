@@ -384,7 +384,7 @@ func TestResumeAfterFailure(t *testing.T) {
 			if !errors.As(err, &se) || !errors.Is(err, errInjected) {
 				t.Fatalf("got %v", err)
 			}
-			sent, err := w.alice.ResumeSend(context.Background(), se.Checkpoint)
+			sent, err := w.alice.ResumeSend(context.Background(), se.Checkpoint, SendOptions{})
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -405,7 +405,7 @@ func TestPublicationUncertain(t *testing.T) {
 	if !errors.As(err, &se) {
 		t.Fatal(err)
 	}
-	_, err = w.alice.ResumeSend(context.Background(), se.Checkpoint)
+	_, err = w.alice.ResumeSend(context.Background(), se.Checkpoint, SendOptions{})
 	if CodeOf(err) != CodePublicationUncertain || w.n.creates != 0 {
 		t.Fatalf("got %v, %d publications", err, w.n.creates)
 	}
@@ -420,7 +420,7 @@ func TestUncertainCopySave(t *testing.T) {
 	if !errors.As(err, &se) || !se.Checkpoint.CopySaveAttempted {
 		t.Fatalf("got %v", err)
 	}
-	_, err = w.alice.ResumeSend(context.Background(), se.Checkpoint)
+	_, err = w.alice.ResumeSend(context.Background(), se.Checkpoint, SendOptions{})
 	if CodeOf(err) != CodeUncertainCopySave {
 		t.Fatalf("got %v", err)
 	}
@@ -435,7 +435,7 @@ func TestCopySavedButResponseLost(t *testing.T) {
 	if !errors.As(err, &se) {
 		t.Fatal(err)
 	}
-	sent, err := w.alice.ResumeSend(context.Background(), se.Checkpoint)
+	sent, err := w.alice.ResumeSend(context.Background(), se.Checkpoint, SendOptions{})
 	if err != nil || sent.Suppressed {
 		t.Fatalf("got %+v, %v", sent, err)
 	}
@@ -464,7 +464,7 @@ func TestCheckpointValidation(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			cp := *se.Checkpoint
 			tt.mutate(&cp)
-			_, err := w.alice.ResumeSend(context.Background(), &cp)
+			_, err := w.alice.ResumeSend(context.Background(), &cp, SendOptions{})
 			if CodeOf(err) != tt.code {
 				t.Fatalf("got %v, want %s", err, tt.code)
 			}

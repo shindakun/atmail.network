@@ -256,6 +256,13 @@ func (d *DB) UpdateRequest(ctx context.Context, r *SendRequest) error {
 	return err
 }
 
+// CountRequests returns how many send requests an account has.
+func (d *DB) CountRequests(ctx context.Context, account string) (int, error) {
+	var n int
+	err := d.sql.QueryRowContext(ctx, `SELECT COUNT(*) FROM send_requests WHERE account = ?`, account).Scan(&n)
+	return n, err
+}
+
 // ExpireRequests deletes requests unchanged for longer than age. Deletion
 // ends a send; it never publishes (design §9.2).
 func (d *DB) ExpireRequests(ctx context.Context, age time.Duration) (int64, error) {

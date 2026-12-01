@@ -152,6 +152,9 @@ type SendOptions struct {
 	// receives. Nil includes every available ancestor. Returning false
 	// withholds an envelope, never a reference.
 	Context func(r Recipient, envelope map[string]any) bool
+	// Checkpoints persists this send's checkpoint, in place of
+	// Config.Checkpoints.
+	Checkpoints CheckpointStore
 }
 
 // Send sends a new message. Recipients may be DIDs or handles. On SendError,
@@ -195,7 +198,7 @@ func (c *Client) Send(ctx context.Context, input ComposeInput, opts SendOptions)
 		return nil, err
 	}
 	blobs := append(append([]AttachmentData{}, d.blobs...), ctxBlobs...)
-	return c.ResumeSend(ctx, &SendCheckpoint{Version: 1, Store: c.store.Space, Prepared: *p, Blobs: blobs})
+	return c.ResumeSend(ctx, &SendCheckpoint{Version: 1, Store: c.store.Space, Prepared: *p, Blobs: blobs}, opts)
 }
 
 // contexts selects each recipient's ancestor envelopes from the retained
@@ -284,9 +287,14 @@ func replyAncestors(env map[string]any, envCID syntax.CID) []MessageRef {
 }
 
 // ResumeSend continues a send from its checkpoint. It never publishes a
-// delivery twice and never recreates an uncertain copy.
-func (c *Client) ResumeSend(ctx context.Context, cp *SendCheckpoint) (*SentMessage, error) {
-	return runSend(ctx, c.ad, c.store, cp, c.cfg.Checkpoints, c.cfg.Now)
+// delivery twice and never recreates an uncertain copy. Only
+// opts.Checkpoints applies.
+func (c *Client) ResumeSend(ctx context.Context, cp *SendCheckpoint, opts SendOptions) (*SentMessage, error) {
+	store := c.cfg.Checkpoints
+	if opts.Checkpoints != nil {
+		store = opts.Checkpoints
+	}
+	return runSend(ctx, c.ad, c.store, cp, store, c.cfg.Now)
 }
 
 // ReceiveStatus is the outcome of Receive.

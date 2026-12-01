@@ -21,6 +21,10 @@ type Session struct {
 	http *http.Client
 	did  syntax.DID
 
+	// Extra headers go on every request Do sends. The e2e suite uses
+	// x-atmail-client to route faults to one account.
+	Extra http.Header
+
 	mu              sync.Mutex
 	access, refresh string
 }
@@ -124,6 +128,9 @@ func (s *Session) send(req *http.Request, body []byte) (*http.Response, error) {
 	out.URL, out.Host = &u, ""
 	out.Body = io.NopCloser(bytes.NewReader(body))
 	out.ContentLength = int64(len(body))
+	for k, v := range s.Extra {
+		out.Header[k] = v
+	}
 	s.mu.Lock()
 	out.Header.Set("Authorization", "Bearer "+s.access)
 	s.mu.Unlock()

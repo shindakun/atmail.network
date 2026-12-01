@@ -19,7 +19,7 @@ func TestCheckpointJSON(t *testing.T) {
 	}
 	// Add a publication by resuming once with the copy save failing.
 	w.aliceAd.fail["commit-lost-response"] = true
-	_, err = w.alice.ResumeSend(context.Background(), se.Checkpoint)
+	_, err = w.alice.ResumeSend(context.Background(), se.Checkpoint, SendOptions{})
 	if !errors.As(err, &se) || se.Checkpoint.Copy == nil || len(se.Checkpoint.Publications) != 2 {
 		t.Fatalf("got %v", err)
 	}
@@ -40,7 +40,7 @@ func TestCheckpointJSON(t *testing.T) {
 		t.Fatalf("stored checkpoint does not validate: %v", err)
 	}
 	// The restored checkpoint finishes the send without another publication.
-	sent, err := w.alice.ResumeSend(context.Background(), &back)
+	sent, err := w.alice.ResumeSend(context.Background(), &back, SendOptions{})
 	if err != nil || sent.RecordKey != back.Prepared.RecordKey || w.n.creates != 2 {
 		t.Fatalf("resume: %+v, %v, %d publications", sent, err, w.n.creates)
 	}

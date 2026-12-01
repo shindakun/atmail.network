@@ -29,7 +29,6 @@ func run() error {
 	// Ctrl-C cancels the whole tree, so long-running work is interruptible.
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
-	_ = ctx
 
 	args := flag.Args()
 	if len(args) == 0 {
@@ -41,6 +40,8 @@ func run() error {
 	case "version":
 		fmt.Println("atmaild", version)
 		return nil
+	case "serve":
+		return serve(ctx, args[1:])
 	default:
 		usage()
 		return fmt.Errorf("unknown command %q", cmd)
@@ -54,6 +55,7 @@ Usage:
   atmaild <command> [flags]
 
 Commands:
+  serve    Serve the API and UI, and poll mailboxes (atmaild serve -h)
   version  Print the version and exit
 `)
 }

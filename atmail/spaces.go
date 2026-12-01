@@ -18,9 +18,9 @@ import (
 	"github.com/bluesky-social/indigo/atproto/syntax"
 
 	"github.com/shindakun/atmail.network/atmail/internal/identity"
-	"github.com/shindakun/atmail.network/atmail/internal/safehttp"
 	"github.com/shindakun/atmail.network/atmail/internal/spaces"
 	"github.com/shindakun/atmail.network/atmail/validate"
+	"github.com/shindakun/atmail.network/internal/safehttp"
 )
 
 // maxJSON bounds session responses, as the read client bounds others.
