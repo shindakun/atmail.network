@@ -52,6 +52,7 @@ const httpSig = await import(pathToFileURL(path.join(spaceDir, 'dist/http-signat
 const crypto = await load('@atproto/crypto')
 const cbor = await load('@atproto/lex-cbor')
 const lexData = await load('@atproto/lex-data')
+const sf = await load('structured-headers')
 
 // ---- Helpers ----
 
@@ -741,6 +742,139 @@ async function opsVectors() {
   }
 }
 
+// ---- sf.json ----
+
+// Structured fields as structured-headers 1.0.1 parses and re-serializes them.
+// The MAC covers the re-serialized header, so these behaviors are part of the
+// wire format, including where the package departs from RFC 9651: byte
+// sequences keep their base64 text verbatim, numbers are JS numbers (1.0
+// re-serializes as 1), and dates and display strings are not supported.
+
+function sfBare(v) {
+  if (typeof v === 'number') return Number.isInteger(v) ? { integer: v } : { decimal: v }
+  if (typeof v === 'string') return { string: v }
+  if (typeof v === 'boolean') return { boolean: v }
+  if (v instanceof sf.Token) return { token: v.toString() }
+  if (sf.isByteSequence(v)) return { bytes: v.toBase64() }
+  throw new Error(`unknown bare item: ${v}`)
+}
+const sfParams = (params) => [...params].map(([k, v]) => [k, sfBare(v)])
+const sfMember = (m) =>
+  sf.isInnerList(m)
+    ? { innerList: m[0].map(sfMember), params: sfParams(m[1]) }
+    : { item: sfBare(m[0]), params: sfParams(m[1]) }
+
+const SF_INPUTS = {
+  dictionary: [
+    // Upstream known answers (mac.test.ts, http-signature.test.ts).
+    'ver=1, repo="did:example:alice", space="at:space/did:example:space/app.bsky.group/test", rev="3kbcq3p7ad400", data=:AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=:',
+    'uri="at:space/did:example:space/app.bsky.group/test/did:example:alice/app.bsky.feed.post/3kbcq3p7ad401", cid="bafyreidefdycgbfy3oglcb6ism3eqhyp5llsrpzxjsuac2gsy4mtrtx244"',
+    'mac=("atproto-space-commit";sf);keyid="did:key:zDnaExample";tag="atproto-space-commit"',
+    'mac=("atproto-space-record";sf);keyid="did:key:zDnaExample";tag="atproto-space-record"',
+    'sig=("authorization" "atproto-space-audience");tag="atproto-space-credential"',
+    'sig=:AAEC:',
+    // Whitespace and separators.
+    '',
+    '   a=1',
+    '\ta=1',
+    'a=1,b=2',
+    'a=1 ,  b=2',
+    'a=1,\tb=2',
+    'a=1  ',
+    'a=1, ',
+    'a=1 ;x=2',
+    'a=1; x=2',
+    // Keys and members.
+    'a, b;x=?0',
+    'a=?1',
+    'a=?0',
+    'a=1, b=2, a=3',
+    'a=1;x=1;x=2',
+    'A=1',
+    '*a-b_c.d*=1',
+    '1a=1',
+    // Numbers.
+    'a=007',
+    'a=-0',
+    'a=1.0',
+    'a=1.50',
+    'a=-1.250',
+    'a=0.001',
+    'a=1.',
+    'a=1.2345',
+    'a=123456789012.123',
+    'a=1234567890123.1',
+    'a=999999999999999',
+    'a=-999999999999999',
+    'a=1000000000000000',
+    'a=-',
+    'a=-a',
+    // Strings.
+    'a="x\\"y\\\\z"',
+    'a="\\n"',
+    'a="unterminated',
+    'a="tab\there"',
+    'a="café"',
+    'a=""',
+    // Tokens.
+    'a=tok:en/x',
+    'a=*tok',
+    "a=t!#$%&'*+-.^_`|~0",
+    'a=did:example:alice',
+    // Byte sequences.
+    'a=:aGVsbG8=:',
+    'a=:aGVsbG8:',
+    'a=:aGVs=bG8:',
+    'a=::',
+    'a=:a-b:',
+    'a=:abc',
+    // Booleans and unsupported types.
+    'a=?2',
+    'a=?',
+    'a=@1700000000',
+    'a=%"x"',
+    // Inner lists.
+    'a=(1 2);p',
+    'a=()',
+    'a=(  1   2  )',
+    'a=(1,2)',
+    'a=(1',
+    'a=(1)(2)',
+    'a=("x";y=1 z);w=?0',
+    // Parameters.
+    'a=1;b',
+    'a=1;b=?1',
+    'a=1;B=2',
+    'a=1;b=(1)',
+  ],
+  list: ['1, 2', '(a b), c', '', 'a,', 'a, (1 2);x, "s"', '  1'],
+  item: ['  "x"  ', '1 2', 'tok;p=1', '', ':AAEC:;x'],
+}
+
+function sfVectors() {
+  const parse = { dictionary: sf.parseDictionary, list: sf.parseList, item: sf.parseItem }
+  const cases = []
+  for (const [kind, inputs] of Object.entries(SF_INPUTS)) {
+    for (const input of inputs) {
+      let expect
+      try {
+        const value = parse[kind](input)
+        if (kind === 'dictionary') {
+          expect = { ok: true, value: [...value].map(([k, m]) => [k, sfMember(m)]), serialized: sf.serializeDictionary(value) }
+        } else if (kind === 'list') {
+          expect = { ok: true, value: value.map(sfMember), serialized: sf.serializeList(value) }
+        } else {
+          expect = { ok: true, value: sfMember(value), serialized: sf.serializeItem(value) }
+        }
+      } catch (err) {
+        expect = { ok: false, error: err.constructor.name, message: err.message }
+      }
+      cases.push({ kind, input, expect })
+    }
+  }
+  return { cases }
+}
+
 // ---- Output ----
 
 const FORMAT = {
@@ -757,6 +891,7 @@ async function generate() {
     'httpsig.json': await httpsigVectors(),
     'star.json': await starVectors(),
     'ops.json': await opsVectors(),
+    'sf.json': sfVectors(),
   }
 }
 

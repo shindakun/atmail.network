@@ -1,0 +1,1523 @@
+{
+  "format": {
+    "revision": "355b73380411a24c751b9896ee9e17f5b593bca7",
+    "bytes": "Keys, secrets, and digests are lowercase hex. Archives and LtHash states are padded base64.",
+    "expect": "Each expect is the upstream result: {ok: true, ...} or {ok: false, error, message}."
+  },
+  "cases": [
+    {
+      "kind": "dictionary",
+      "input": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:space/app.bsky.group/test\", rev=\"3kbcq3p7ad400\", data=:AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=:",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "ver",
+            {
+              "item": {
+                "integer": 1
+              },
+              "params": []
+            }
+          ],
+          [
+            "repo",
+            {
+              "item": {
+                "string": "did:example:alice"
+              },
+              "params": []
+            }
+          ],
+          [
+            "space",
+            {
+              "item": {
+                "string": "at:space/did:example:space/app.bsky.group/test"
+              },
+              "params": []
+            }
+          ],
+          [
+            "rev",
+            {
+              "item": {
+                "string": "3kbcq3p7ad400"
+              },
+              "params": []
+            }
+          ],
+          [
+            "data",
+            {
+              "item": {
+                "bytes": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE="
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "ver=1, repo=\"did:example:alice\", space=\"at:space/did:example:space/app.bsky.group/test\", rev=\"3kbcq3p7ad400\", data=:AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=:"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "uri=\"at:space/did:example:space/app.bsky.group/test/did:example:alice/app.bsky.feed.post/3kbcq3p7ad401\", cid=\"bafyreidefdycgbfy3oglcb6ism3eqhyp5llsrpzxjsuac2gsy4mtrtx244\"",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "uri",
+            {
+              "item": {
+                "string": "at:space/did:example:space/app.bsky.group/test/did:example:alice/app.bsky.feed.post/3kbcq3p7ad401"
+              },
+              "params": []
+            }
+          ],
+          [
+            "cid",
+            {
+              "item": {
+                "string": "bafyreidefdycgbfy3oglcb6ism3eqhyp5llsrpzxjsuac2gsy4mtrtx244"
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "uri=\"at:space/did:example:space/app.bsky.group/test/did:example:alice/app.bsky.feed.post/3kbcq3p7ad401\", cid=\"bafyreidefdycgbfy3oglcb6ism3eqhyp5llsrpzxjsuac2gsy4mtrtx244\""
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaExample\";tag=\"atproto-space-commit\"",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "mac",
+            {
+              "innerList": [
+                {
+                  "item": {
+                    "string": "atproto-space-commit"
+                  },
+                  "params": [
+                    [
+                      "sf",
+                      {
+                        "boolean": true
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "params": [
+                [
+                  "keyid",
+                  {
+                    "string": "did:key:zDnaExample"
+                  }
+                ],
+                [
+                  "tag",
+                  {
+                    "string": "atproto-space-commit"
+                  }
+                ]
+              ]
+            }
+          ]
+        ],
+        "serialized": "mac=(\"atproto-space-commit\";sf);keyid=\"did:key:zDnaExample\";tag=\"atproto-space-commit\""
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "mac=(\"atproto-space-record\";sf);keyid=\"did:key:zDnaExample\";tag=\"atproto-space-record\"",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "mac",
+            {
+              "innerList": [
+                {
+                  "item": {
+                    "string": "atproto-space-record"
+                  },
+                  "params": [
+                    [
+                      "sf",
+                      {
+                        "boolean": true
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "params": [
+                [
+                  "keyid",
+                  {
+                    "string": "did:key:zDnaExample"
+                  }
+                ],
+                [
+                  "tag",
+                  {
+                    "string": "atproto-space-record"
+                  }
+                ]
+              ]
+            }
+          ]
+        ],
+        "serialized": "mac=(\"atproto-space-record\";sf);keyid=\"did:key:zDnaExample\";tag=\"atproto-space-record\""
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "sig=(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\"",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "sig",
+            {
+              "innerList": [
+                {
+                  "item": {
+                    "string": "authorization"
+                  },
+                  "params": []
+                },
+                {
+                  "item": {
+                    "string": "atproto-space-audience"
+                  },
+                  "params": []
+                }
+              ],
+              "params": [
+                [
+                  "tag",
+                  {
+                    "string": "atproto-space-credential"
+                  }
+                ]
+              ]
+            }
+          ]
+        ],
+        "serialized": "sig=(\"authorization\" \"atproto-space-audience\");tag=\"atproto-space-credential\""
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "sig=:AAEC:",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "sig",
+            {
+              "item": {
+                "bytes": "AAEC"
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "sig=:AAEC:"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "",
+      "expect": {
+        "ok": true,
+        "value": [],
+        "serialized": ""
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "   a=1",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "integer": 1
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=1"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "\ta=1",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: A key must begin with an asterisk or letter (a-z) at offset 0"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=1,b=2",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "integer": 1
+              },
+              "params": []
+            }
+          ],
+          [
+            "b",
+            {
+              "item": {
+                "integer": 2
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=1, b=2"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=1 ,  b=2",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "integer": 1
+              },
+              "params": []
+            }
+          ],
+          [
+            "b",
+            {
+              "item": {
+                "integer": 2
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=1, b=2"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=1,\tb=2",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "integer": 1
+              },
+              "params": []
+            }
+          ],
+          [
+            "b",
+            {
+              "item": {
+                "integer": 2
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=1, b=2"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=1  ",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "integer": 1
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=1"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=1, ",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Dictionary contained a trailing comma at offset 5"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=1 ;x=2",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Expected , at offset 4"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=1; x=2",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "integer": 1
+              },
+              "params": [
+                [
+                  "x",
+                  {
+                    "integer": 2
+                  }
+                ]
+              ]
+            }
+          ]
+        ],
+        "serialized": "a=1;x=2"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a, b;x=?0",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "boolean": true
+              },
+              "params": []
+            }
+          ],
+          [
+            "b",
+            {
+              "item": {
+                "boolean": true
+              },
+              "params": [
+                [
+                  "x",
+                  {
+                    "boolean": false
+                  }
+                ]
+              ]
+            }
+          ]
+        ],
+        "serialized": "a, b;x=?0"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=?1",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "boolean": true
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=?0",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "boolean": false
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=?0"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=1, b=2, a=3",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "integer": 3
+              },
+              "params": []
+            }
+          ],
+          [
+            "b",
+            {
+              "item": {
+                "integer": 2
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=3, b=2"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=1;x=1;x=2",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "integer": 1
+              },
+              "params": [
+                [
+                  "x",
+                  {
+                    "integer": 2
+                  }
+                ]
+              ]
+            }
+          ]
+        ],
+        "serialized": "a=1;x=2"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "A=1",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: A key must begin with an asterisk or letter (a-z) at offset 0"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "*a-b_c.d*=1",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "*a-b_c.d*",
+            {
+              "item": {
+                "integer": 1
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "*a-b_c.d*=1"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "1a=1",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: A key must begin with an asterisk or letter (a-z) at offset 0"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=007",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "integer": 7
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=7"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=-0",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "integer": 0
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=0"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=1.0",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "integer": 1
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=1"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=1.50",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "decimal": 1.5
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=1.5"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=-1.250",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "decimal": -1.25
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=-1.25"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=0.001",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "decimal": 0.001
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=0.001"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=1.",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Decimal cannot end on a period at offset 4"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=1.2345",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Number of digits after the decimal point cannot exceed 3 at offset 8"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=123456789012.123",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "decimal": 123456789012.123
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=123456789012.123"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=1234567890123.1",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Exceeded maximum decimal length at offset 16"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=999999999999999",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "integer": 999999999999999
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=999999999999999"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=-999999999999999",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "integer": -999999999999999
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=-999999999999999"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=1000000000000000",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Exceeded maximum integer length at offset 18"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=-",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Expected a digit (0-9) at offset 3"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=-a",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Expected a digit (0-9) at offset 3"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=\"x\\\"y\\\\z\"",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "string": "x\"y\\z"
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=\"x\\\"y\\\\z\""
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=\"\\n\"",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: A backslash must be followed by another backslash or double quote at offset 5"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=\"unterminated",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Unexpected end of input at offset 15"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=\"tab\there\"",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Strings must be in the ASCII range at offset 7"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=\"café\"",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Strings must be in the ASCII range at offset 7"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=\"\"",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "string": ""
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=\"\""
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=tok:en/x",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "token": "tok:en/x"
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=tok:en/x"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=*tok",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "token": "*tok"
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=*tok"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=t!#$%&'*+-.^_`|~0",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "token": "t!#$%&'*+-.^_`|~0"
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=t!#$%&'*+-.^_`|~0"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=did:example:alice",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "token": "did:example:alice"
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=did:example:alice"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=:aGVsbG8=:",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "bytes": "aGVsbG8="
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=:aGVsbG8=:"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=:aGVsbG8:",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "bytes": "aGVsbG8"
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=:aGVsbG8:"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=:aGVs=bG8:",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "bytes": "aGVs=bG8"
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=:aGVs=bG8:"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=::",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "bytes": ""
+              },
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=::"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=:a-b:",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: ByteSequence does not contain a valid base64 string at offset 7"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=:abc",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Could not find a closing \":\" character to mark end of Byte Sequence at offset 3"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=?2",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Unexpected character. Expected a \"1\" or a \"0\" at offset 4"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=?",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Unexpected character. Expected a \"1\" or a \"0\" at offset 4"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=@1700000000",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Unexpected input at offset 2"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=%\"x\"",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Unexpected input at offset 2"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=(1 2);p",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "innerList": [
+                {
+                  "item": {
+                    "integer": 1
+                  },
+                  "params": []
+                },
+                {
+                  "item": {
+                    "integer": 2
+                  },
+                  "params": []
+                }
+              ],
+              "params": [
+                [
+                  "p",
+                  {
+                    "boolean": true
+                  }
+                ]
+              ]
+            }
+          ]
+        ],
+        "serialized": "a=(1 2);p"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=()",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "innerList": [],
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=()"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=(  1   2  )",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "innerList": [
+                {
+                  "item": {
+                    "integer": 1
+                  },
+                  "params": []
+                },
+                {
+                  "item": {
+                    "integer": 2
+                  },
+                  "params": []
+                }
+              ],
+              "params": []
+            }
+          ]
+        ],
+        "serialized": "a=(1 2)"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=(1,2)",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Expected a whitespace or ) after every item in an inner list at offset 4"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=(1",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Expected a whitespace or ) after every item in an inner list at offset 4"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=(1)(2)",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Expected , at offset 5"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=(\"x\";y=1 z);w=?0",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "innerList": [
+                {
+                  "item": {
+                    "string": "x"
+                  },
+                  "params": [
+                    [
+                      "y",
+                      {
+                        "integer": 1
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "item": {
+                    "token": "z"
+                  },
+                  "params": []
+                }
+              ],
+              "params": [
+                [
+                  "w",
+                  {
+                    "boolean": false
+                  }
+                ]
+              ]
+            }
+          ]
+        ],
+        "serialized": "a=(\"x\";y=1 z);w=?0"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=1;b",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "integer": 1
+              },
+              "params": [
+                [
+                  "b",
+                  {
+                    "boolean": true
+                  }
+                ]
+              ]
+            }
+          ]
+        ],
+        "serialized": "a=1;b"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=1;b=?1",
+      "expect": {
+        "ok": true,
+        "value": [
+          [
+            "a",
+            {
+              "item": {
+                "integer": 1
+              },
+              "params": [
+                [
+                  "b",
+                  {
+                    "boolean": true
+                  }
+                ]
+              ]
+            }
+          ]
+        ],
+        "serialized": "a=1;b"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=1;B=2",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: A key must begin with an asterisk or letter (a-z) at offset 4"
+      }
+    },
+    {
+      "kind": "dictionary",
+      "input": "a=1;b=(1)",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Unexpected input at offset 6"
+      }
+    },
+    {
+      "kind": "list",
+      "input": "1, 2",
+      "expect": {
+        "ok": true,
+        "value": [
+          {
+            "item": {
+              "integer": 1
+            },
+            "params": []
+          },
+          {
+            "item": {
+              "integer": 2
+            },
+            "params": []
+          }
+        ],
+        "serialized": "1, 2"
+      }
+    },
+    {
+      "kind": "list",
+      "input": "(a b), c",
+      "expect": {
+        "ok": true,
+        "value": [
+          {
+            "innerList": [
+              {
+                "item": {
+                  "token": "a"
+                },
+                "params": []
+              },
+              {
+                "item": {
+                  "token": "b"
+                },
+                "params": []
+              }
+            ],
+            "params": []
+          },
+          {
+            "item": {
+              "token": "c"
+            },
+            "params": []
+          }
+        ],
+        "serialized": "(a b), c"
+      }
+    },
+    {
+      "kind": "list",
+      "input": "",
+      "expect": {
+        "ok": true,
+        "value": [],
+        "serialized": ""
+      }
+    },
+    {
+      "kind": "list",
+      "input": "a,",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: A list may not end with a trailing comma at offset 2"
+      }
+    },
+    {
+      "kind": "list",
+      "input": "a, (1 2);x, \"s\"",
+      "expect": {
+        "ok": true,
+        "value": [
+          {
+            "item": {
+              "token": "a"
+            },
+            "params": []
+          },
+          {
+            "innerList": [
+              {
+                "item": {
+                  "integer": 1
+                },
+                "params": []
+              },
+              {
+                "item": {
+                  "integer": 2
+                },
+                "params": []
+              }
+            ],
+            "params": [
+              [
+                "x",
+                {
+                  "boolean": true
+                }
+              ]
+            ]
+          },
+          {
+            "item": {
+              "string": "s"
+            },
+            "params": []
+          }
+        ],
+        "serialized": "a, (1 2);x, \"s\""
+      }
+    },
+    {
+      "kind": "list",
+      "input": "  1",
+      "expect": {
+        "ok": true,
+        "value": [
+          {
+            "item": {
+              "integer": 1
+            },
+            "params": []
+          }
+        ],
+        "serialized": "1"
+      }
+    },
+    {
+      "kind": "item",
+      "input": "  \"x\"  ",
+      "expect": {
+        "ok": true,
+        "value": {
+          "item": {
+            "string": "x"
+          },
+          "params": []
+        },
+        "serialized": "\"x\""
+      }
+    },
+    {
+      "kind": "item",
+      "input": "1 2",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Unexpected characters at end of input at offset 2"
+      }
+    },
+    {
+      "kind": "item",
+      "input": "tok;p=1",
+      "expect": {
+        "ok": true,
+        "value": {
+          "item": {
+            "token": "tok"
+          },
+          "params": [
+            [
+              "p",
+              {
+                "integer": 1
+              }
+            ]
+          ]
+        },
+        "serialized": "tok;p=1"
+      }
+    },
+    {
+      "kind": "item",
+      "input": "",
+      "expect": {
+        "ok": false,
+        "error": "ParseError",
+        "message": "Parse error: Unexpected end of string at offset 0"
+      }
+    },
+    {
+      "kind": "item",
+      "input": ":AAEC:;x",
+      "expect": {
+        "ok": true,
+        "value": {
+          "item": {
+            "bytes": "AAEC"
+          },
+          "params": [
+            [
+              "x",
+              {
+                "boolean": true
+              }
+            ]
+          ]
+        },
+        "serialized": ":AAEC:;x"
+      }
+    }
+  ]
+}
