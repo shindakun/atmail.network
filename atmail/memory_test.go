@@ -11,6 +11,11 @@ import (
 
 	"github.com/bluesky-social/indigo/atproto/atdata"
 	"github.com/bluesky-social/indigo/atproto/syntax"
+
+	"github.com/shindakun/atmail.network/atmail/encoding"
+	"github.com/shindakun/atmail.network/atmail/internal/spaces"
+	"github.com/shindakun/atmail.network/atmail/internal/spaces/repo"
+	"github.com/shindakun/atmail.network/atmail/internal/spaces/verify"
 )
 
 var errInjected = errors.New("injected failure")
@@ -21,10 +26,22 @@ type network struct {
 	records      map[string]map[string]Snapshot // space/repo -> collection/rkey -> record
 	blobs        map[string][]byte
 	creates      int // createRecord calls that published a delivery
+
+	clock   uint64                // revision counter
+	revs    map[string]syntax.TID // space/repo -> latest revision
+	ops     map[string][]loggedOp // space/repo -> op log
+	noOps   bool                  // repoDelta reports history unavailable
+	fetches map[string]int        // space/repo -> repo requests
+}
+
+type loggedOp struct {
+	rev syntax.TID
+	op  repo.Op
 }
 
 func newNetwork() *network {
-	return &network{declarations: map[syntax.DID]Recipient{}, records: map[string]map[string]Snapshot{}, blobs: map[string][]byte{}}
+	return &network{declarations: map[syntax.DID]Recipient{}, records: map[string]map[string]Snapshot{}, blobs: map[string][]byte{},
+		clock: 1 << 40, revs: map[string]syntax.TID{}, ops: map[string][]loggedOp{}, fetches: map[string]int{}}
 }
 
 func (n *network) repo(space syntax.SpaceRef, did syntax.DID) map[string]Snapshot {
@@ -67,7 +84,67 @@ func (a *memAdapter) discover(_ context.Context, did syntax.DID) (Recipient, err
 
 func (a *memAdapter) put(space syntax.SpaceRef, coll, rkey string, v map[string]any) {
 	c, _ := cidOf(v)
-	a.n.repo(space, a.did)[coll+"/"+rkey] = Snapshot{RecordKey: rkey, CID: c, Value: v}
+	r := a.n.repo(space, a.did)
+	prev := r[coll+"/"+rkey].CID
+	r[coll+"/"+rkey] = Snapshot{RecordKey: rkey, CID: c, Value: v}
+	key := space.String() + "/" + a.did.String()
+	a.n.clock++
+	rev := syntax.NewTIDFromInteger(a.n.clock)
+	a.n.revs[key] = rev
+	a.n.ops[key] = append(a.n.ops[key], loggedOp{rev: rev, op: repo.Op{Collection: syntax.NSID(coll), RKey: syntax.RecordKey(rkey), CID: c, Prev: prev}})
+}
+
+// listWriters lists every repo in the mailbox, ordered by its latest
+// revision, which serves as the space revision.
+func (a *memAdapter) listWriters(_ context.Context, box syntax.SpaceRef, cursor string) (*spaces.WritersPage, error) {
+	var ws []spaces.Writer
+	for key, rev := range a.n.revs {
+		i := strings.LastIndex(key, "/did:")
+		if i < 0 || key[:i] != box.String() {
+			continue
+		}
+		did := key[i+len("/did:"):]
+		if cursor != "" && rev.String() <= cursor {
+			continue
+		}
+		ws = append(ws, spaces.Writer{Repo: syntax.DID("did:" + did), RepoRev: rev, SpaceRev: rev})
+	}
+	slices.SortFunc(ws, func(x, y spaces.Writer) int { return strings.Compare(x.SpaceRev.String(), y.SpaceRev.String()) })
+	return &spaces.WritersPage{Writers: ws}, nil
+}
+
+func (a *memAdapter) repoSnapshot(_ context.Context, box syntax.SpaceRef, writer syntax.DID) (*spaces.Snapshot, error) {
+	key := box.String() + "/" + writer.String()
+	a.n.fetches[key]++
+	rev, ok := a.n.revs[key]
+	if !ok {
+		return nil, errRepoNotFound
+	}
+	snap := &spaces.Snapshot{Commit: repo.Commit{Rev: rev}}
+	for k, r := range a.n.repo(box, writer) {
+		coll, rkey, _ := strings.Cut(k, "/")
+		b, err := encoding.Encode(r.Value)
+		if err != nil {
+			return nil, err
+		}
+		snap.Records = append(snap.Records, verify.RepoRecord{Collection: syntax.NSID(coll), RKey: syntax.RecordKey(rkey), CID: r.CID, Bytes: b})
+	}
+	return snap, nil
+}
+
+func (a *memAdapter) repoDelta(_ context.Context, box syntax.SpaceRef, writer syntax.DID, base spaces.Baseline) (*spaces.Delta, error) {
+	key := box.String() + "/" + writer.String()
+	a.n.fetches[key]++
+	if a.n.noOps {
+		return nil, spaces.ErrRepoHistoryUnavailable
+	}
+	d := &spaces.Delta{Commit: repo.Commit{Rev: a.n.revs[key]}, Baseline: spaces.Baseline{Rev: a.n.revs[key]}}
+	for _, l := range a.n.ops[key] {
+		if l.rev > base.Rev {
+			d.Changes = append(d.Changes, spaces.Change{Collection: l.op.Collection, RKey: l.op.RKey, CID: l.op.CID})
+		}
+	}
+	return d, nil
 }
 
 func (a *memAdapter) get(space syntax.SpaceRef, did syntax.DID, coll, rkey string) (Snapshot, bool) {

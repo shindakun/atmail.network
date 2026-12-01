@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/bluesky-social/indigo/atproto/atdata"
@@ -46,15 +47,24 @@ type Config struct {
 	// Limits are the receiver limits this account advertises; nil means the
 	// protocol ceilings.
 	Limits map[string]any
+	// Progress and Mirrors persist sync state; nil keeps it in memory.
+	Progress MailboxProgressStore
+	Mirrors  MirrorStore
+	// Admission screens and limits mailbox writers before sync fetches them.
+	Admission Admission
+	// MaxBlobFetches bounds concurrent blob fetches; zero means 4.
+	MaxBlobFetches int
 	// Now replaces time.Now, for tests.
 	Now func() time.Time
 }
 
 // Client sends and imports mail for one account.
 type Client struct {
-	cfg   Config
-	store Store
-	ad    adapter
+	cfg     Config
+	store   Store
+	ad      adapter
+	syncing sync.Mutex
+	fetches chan struct{}
 }
 
 // New returns a Client that talks to Spaces.
@@ -73,6 +83,18 @@ func newClient(cfg Config, ad adapter) (*Client, error) {
 	if cfg.Now == nil {
 		cfg.Now = time.Now
 	}
+	if cfg.Progress == nil || cfg.Mirrors == nil {
+		mem := newMemoryProgress()
+		if cfg.Progress == nil {
+			cfg.Progress = mem
+		}
+		if cfg.Mirrors == nil {
+			cfg.Mirrors = mem
+		}
+	}
+	if cfg.MaxBlobFetches <= 0 {
+		cfg.MaxBlobFetches = 4
+	}
 	did := cfg.Session.DID()
 	store := Store{OwnerDID: did, Space: cfg.Store}
 	if err := store.check(); err != nil {
@@ -81,7 +103,7 @@ func newClient(cfg Config, ad adapter) (*Client, error) {
 	if err := requireMailbox(cfg.Mailbox, did); err != nil {
 		return nil, err
 	}
-	return &Client{cfg: cfg, store: store, ad: ad}, nil
+	return &Client{cfg: cfg, store: store, ad: ad, fetches: make(chan struct{}, cfg.MaxBlobFetches)}, nil
 }
 
 // resolve turns each handle among the recipients into a pinned DID.
@@ -167,7 +189,7 @@ func (c *Client) Send(ctx context.Context, input ComposeInput, opts SendOptions)
 	}
 	// Context attachments come from the sender's own retained copies.
 	ctxBlobs, err := readAttachments(mailAttachments(map[string]any{}, sentContext(p)), func(b atdata.Blob) ([]byte, error) {
-		return c.ad.readBlob(ctx, b, c.store.Space, c.store.OwnerDID, b.Size)
+		return c.readBlob(ctx, b, c.store.Space, c.store.OwnerDID)
 	})
 	if err != nil {
 		return nil, err
@@ -306,6 +328,22 @@ func (c *Client) Receive(ctx context.Context, uri string, opts ReceiveOptions) (
 	if err != nil {
 		return nil, err
 	}
+	return c.retain(ctx, candidate)
+}
+
+// readBlob reads one blob under the fetch semaphore (docs/0007 S8).
+func (c *Client) readBlob(ctx context.Context, b atdata.Blob, space syntax.SpaceRef, writer syntax.DID) ([]byte, error) {
+	select {
+	case c.fetches <- struct{}{}:
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	}
+	defer func() { <-c.fetches }()
+	return c.ad.readBlob(ctx, b, space, writer, b.Size)
+}
+
+// retain stores an inspected delivery, as retainMail does.
+func (c *Client) retain(ctx context.Context, candidate *MailPair) (*ReceiveResult, error) {
 	snap, err := c.ad.getMail(ctx, c.store, candidate.RecordKey)
 	if err != nil {
 		return nil, err
@@ -322,7 +360,7 @@ func (c *Client) Receive(ctx context.Context, uri string, opts ReceiveOptions) (
 	}
 	writer := syntax.DID(str(obj(obj(candidate.Mail["envelope"])["contents"])["sender"]))
 	blobs, err := readAttachments(mailAttachments(obj(candidate.Mail["envelope"]), arr(candidate.Mail["context"])), func(b atdata.Blob) ([]byte, error) {
-		return c.ad.readBlob(ctx, b, c.cfg.Mailbox, writer, b.Size)
+		return c.readBlob(ctx, b, c.cfg.Mailbox, writer)
 	})
 	if err != nil {
 		return nil, err

@@ -5,6 +5,8 @@ import (
 
 	"github.com/bluesky-social/indigo/atproto/atdata"
 	"github.com/bluesky-social/indigo/atproto/syntax"
+
+	"github.com/shindakun/atmail.network/atmail/internal/spaces"
 )
 
 // adapter is the IO boundary of the client, as the SDK's AtmailAdapter is:
@@ -26,6 +28,13 @@ type adapter interface {
 	getMail(ctx context.Context, store Store, recordKey string) (MailSnapshot, error)
 	// storePairs reads every complete, undeleted pair in the store.
 	storePairs(ctx context.Context, store Store) ([]PairSnapshot, error)
+	// listWriters returns one page of the mailbox writer set.
+	listWriters(ctx context.Context, mailbox syntax.SpaceRef, cursor string) (*spaces.WritersPage, error)
+	// repoSnapshot reads and verifies a writer's whole repo. It returns
+	// errRepoNotFound for an absent repo.
+	repoSnapshot(ctx context.Context, mailbox syntax.SpaceRef, writer syntax.DID) (*spaces.Snapshot, error)
+	// repoDelta reads and verifies a writer's ops since base.
+	repoDelta(ctx context.Context, mailbox syntax.SpaceRef, writer syntax.DID, base spaces.Baseline) (*spaces.Delta, error)
 	// commit uploads blobs, then applies the plan atomically. It returns
 	// CodeWriteConflict only when the batch did not commit.
 	commit(ctx context.Context, plan *storePlan, blobs []AttachmentData) error

@@ -252,6 +252,22 @@ func (a *spacesAdapter) getDelivery(ctx context.Context, uri string) (*Authentic
 	return &AuthenticatedDelivery{URI: rec.URI, CID: rec.CID, Value: rec.Value}, nil
 }
 
+func (a *spacesAdapter) listWriters(ctx context.Context, mailbox syntax.SpaceRef, cursor string) (*spaces.WritersPage, error) {
+	return a.reader.ListWriters(ctx, mailbox, cursor, 0)
+}
+
+func (a *spacesAdapter) repoSnapshot(ctx context.Context, mailbox syntax.SpaceRef, writer syntax.DID) (*spaces.Snapshot, error) {
+	snap, err := a.reader.GetRepo(ctx, mailbox, writer)
+	if rpcCode(err) == "RepoNotFound" {
+		return nil, errRepoNotFound
+	}
+	return snap, err
+}
+
+func (a *spacesAdapter) repoDelta(ctx context.Context, mailbox syntax.SpaceRef, writer syntax.DID, base spaces.Baseline) (*spaces.Delta, error) {
+	return a.reader.Sync(ctx, mailbox, writer, base)
+}
+
 func (a *spacesAdapter) readBlob(ctx context.Context, blob atdata.Blob, space syntax.SpaceRef, writer syntax.DID, maxBytes int64) ([]byte, error) {
 	return a.reader.GetBlob(ctx, space, writer, blob, maxBytes)
 }
