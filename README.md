@@ -76,8 +76,9 @@ The Go library and the `atmaild` server are under construction. The design is
 [docs/0001-go-server-design.md](docs/0001-go-server-design.md). Built so far:
 M0 (validation, [docs/0002-m0-plan.md](docs/0002-m0-plan.md)), M1 (the Spaces
 read path, [docs/0003-m1-plan.md](docs/0003-m1-plan.md)), and M2 (send and
-import, [docs/0004-m2-plan.md](docs/0004-m2-plan.md)). M3, sync, listings, and
-`atmaild`, is next.
+import, [docs/0004-m2-plan.md](docs/0004-m2-plan.md)), and M3 (sync, listings,
+and `atmaild` with the v0 API, [docs/0005-m3-plan.md](docs/0005-m3-plan.md)).
+`npm run demo:check:atmaild` runs the demo tests against `atmaild`.
 
 Use Go 1.27 or later, golangci-lint v2, and pre-commit:
 

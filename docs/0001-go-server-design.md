@@ -80,7 +80,7 @@ repo root. The `go` directive is 1.27, the minimum indigo requires.
 
 | Path | Visibility | Contents |
 | --- | --- | --- |
-| `atmail` | Public | `Client`, `Session`, send, reply, resume, sync, watch, list, get, drafts, labels, errors. M2 built send, resume, and receive. |
+| `atmail` | Public | `Client`, `Session`, send, reply, resume, sync, watch, list, get, drafts, labels, errors. M2 built send, resume, and receive. M3 built sync, list, get, and reply. |
 | `atmail/lexicon` | Public | Embedded Lexicons. Record types for every `network.atmail` document. Lexicon validation. |
 | `atmail/encoding` | Public | DRISL-CBOR encode, record CID, blob CID, mail key, encoded size. |
 | `atmail/validate` | Public | Atmail rules from spec §5. Diagnostic codes match `conformance/lib/protocol.mjs`. |
@@ -410,7 +410,7 @@ a bug in one of them or in the spec.
 | M5 | Drafts, labels, and attachments in the API and UI. | Create and list through the UI. |
 | M6 | CAS-gated actions and the transaction harness. | `transactions.json` and `lifecycles.json` pass. Blocked on upstream. |
 
-M0 is built ([0002](0002-m0-plan.md)). M1 is built ([0003](0003-m1-plan.md)). M2 is built ([0004](0004-m2-plan.md)).
+M0 is built ([0002](0002-m0-plan.md)). M1 is built ([0003](0003-m1-plan.md)). M2 is built ([0004](0004-m2-plan.md)). M3 is built, with open items ([0005](0005-m3-plan.md) §7).
 
 ## 15 Gaps
 
@@ -420,15 +420,15 @@ M0 is built ([0002](0002-m0-plan.md)). M1 is built ([0003](0003-m1-plan.md)). M2
 | G2 | The SDK wrote three `network.atmail.adapter.*` collections with no Lexicon and no spec section. | `docs/internals.md`, spec §10.2 | Closed. Spec §5.11 and `lexicons/network/atmail/adapter/`. |
 | G3 | `deleted` retention markers are read but never written. Deletion suppression (spec §7) does not exist yet. | `adapter.ts` | Needs CAS. M6. |
 | G4 | No declaration cache. Spec §3.2 recommends 5 minutes. | `discovery.ts:44` | Closed in M1. `identity.Resolver` caches results for 5 minutes and never caches failures. |
-| G5 | No notification receiver. Spec §6 says to use Spaces notifications. | `mailbox-sync.ts` | Poll in M3. Receiver in M4. |
-| G6 | No blocking or rate limits. Spec §9 requires both. | TS SDK | Implemented in Go in M3. Scope in [0007](0007-spam-audit.md) §7. |
+| G5 | No notification receiver. Spec §6 says to use Spaces notifications. | `mailbox-sync.ts` | Polling built in M3. Receiver in M4. |
+| G6 | No blocking or rate limits. Spec §9 requires both. | TS SDK | M3 built blocking, screening, and a writer budget per pass. Rate limits remain open as G26. Scope in [0007](0007-spam-audit.md) §7. |
 | G7 | `DeliveryCidMismatch` and `DeliveryUriMismatch` stop the whole sync pass. | `mailbox-sync.ts:545-549` | Go rejects the record and continues. |
 | G8 | The verification mirror is in memory. Every restart forces a full `getRepo` of every writer. | `network.ts` | `MirrorStore` in SQLite. |
 | G9 | The credential `exp` is read without signature verification. | `network.ts` | Same in Go: `token.ParseCredential` (M1). The PDS enforces the credential. |
 | G10 | `copySave` state `confirmed-uncommitted` exists in the type but nothing sets it. | `store.ts:64` | Not ported. |
-| G11 | The 72-hour window, 8 MiB and 32 MiB caps, 15 s timeout, and pagination caps are SDK policy, not spec. | TS SDK | Go uses the same values. The M1 read client enforces all but the 72-hour window, which arrives with sync in M3. |
+| G11 | The 72-hour window, 8 MiB and 32 MiB caps, 15 s timeout, and pagination caps are SDK policy, not spec. | TS SDK | Go uses the same values. Closed in M3. The read client enforces the caps and timeout; sync enforces the 72-hour window. |
 | G12 | No runner for `transactions.json` and `lifecycles.json`. Spec §13.1 asks for one. | `scripts/check.mjs` | M6. |
-| G13 | The demo has no user authentication, keeps credentials and jobs in memory, and caps jobs at 1,000 per account. | `examples/webapp` | `atmaild` M3 and M4. |
+| G13 | The demo has no user authentication, keeps credentials and jobs in memory, and caps jobs at 1,000 per account. | `examples/webapp` | M3: `atmaild` keeps jobs and checkpoints in SQLite and keeps the 1,000-job cap. M4: authentication. |
 | G14 | The root README example calls `markRead`, `archive`, `trash`, and `restore`. These throw on the pinned revision. | `README.md` | Separate change. |
 | G15 | The demo send ID check is `^[0-9a-f-]{36}$`, not UUIDv4. | `backend.ts` | Separate change. Go checks UUIDv4. |
 | G16 | OAuth, DPoP, public identity providers, and notification callbacks have no tests. | `capabilities.json` | M4 exit check. |
@@ -440,7 +440,8 @@ M0 is built ([0002](0002-m0-plan.md)). M1 is built ([0003](0003-m1-plan.md)). M2
 | G22 | indigo `atdata.UnmarshalCBOR` rejects record values that upstream accepts: floats, and other forms strict `cborg` allows. A repo host hashes raw bytes, so a reader built on it would refuse valid repos. | indigo `atproto/atdata` | Closed in M1. `atmail/internal/spaces/lexcbor` checks values by upstream's rules; `star.json` holds 26 cases. |
 | G23 | indigo `Identity.PDSEndpoint` checks neither the service type nor the URL scheme. The SDK requires `AtprotoPersonalDataServer` and `https`. | indigo `atproto/identity` | Closed in M1. `identity.Identity.PDS` checks both. |
 | G24 | The identity and declaration caches never evict. Many sender DIDs grow memory without bound. | `atmail/internal/identity` | Closed in M3. LRU caches bounded at 10,000 entries each. [0007](0007-spam-audit.md) S9. |
-| G25 | Sync imports every valid delivery from every writer, with blob fetches. Spam costs each recipient storage and bandwidth. | TS SDK `mailbox-sync.ts`, Go plan | Screen before import in M3. [0007](0007-spam-audit.md) S2, S7. |
+| G25 | Sync imports every valid delivery from every writer, with blob fetches. Spam costs each recipient storage and bandwidth. | TS SDK `mailbox-sync.ts`, Go plan | Closed in M3. Unknown writers are screened before any repo request. [0007](0007-spam-audit.md) S2, S7. |
+| G26 | No rate limits per writer, per host, or per account send. A writer under the budget can still deliver without limit, and an account can send without a time limit. | Go M3 | Open. Not assigned to a milestone. [0007](0007-spam-audit.md) §7 (admission policy, send limits), S10; [0005](0005-m3-plan.md) §7. |
 
 ## 16 Decisions
 
